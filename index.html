@@ -286,7 +286,8 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
       <input class="sfield" type="text" id="nTitle" placeholder="Titre de la toune" data-tp aria-label="Titre de la toune">
       <textarea class="sfield" id="nText" placeholder="[G]Première ligne avec ses [D7]accords" data-tp aria-label="Paroles et accords"></textarea>
       <button class="sbtn" type="button" id="nSave" data-t>Enregistrer la toune</button>
-      <p id="nMsg" data-t>Tes tounes restent sur cet appareil seulement.</p>
+      <p id="nMsg" data-t>Tes tounes sont gardées sur cet appareil, dans ce navigateur. Exporte-les de temps en temps pour en garder une copie.</p>
+      <div class="hrow"><button class="sbtn" type="button" id="xExp" data-t>Exporter mes tounes</button><button class="sbtn" type="button" id="xImpBtn" data-t>Importer des tounes</button><input type="file" id="xImp" accept=".json,application/json" hidden></div>
     </div>
     <div class="sblock">
       <h2 data-t>Une toune connue qui n'est pas ici?</h2>
@@ -299,7 +300,8 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
     <button class="sbtn" type="button" id="sBack" data-t>‹ Toutes les tounes</button>
     <div class="stitle" id="sTitle"></div>
     <div class="smeta" id="sMeta"></div>
-    <div class="strans"><span data-t>Tonalité</span><button type="button" id="tDown" aria-label="Baisser d'un demi-ton">−</button><output id="tKey"></output><button type="button" id="tUp" aria-label="Monter d'un demi-ton">+</button><button type="button" id="sDel" hidden>Supprimer</button></div>
+    <div class="strans"><span data-t>Tonalité</span><button type="button" id="tDown" aria-label="Baisser d'un demi-ton">−</button><output id="tKey"></output><button type="button" id="tUp" aria-label="Monter d'un demi-ton">+</button><button type="button" id="sEdit" hidden data-t>Modifier</button><button type="button" id="sDel" hidden>Supprimer</button></div>
+    <p class="msg" id="sNote" hidden></p>
     <div class="player" id="player">
       <div class="prow"><button class="micBtn pbtn" type="button" id="pPlay"></button>
         <div class="ptempo"><span data-t>Tempo</span><button type="button" id="bDown" aria-label="−">−</button><output id="bOut"></output><button type="button" id="bUp" aria-label="+">+</button></div></div>
@@ -590,7 +592,7 @@ var TR={
 "Ajouter une de mes tounes":["Add one of my songs","Añadir una de mis canciones","Adicionar uma música minha","Eigenen Song hinzufügen"],
 "Écris les paroles et place un accord entre crochets au début de chaque mesure, juste avant la syllabe où il tombe. Exemple: [G]Bonjour mon [D7]ami.":["Type the lyrics and put a chord in brackets at the start of each bar, right before the syllable it lands on. Example: [G]Hello my [D7]friend.","Escribe la letra y pon un acorde entre corchetes al inicio de cada compás, justo antes de la sílaba donde cae. Ejemplo: [G]Hola mi [D7]amigo.","Escreva a letra e ponha um acorde entre colchetes no início de cada compasso, logo antes da sílaba em que ele cai. Exemplo: [G]Olá meu [D7]amigo.","Schreib den Text und setze am Anfang jedes Takts einen Akkord in eckige Klammern, direkt vor die Silbe, auf die er fällt. Beispiel: [G]Hallo mein [D7]Freund."],
 "Enregistrer la toune":["Save the song","Guardar la canción","Salvar a música","Song speichern"],
-"Tes tounes restent sur cet appareil seulement.":["Your songs stay on this device only.","Tus canciones se quedan solo en este dispositivo.","Suas músicas ficam só neste aparelho.","Deine Songs bleiben nur auf diesem Gerät."],
+
 "Une toune connue qui n'est pas ici?":["A well-known song that isn't here?","¿Una canción conocida que no está aquí?","Uma música conhecida que não está aqui?","Ein bekannter Song fehlt hier?"],
 "Les tounes récentes sont protégées par le droit d'auteur: l'application ne peut pas les contenir. Cherche leurs accords sur le web, puis ajoute-les à tes tounes.":["Recent songs are protected by copyright, so the app can't include them. Look up their chords on the web, then add them to your songs.","Las canciones recientes están protegidas por derechos de autor: la aplicación no puede incluirlas. Busca sus acordes en la web y añádelas a tus canciones.","As músicas recentes são protegidas por direitos autorais: o aplicativo não pode incluí-las. Procure as cifras na web e adicione às suas músicas.","Neuere Songs sind urheberrechtlich geschützt, die App darf sie nicht enthalten. Such ihre Akkorde im Web und füge sie deinen Songs hinzu."],
 "Chercher ses accords sur le web":["Search its chords on the web","Buscar sus acordes en la web","Procurar a cifra na web","Akkorde im Web suchen"],
@@ -710,6 +712,15 @@ var TR={
 "accord entendu":["chord heard","acorde oído","acorde ouvido","gehörter Akkord"],
 "rien de clair pour l'instant":["nothing clear yet","nada claro por ahora","nada claro por enquanto","noch nichts Eindeutiges"],
 "Accords placés. Vérifie-les à l'oreille, corrige au besoin, puis enregistre la toune.":["Chords placed. Check them by ear, fix what's needed, then save the song.","Acordes colocados. Compruébalos de oído, corrige lo necesario y guarda la canción.","Acordes colocados. Confira de ouvido, corrija o que for preciso e salve a música.","Akkorde gesetzt. Prüf sie nach Gehör, korrigiere bei Bedarf und speichere den Song."],
+"Modifier":["Edit","Editar","Editar","Bearbeiten"],
+"Toune sans titre":["Untitled song","Canción sin título","Música sem título","Song ohne Titel"],
+"Exporter mes tounes":["Export my songs","Exportar mis canciones","Exportar minhas músicas","Meine Songs exportieren"],
+"Importer des tounes":["Import songs","Importar canciones","Importar músicas","Songs importieren"],
+"Tounes importées: {0}":["Songs imported: {0}","Canciones importadas: {0}","Músicas importadas: {0}","Importierte Songs: {0}"],
+"Ce fichier n'est pas une sauvegarde de tounes.":["This file isn't a song backup.","Este archivo no es una copia de canciones.","Este arquivo não é um backup de músicas.","Diese Datei ist keine Song-Sicherung."],
+"Cette toune n'a pas encore d'accords: le lecteur bat seulement la mesure. Touche Modifier pour en ajouter entre crochets.":["This song has no chords yet: the player only keeps the beat. Tap Edit to add some in brackets.","Esta canción aún no tiene acordes: el reproductor solo marca el compás. Toca Editar para añadirlos entre corchetes.","Esta música ainda não tem acordes: o player só marca o compasso. Toque em Editar para adicioná-los entre colchetes.","Dieser Song hat noch keine Akkorde: Der Player gibt nur den Takt vor. Tippe auf Bearbeiten, um welche in eckigen Klammern hinzuzufügen."],
+"Tes tounes sont gardées sur cet appareil, dans ce navigateur. Exporte-les de temps en temps pour en garder une copie.":["Your songs are kept on this device, in this browser. Export them now and then to keep a copy.","Tus canciones se guardan en este dispositivo, en este navegador. Expórtalas de vez en cuando para tener una copia.","Suas músicas ficam guardadas neste aparelho, neste navegador. Exporte-as de vez em quando para ter uma cópia.","Deine Songs bleiben auf diesem Gerät, in diesem Browser. Exportiere sie ab und zu, um eine Kopie zu haben."],
+"Toune enregistrée dans Mes tounes. Vérifie les accords à l'oreille et touche Modifier pour les corriger.":["Song saved to My songs. Check the chords by ear and tap Edit to fix them.","Canción guardada en Mis canciones. Comprueba los acordes de oído y toca Editar para corregirlos.","Música salva em Minhas músicas. Confira os acordes de ouvido e toque em Editar para corrigi-los.","Song unter Meine Songs gespeichert. Prüf die Akkorde nach Gehör und tippe auf Bearbeiten, um sie zu korrigieren."],
 "Aucun accord reconnu. Rapproche le micro de la musique et réessaie.":["No chord recognized. Move the mic closer to the music and try again.","No se reconoció ningún acorde. Acerca el micrófono a la música y vuelve a intentarlo.","Nenhum acorde reconhecido. Aproxime o microfone da música e tente de novo.","Kein Akkord erkannt. Halte das Mikrofon näher an die Musik und versuch es erneut."]
 };
 function T(s){var r=TR[s],i=LIDX[LANG],o=(LANG==="fr"||!r||i==null||!r[i])?s:r[i],a=arguments;
@@ -861,7 +872,7 @@ function tapString(i){
 
 /* ---- Son de référence ---- */
 var ctx=null,muteUntil=0;
-function audio(){if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();}if(ctx.state==="suspended")ctx.resume().catch(function(){});return ctx;}
+function audio(){if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();}if(ctx.state!=="running"){try{ctx.resume().catch(function(){});}catch(e){}}return ctx;}
 function playTone(f,delay,vol,dur){
   var c=audio();if(!c)return;
   try{
@@ -1151,7 +1162,7 @@ function renderSongList(){
 }
 function renderSong(){
   var s=cur;$("sList").hidden=!!s;$("sPage").hidden=!s;if(!s)return;
-  $("sTitle").textContent=s.t;$("sMeta").textContent=s.n;$("sDel").hidden=s.mine==null;$("sDel").textContent=T("Supprimer");
+  $("sTitle").textContent=s.t;$("sMeta").textContent=s.n;$("sDel").hidden=s.mine==null;$("sDel").textContent=T("Supprimer");$("sDel")._c=0;$("sEdit").hidden=s.mine==null;$("sNote").hidden=true;
   $("tKey").textContent=(s.k?trChord(s.k,strans):"")+(strans?" ("+(strans>0?"+":"−")+Math.abs(strans)+")":(s.k?"":T("origine")));
   var bx=$("sBoxes");bx.innerHTML="";
   songChords(s,strans).forEach(function(c){var i=chIndex(c),d=document.createElement("button");d.type="button";d.className="sbox";
@@ -1171,6 +1182,7 @@ function renderSong(){
   $("sLyr").innerHTML=out.join("");
   Array.prototype.forEach.call($("sLyr").querySelectorAll(".sg"),function(el){el.onclick=function(){var i=+el.getAttribute("data-s");if(i>=0)pSeek(i);};});
   renderPat();pShow();
+  if(!P.steps.length&&s.mine!=null){$("sNote").textContent=T("Cette toune n'a pas encore d'accords: le lecteur bat seulement la mesure. Touche Modifier pour en ajouter entre crochets.");$("sNote").hidden=false;}
 }
 /* ---- Lecteur: flèches de grattage qui suivent le tempo, accord courant surligné ---- */
 var PATS=["D-DU-UDU","D-D-D-D-","DUDUDUDU","D-DUDU","D-D-D-","D-DU","D--D-U","D-UD-U"];
@@ -1196,6 +1208,7 @@ function strumNow(name,dir){var i=chIndex(name);if(i<0)return;var ch=CH[i],fs=[]
 function pSlot(){
   var L=P.pat.length;
   if(P.count>0){pSlotHL(P.bar);if($("pClk").checked||true){if(P.bar%2===0)click(P.bar===0);}P.count--;P.bar=(P.bar+1)%L;if(P.count===0){P.bar=0;P.sis=0;}return;}
+  if(!P.steps.length){pSlotHL(P.bar);if($("pClk").checked&&P.bar%2===0)click(P.bar===0);P.bar=(P.bar+1)%L;return;}
   if(P.step>=P.steps.length){pStop();P.step=0;pHL();return;}
   var st=P.steps[P.step],len=st.slots||L;
   if(P.sis===0){if(!st.slots)P.bar=0;pHL();}
@@ -1209,7 +1222,7 @@ function pSlot(){
 function pTick(){if(!P.on)return;var now=performance.now();if(now-P.next>600)P.next=now;
   while(P.on&&P.next<=now+4){pSlot();P.next+=30000/P.bpm;}
   if(P.on)P.timer=setTimeout(pTick,Math.max(4,P.next-performance.now()));}
-function pStart(){if(!P.steps.length)return;audio();if(P.step>=P.steps.length)P.step=0;P.on=true;P.sis=0;P.bar=0;P.count=P.pat.length;P.next=performance.now()+120;pShow();
+function pStart(){audio();if(P.step>=P.steps.length)P.step=0;P.on=true;P.sis=0;P.bar=0;P.count=P.pat.length;P.next=performance.now()+120;pShow();
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(function(w){P.wake=w;}).catch(function(){});}catch(e){}
   pTick();}
 function pStop(){P.on=false;clearTimeout(P.timer);if(P.wake){try{P.wake.release();}catch(e){}P.wake=null;}if($("pat"))pSlotHL(-1);if($("pPlay"))pShow();}
@@ -1286,7 +1299,12 @@ function hStop(){HR.on=false;clearInterval(HR.timer);if(HR.stream)HR.stream.getT
 /* Pose les accords entendus dans les paroles: chaque ligne reçoit ceux entendus pendant qu'elle était chantée. */
 function hBuild(ev,raw,idx,marks,tEnd){
   function at(t){var c="";for(var i=0;i<ev.length&&ev[i].t<=t;i++)c=ev[i].ch;return c;}
-  var out=raw.slice(),k,i;
+  var out=raw.slice(),k,i;marks=marks.slice();
+  if(idx.length&&marks.length<idx.length&&ev.length){
+    /* lignes non marquées: on répartit également le temps restant */
+    var from=marks.length?marks[marks.length-1]:Math.max(0,ev[0].t-0.2),parts=idx.length-marks.length+(marks.length?1:0),step=Math.max(0.3,(tEnd-from)/parts),j;
+    for(j=marks.length?1:0;marks.length<idx.length;j++)marks.push(from+j*step);
+  }
   if(!idx.length){var seq=[],rows=[];ev.forEach(function(e){seq.push("["+e.ch+"]");});for(i=0;i<seq.length;i+=6)rows.push(seq.slice(i,i+6).join(" "));return rows.join("\n");}
   for(k=0;k<marks.length&&k<idx.length;k++){
     var s=marks[k],e=k+1<marks.length?marks[k+1]:tEnd,line=raw[idx[k]],ins=[],last="",c0=at(s);
@@ -1296,7 +1314,7 @@ function hBuild(ev,raw,idx,marks,tEnd){
       if(ins.length&&ins[ins.length-1][0]===pos)ins[ins.length-1][1]=ev[i].ch;else ins.push([pos,ev[i].ch]);last=ev[i].ch;}
     for(i=ins.length-1;i>=0;i--)line=line.slice(0,ins[i][0])+"["+ins[i][1]+"]"+line.slice(ins[i][0]);
     out[idx[k]]=line;}
-  var intro=[];if(marks.length)ev.forEach(function(e2){if(e2.t<marks[0]-0.3)intro.push("["+e2.ch+"]");});
+  var intro=[];if(marks.length)ev.forEach(function(e2){if(e2.t<marks[0]-0.6)intro.push("["+e2.ch+"]");});
   return(intro.length?intro.join(" ")+"\n\n":"")+out.join("\n");
 }
 function initHear(){
@@ -1305,11 +1323,13 @@ function initHear(){
   $("hCancel").onclick=hStop;
   $("hDone").onclick=function(){var tEnd=hTime(),ev=HR.ev.slice(),txt=hBuild(ev,HR.raw,HR.idx,HR.marks,tEnd);hStop();
     if(!ev.length){$("hMsg").textContent=T("Aucun accord reconnu. Rapproche le micro de la musique et réessaie.");$("hMsg").hidden=false;return;}
-    $("nTitle").value=$("hTitle").value;$("nText").value=txt;$("nMsg").textContent=T("Accords placés. Vérifie-les à l'oreille, corrige au besoin, puis enregistre la toune.");
-    try{$("nTitle").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}};
+    MINE.push({t:($("hTitle").value.trim()||T("Toune sans titre")).slice(0,120),x:txt.slice(0,20000)});saveMine();$("hTitle").value="";$("hText").value="";
+    openMine(MINE.length-1,T("Toune enregistrée dans Mes tounes. Vérifie les accords à l'oreille et touche Modifier pour les corriger."));};
 }
+var editIdx=null;
+function openMine(i,note){var all=allSongs(),k;for(k=0;k<all.length;k++)if(all[k].mine===i){cur=all[k];strans=0;pInit(cur);renderSong();if(note){$("sNote").textContent=note;$("sNote").hidden=false;}window.scrollTo(0,0);return;}}
 function loadMine(){try{var m=JSON.parse(localStorage.getItem("accordeur.tounes.v1")||"[]");if(Array.isArray(m))MINE=m.filter(function(x){return x&&typeof x.t==="string"&&typeof x.x==="string";});}catch(e){}}
-function saveMine(){try{localStorage.setItem("accordeur.tounes.v1",JSON.stringify(MINE));return true;}catch(e){return false;}}
+function saveMine(){try{localStorage.setItem("accordeur.tounes.v1",JSON.stringify(MINE));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e2){}return true;}catch(e){return false;}}
 function initSongs(){
   SONGS=parseSongs($("songData").textContent);loadMine();renderCats();renderSongList();renderSong();
   $("sSearch").oninput=renderSongList;
@@ -1319,9 +1339,23 @@ function initSongs(){
     MINE.splice(cur.mine,1);saveMine();cur=null;renderSong();renderSongList();};
   $("nSave").onclick=function(){var t=$("nTitle").value.trim(),x=$("nText").value.replace(/\s+$/,"");
     if(!t||!x.trim()){$("nMsg").textContent=T("Il faut un titre et au moins une ligne de paroles.");return;}
-    MINE.push({t:t.slice(0,120),x:x.slice(0,20000)});var ok=saveMine();$("nTitle").value="";$("nText").value="";
+    var rec={t:t.slice(0,120),x:x.slice(0,20000)},at;
+    if(editIdx!=null&&editIdx<MINE.length){MINE[editIdx]=rec;at=editIdx;}else{MINE.push(rec);at=MINE.length-1;}
+    editIdx=null;var ok=saveMine();$("nTitle").value="";$("nText").value="";
     $("nMsg").textContent=T(ok?"Toune enregistrée sur cet appareil. Tu la retrouves dans « Mes tounes ».":"La toune est ajoutée pour cette session, mais cet appareil refuse de la garder en mémoire.");
-    scat="mine";renderCats();renderSongList();};
+    scat="mine";renderCats();renderSongList();openMine(at);};
+  $("sEdit").onclick=function(){if(!cur||cur.mine==null)return;pStop();editIdx=cur.mine;$("nTitle").value=MINE[editIdx].t;$("nText").value=MINE[editIdx].x;cur=null;renderSong();renderSongList();
+    try{$("nTitle").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}};
+  if(embedded)$("xExp").hidden=true;
+  $("xExp").onclick=function(){try{var b=new Blob([JSON.stringify({app:"accordeur",v:1,tounes:MINE},null,1)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
+      a.href=u;a.download="mes-tounes.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}catch(e){}};
+  $("xImpBtn").onclick=function(){$("xImp").click();};
+  $("xImp").onchange=function(){var f=this.files&&this.files[0],inp=this;if(!f)return;var rd=new FileReader();
+    rd.onload=function(){var n=0;try{var d=JSON.parse(String(rd.result)),arr=Array.isArray(d)?d:d.tounes;
+        arr.forEach(function(s){if(s&&typeof s.t==="string"&&typeof s.x==="string"&&!MINE.some(function(m){return m.t===s.t&&m.x===s.x;})){MINE.push({t:s.t.slice(0,120),x:s.x.slice(0,20000)});n++;}});
+        saveMine();scat="mine";renderCats();renderSongList();$("nMsg").textContent=T("Tounes importées: {0}",n);}
+      catch(e){$("nMsg").textContent=T("Ce fichier n'est pas une sauvegarde de tounes.");}inp.value="";};
+    rd.readAsText(f);};
   $("wq").oninput=function(){var q=this.value.trim(),a=$("wgo");a.setAttribute("aria-disabled",q?"false":"true");a.href="https://www.google.com/search?q="+encodeURIComponent((q?q+" ":"")+T("accords guitare"));};
 }
 $("tabTune").onclick=function(){setView("tune");};$("tabChords").onclick=function(){setView("chords");};$("tabSongs").onclick=function(){setView("songs");};
