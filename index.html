@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JustTune</title>
+<title>JustCents</title>
 <meta name="claude:search" content="Accordeur pour guitare 6 et 12 cordes, basse 4 et 5 cordes, banjo, mandoline et ukulélé, avec un mode chromatique. On choisit l'instrument et l'accordage, puis on voit la tête et le manche dessinés avec la note de chaque corde à côté de sa clé. On touche une note pour l'entendre, ou on joue une corde devant le micro et une aiguille montre si elle est trop basse, juste ou trop haute. Interface bleu nuit avec manche en bois. Un onglet Tounes réunit des chansons traditionnelles et de Noël avec paroles et accords, à transposer, et on peut y ajouter les siennes ou faire reconnaître les accords d'une chanson au micro. Un autre onglet montre les accords de guitare courants: schéma de doigté exact, main dessinée en position et écoute de l'accord. Ressemble à GuitarTuna ou à un accordeur à pince.">
 <meta name="theme-color" content="#0e1a29">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="JustTune">
+<meta name="apple-mobile-web-app-title" content="JustCents">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-dire
 .top span{color:var(--muted);font-size:13px}
 .top h1 button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:.01em;font-size:26px;color:var(--text)}
 .top h1 button .bn{color:var(--text);font-size:inherit}
-.top h1 button .bn b{color:#1ecb9c;font-weight:inherit}
+.top h1 button .bn b{color:#22dd7a;font-weight:inherit}
 .top h1 img{display:block;height:30px;width:auto}
 .hlogo{display:block;height:96px;width:auto;margin:4px 0;align-self:flex-start;justify-self:start}
 .top h1 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -59,7 +59,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-dire
 .tuning label{color:var(--muted);font-size:13px;flex:none}
 .tuning select{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 </style>
-<header class="top"><h1><button type="button" id="brand"><img src="logo.webp" alt="" width="26" height="30" onerror="this.hidden=true"><span class="bn">Just<b>Tune</b></span></button></h1><span class="topr"><span id="refLabel"></span><select id="langSel" aria-label="Langue / Language"></select></span></header>
+<header class="top"><h1><button type="button" id="brand"><img src="logo.webp" alt="" width="26" height="30" onerror="this.hidden=true"><span class="bn">Just<b>Cents</b></span></button></h1><span class="topr"><span id="refLabel"></span><select id="langSel" aria-label="Langue / Language"></select></span></header>
 <style>
 .tabs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
 .tabs button{flex:1;background:transparent;border:0;border-radius:9px;padding:9px;font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);cursor:pointer}
@@ -1478,7 +1478,7 @@ function applyLang(){
   document.documentElement.lang=LANG;
   Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(el){if(el._fr==null)el._fr=el.textContent;el.textContent=T(el._fr);});
   Array.prototype.forEach.call(document.querySelectorAll("[data-tp]"),function(el){if(el._frp==null)el._frp=el.getAttribute("placeholder");var v=T(el._frp);el.setAttribute("placeholder",v);el.setAttribute("aria-label",v);});
-  document.title="JustTune";$("micBtn").textContent=T(listening?"Arrêter le micro":"Activer le micro");
+  document.title="JustCents";$("micBtn").textContent=T(listening?"Arrêter le micro":"Activer le micro");
   pStop();if(HR.on)hStop();buildMetro();renderChips();renderTuning();setA4(state.a4);setupMic();renderChordChips();renderChord();renderCats();renderSongList();renderSong();
 }
 (function(){var s=$("langSel");LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];s.appendChild(o);});s.value=LANG;
