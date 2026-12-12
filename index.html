@@ -41,6 +41,8 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-dire
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .top h1{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.05em;text-transform:uppercase;margin:0}
 .top span{color:var(--muted);font-size:13px}
+.topr{display:flex;align-items:center;gap:10px}
+#langSel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:13px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-align:center;cursor:pointer;line-height:1.15}
@@ -51,7 +53,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-dire
 .tuning label{color:var(--muted);font-size:13px;flex:none}
 .tuning select{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 </style>
-<header class="top"><h1>Accordeur</h1><span id="refLabel">La = 440 Hz</span></header>
+<header class="top"><h1 data-t>Accordeur</h1><span class="topr"><span id="refLabel"></span><select id="langSel" aria-label="Langue / Language"></select></span></header>
 <style>
 .tabs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
 .tabs button{flex:1;background:transparent;border:0;border-radius:9px;padding:9px;font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);cursor:pointer}
@@ -63,9 +65,9 @@ main.songs>.chips,main.songs>.tuning,main.songs>.dial,main.songs>.neckWrap,main.
 .songView{display:none;flex-direction:column;gap:14px;min-width:0}
 main.songs .songView{display:flex}
 </style>
-<nav class="tabs" aria-label="Section"><button type="button" id="tabTune" aria-pressed="true">Accorder</button><button type="button" id="tabChords" aria-pressed="false">Accords</button><button type="button" id="tabSongs" aria-pressed="false">Tounes</button></nav>
+<nav class="tabs" aria-label="Section"><button type="button" id="tabTune" aria-pressed="true" data-t>Accorder</button><button type="button" id="tabChords" aria-pressed="false" data-t>Accords</button><button type="button" id="tabSongs" aria-pressed="false" data-t>Tounes</button></nav>
 <div class="chips" id="chips" role="group" aria-label="Instrument"></div>
-<div class="tuning"><label for="tuningSel">Accordage</label><select id="tuningSel"></select></div>
+<div class="tuning"><label for="tuningSel" data-t>Accordage</label><select id="tuningSel"></select></div>
 
 <style>
 .dial{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -107,7 +109,7 @@ main.songs .songView{display:flex}
   <div class="verdict" id="verdict">En attente</div>
   <div class="advice" id="advice">Touche une note pour l'entendre.</div>
   <div class="metro" id="metro"></div>
-  <div class="read"><span>Écart <b id="cents">–</b></span><span>Fréquence <b id="hz">–</b></span><span>Cible <b id="target">–</b></span></div>
+  <div class="read"><span><span data-t>Écart</span> <b id="cents">–</b></span><span><span data-t>Fréquence</span> <b id="hz">–</b></span><span><span data-t>Cible</span> <b id="target">–</b></span></div>
 </section>
 
 <style>
@@ -156,8 +158,8 @@ main.songs .songView{display:flex}
   <p class="msg" id="msg" hidden></p>
 </div>
 <div class="opts">
-  <label for="guideChk"><input type="checkbox" id="guideChk" checked> Une corde à la fois</label>
-  <label for="toneChk"><input type="checkbox" id="toneChk" checked> Jouer la note au toucher</label>
+  <label for="guideChk"><input type="checkbox" id="guideChk" checked> <span data-t>Une corde à la fois</span></label>
+  <label for="toneChk"><input type="checkbox" id="toneChk" checked> <span data-t>Jouer la note au toucher</span></label>
   <div class="a4" role="group" aria-label="Fréquence du La de référence">
     <button type="button" id="a4minus" aria-label="Baisser le La de 1 Hz">−</button>
     <output id="a4out">440 Hz</output>
@@ -189,12 +191,12 @@ main.songs .songView{display:flex}
     <div class="cbody">
       <div class="cdiag" id="cdiag"></div>
       <figure class="chand"><div id="chandDraw"></div>
-        <div class="vtog" role="group" aria-label="Angle de vue"><button type="button" id="vFace" aria-pressed="true">Vue de face</button><button type="button" id="vMoi" aria-pressed="false">Ma vue en jouant</button></div>
+        <div class="vtog" role="group" aria-label="Angle de vue"><button type="button" id="vFace" aria-pressed="true" data-t>Vue de face</button><button type="button" id="vMoi" aria-pressed="false" data-t>Ma vue en jouant</button></div>
         <figcaption id="vCap"></figcaption></figure>
     </div>
-    <button class="micBtn" id="strumBtn" type="button">Écouter l'accord</button>
-    <p class="hint">Guitare 6 cordes, accordage standard. Chiffres: 1 index, 2 majeur, 3 annulaire, 4 auriculaire. × corde muette, ○ corde à vide.</p>
-    <p class="credit">Doigtés d'après le <i>Guitar Chord Handbook</i> de Bill Matney et Brenna Niemuth, Université du Kansas (CC BY-NC 4.0). Dessins originaux.</p>
+    <button class="micBtn" id="strumBtn" type="button" data-t>Écouter l'accord</button>
+    <p class="hint" data-t>Guitare 6 cordes, accordage standard. Chiffres: 1 index, 2 majeur, 3 annulaire, 4 auriculaire. × corde muette, ○ corde à vide.</p>
+    <p class="credit" data-t>Doigtés d'après le Guitar Chord Handbook de Bill Matney et Brenna Niemuth, Université du Kansas (CC BY-NC 4.0). Dessins originaux.</p>
   </div>
 </section>
 
@@ -225,242 +227,268 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 .sg{display:inline-flex;flex-direction:column;white-space:pre}
 .sg b{color:var(--accent);font-weight:600;font-size:15px;min-height:19px;padding-right:7px}
 .sp{height:14px}
+.sg{cursor:pointer;border-radius:4px}
+.sg.cur{background:#1b3a55;box-shadow:0 0 0 3px #1b3a55}
+.sg.cur b{color:#fff}
+.player{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.prow{display:flex;gap:10px;align-items:center}
+.pbtn{flex:1;padding:11px}
+.ptempo{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.ptempo button{width:34px;height:34px;border-radius:8px;background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.ptempo output{min-width:66px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums}
+.pat{display:flex;gap:4px;justify-content:center}
+.ps{flex:1;max-width:54px;display:flex;flex-direction:column;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:2px 0 3px;font-size:27px;line-height:1.1;font-weight:600}
+.ps small{font-size:10px;font-weight:400;color:var(--muted)}
+.ps.r{color:var(--line)}
+.ps.on{background:var(--accent);border-color:var(--accent);color:#0b1826}
+.ps.on small{color:#0b1826}
+.prow2{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--muted);font-size:13px}
+.prow2 label{display:flex;align-items:center;gap:6px}
+.prow2 select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.prow2 input{width:17px;height:17px;accent-color:var(--accent)}
 </style>
 <section class="songView" id="songView" aria-label="Registre de tounes">
   <div class="sgrp" id="sList">
-    <input class="sfield" type="search" id="sSearch" placeholder="Chercher une toune" aria-label="Chercher une toune">
+    <input class="sfield" type="search" id="sSearch" placeholder="Chercher une toune" data-tp aria-label="Chercher une toune">
     <div class="chips" id="sCats" role="group" aria-label="Catégorie"></div>
     <div class="sitems" id="sItems"></div>
     <div class="sblock">
-      <h2>Ajouter une de mes tounes</h2>
-      <p>Écris les paroles et place chaque accord entre crochets, juste avant la syllabe où il tombe. Exemple: [G]Bonjour mon [D7]ami.</p>
-      <input class="sfield" type="text" id="nTitle" placeholder="Titre de la toune" aria-label="Titre de la toune">
-      <textarea class="sfield" id="nText" placeholder="[G]Première ligne avec ses [D7]accords" aria-label="Paroles et accords"></textarea>
-      <button class="sbtn" type="button" id="nSave">Enregistrer la toune</button>
-      <p id="nMsg">Tes tounes restent sur cet appareil seulement.</p>
+      <h2 data-t>Ajouter une de mes tounes</h2>
+      <p data-t>Écris les paroles et place un accord entre crochets au début de chaque mesure, juste avant la syllabe où il tombe. Exemple: [G]Bonjour mon [D7]ami.</p>
+      <input class="sfield" type="text" id="nTitle" placeholder="Titre de la toune" data-tp aria-label="Titre de la toune">
+      <textarea class="sfield" id="nText" placeholder="[G]Première ligne avec ses [D7]accords" data-tp aria-label="Paroles et accords"></textarea>
+      <button class="sbtn" type="button" id="nSave" data-t>Enregistrer la toune</button>
+      <p id="nMsg" data-t>Tes tounes restent sur cet appareil seulement.</p>
     </div>
     <div class="sblock">
-      <h2>Une toune connue qui n'est pas ici?</h2>
-      <p>Les tounes récentes sont protégées par le droit d'auteur: l'application ne peut pas les contenir. Cherche leurs accords sur le web, puis ajoute-les à tes tounes.</p>
-      <input class="sfield" type="text" id="wq" placeholder="Titre et artiste" aria-label="Titre et artiste à chercher">
-      <a class="sbtn" id="wgo" href="https://www.google.com/search?q=accords+guitare" target="_blank" rel="noopener" aria-disabled="true">Chercher ses accords sur le web</a>
+      <h2 data-t>Une toune connue qui n'est pas ici?</h2>
+      <p data-t>Les tounes récentes sont protégées par le droit d'auteur: l'application ne peut pas les contenir. Cherche leurs accords sur le web, puis ajoute-les à tes tounes.</p>
+      <input class="sfield" type="text" id="wq" placeholder="Titre et artiste" data-tp aria-label="Titre et artiste à chercher">
+      <a class="sbtn" id="wgo" href="https://www.google.com/search?q=accords+guitare" target="_blank" rel="noopener" aria-disabled="true" data-t>Chercher ses accords sur le web</a>
     </div>
   </div>
   <div class="sgrp" id="sPage" hidden>
-    <button class="sbtn" type="button" id="sBack">‹ Toutes les tounes</button>
+    <button class="sbtn" type="button" id="sBack" data-t>‹ Toutes les tounes</button>
     <div class="stitle" id="sTitle"></div>
     <div class="smeta" id="sMeta"></div>
-    <div class="strans"><span>Tonalité</span><button type="button" id="tDown" aria-label="Baisser d'un demi-ton">−</button><output id="tKey"></output><button type="button" id="tUp" aria-label="Monter d'un demi-ton">+</button><button type="button" id="sDel" hidden>Supprimer</button></div>
+    <div class="strans"><span data-t>Tonalité</span><button type="button" id="tDown" aria-label="Baisser d'un demi-ton">−</button><output id="tKey"></output><button type="button" id="tUp" aria-label="Monter d'un demi-ton">+</button><button type="button" id="sDel" hidden>Supprimer</button></div>
+    <div class="player" id="player">
+      <div class="prow"><button class="micBtn pbtn" type="button" id="pPlay"></button>
+        <div class="ptempo"><span data-t>Tempo</span><button type="button" id="bDown" aria-label="−">−</button><output id="bOut"></output><button type="button" id="bUp" aria-label="+">+</button></div></div>
+      <div class="pat" id="pat" aria-hidden="true"></div>
+      <div class="prow2"><label for="patSel"><span data-t>Grattage</span> <select id="patSel"></select></label>
+        <label for="pGtr"><input type="checkbox" id="pGtr" checked> <span data-t>Son de guitare</span></label>
+        <label for="pClk"><input type="checkbox" id="pClk" checked> <span data-t>Métronome</span></label></div>
+    </div>
+    <p class="hint" data-t>↓ gratte vers le bas, ↑ vers le haut. Touche une ligne pour repartir de là.</p>
     <div class="sboxes" id="sBoxes"></div>
     <div class="slyr" id="sLyr"></div>
-    <p class="credit">Touche un accord pour voir la position de la main. Les accords proposés sont un accompagnement simple: fie-toi à ton oreille.</p>
+    <p class="credit" data-t>Touche un accord pour voir la position de la main. Les accords et le rythme proposés sont un accompagnement simple: fie-toi à ton oreille.</p>
   </div>
 </section>
 <script type="text/plain" id="songData">
-# À la claire fontaine | qc | G | Traditionnel
-[G]À la claire fon[D7]taine, m'en allant prome[G]ner
-J'ai trouvé l'eau si [D7]belle que je m'y suis bai[G]gné
+# À la claire fontaine | qc | G | Trad. | D-DU-UDU | 92
+[G]À la claire fon[D7]taine, m'en al[D7]lant prome[G]ner
+[G]J'ai trouvé l'eau si [D7]belle que je [D7]m'y suis bai[G]gné
 
-Il y a long[C]temps que je [G]t'aime
-Jamais je [D7]ne t'oublie[G]rai
+[G]Il y a long[C]temps que je [G]t'ai[G]me
+[G]Jamais je [D7]ne t'oublie[G]rai [G]
 
-Sous les feuilles d'un [D7]chêne, je me suis fait sé[G]cher
-Sur la plus haute [D7]branche, un rossignol chan[G]tait
+[G]Sous les feuilles d'un [D7]chêne, je me [D7]suis fait sé[G]cher
+[G]Sur la plus haute [D7]branche, un ros[D7]signol chan[G]tait
 
-# Alouette | qc | G | Traditionnel
-[G]Alouette, gen[D7]tille alou[G]ette
-Alouette, [D7]je te plume[G]rai
+# Alouette | qc | G | Trad. | D-DU | 104
+[G]Alou[G]ette, gen[D7]tille alou[G]ette
+[G]Alou[G]ette, [D7]je te plume[G]rai
 
-Je te plumerai la [D7]tête, je te plumerai la [G]tête
-Et la [D7]tête, et la tête
-Alou[D7]ette, alouette, ah!
+[G]Je te plumerai la [D7]tête, [G]je te plumerai la [D7]tête
+[D7]Et la [D7]tête, [D7]et la [D7]tête
+[D7]Alou[D7]ette, [D7]alou[D7]ette, ah!
 
-# Vive la Canadienne | qc | G | Traditionnel
-[G]Vive la Cana[D7]dienne, vole mon cœur, [G]vole
-Vive la Cana[D7]dienne et ses jolis yeux [G]doux
+# Vive la Canadienne | qc | G | Trad. | D-DU | 108
+[G]Vive la Cana[D7]dienne, [D7]vole mon cœur, [G]vole
+[G]Vive la Cana[D7]dienne [D7]et ses jolis yeux [G]doux
 
-Et ses jolis yeux [C]doux, doux, doux, et [G]ses jolis yeux [D7]doux
+Et ses jolis yeux [C]doux, doux, [C]doux, et [G]ses jolis yeux [D7]doux
 Et ses jolis yeux [G]doux, doux, [C]doux, et [G]ses jo[D7]lis yeux [G]doux
 
-# Un Canadien errant | qc | G | Antoine Gérin-Lajoie, 1842
-[G]Un Canadien er[D7]rant, banni de ses fo[G]yers
-Un Canadien er[D7]rant, banni de ses fo[G]yers
+# Un Canadien errant | qc | G | Antoine Gérin-Lajoie, 1842 | D-DUDU | 96
+[G]Un Cana[G]dien er[D7]rant, [D7]banni [D7]de ses fo[G]yers [G]
+[G]Un Cana[G]dien er[D7]rant, [D7]banni [D7]de ses fo[G]yers [G]
 Parcou[C]rait en pleu[G]rant des pa[D7]ys étran[G]gers
 Parcou[C]rait en pleu[G]rant des pa[D7]ys étran[G]gers
 
-Un jour, triste et pen[D7]sif, assis au bord des [G]flots
-Un jour, triste et pen[D7]sif, assis au bord des [G]flots
-Au cou[C]rant fugi[G]tif il adres[D7]sa ces [G]mots
-Au cou[C]rant fugi[G]tif il adres[D7]sa ces [G]mots
+# Auprès de ma blonde | qc | G | Trad. | D-DUDU | 132
+[G]Dans les jar[G]dins d'mon [G]père, les li[D7]las sont fleu[G]ris [G]
+[G]Dans les jar[G]dins d'mon [G]père, les li[D7]las sont fleu[G]ris [G]
+Tous les oi[C]seaux du [G]monde vien[D7]nent y faire leurs [G]nids [G]
 
-# Auprès de ma blonde | qc | G | Traditionnel
-[G]Dans les jardins d'mon père, les li[D7]las sont fleu[G]ris
-Dans les jardins d'mon père, les li[D7]las sont fleu[G]ris
-Tous les oi[C]seaux du [G]monde vien[D7]nent y faire leurs [G]nids
+Au[G]près de ma [G]blonde, qu'il fait [C]bon, fait bon, fait [G]bon
+Au[G]près de ma [G]blonde, qu'il fait [D7]bon dor[G]mir [G]
 
-Au[G]près de ma blonde, qu'il fait [C]bon, fait bon, fait [G]bon
-Auprès de ma blonde, qu'il fait [D7]bon dor[G]mir
-
-# Chevaliers de la Table ronde | qc | G | Traditionnel
-[G]Chevaliers de la Table ronde
-Goûtons voir si le vin est [D7]bon
-Chevaliers de la Table ronde
-Goûtons voir si le vin est [G]bon
-
-Goûtons [C]voir, oui, oui, oui
-Goûtons [G]voir, non, non, non
+# Chevaliers de la Table ronde | qc | G | Trad. | D--D-U | 132
+Cheva[G]liers de la Table [G]ronde
+Goûtons [G]voir si le vin est [D7]bon
+Cheva[D7]liers de la Table [D7]ronde
 Goûtons [D7]voir si le vin est [G]bon
 
-# Il était un petit navire | qc | G | Traditionnel
-[G]Il était un petit na[D7]vire
-Il était un petit na[G]vire
-Qui n'avait [C]ja, ja, jamais navi[G]gué
-Qui n'avait [D7]ja, ja, jamais navi[G]gué, ohé, ohé!
+Goûtons [C]voir, oui, oui, [C]oui
+Goûtons [G]voir, non, non, [G]non
+Goûtons [D7]voir si le vin est [G]bon
 
-O[G]hé, ohé, mate[D7]lot
-Matelot navigue sur les [G]flots
-Ohé, ohé, mate[D7]lot
-Matelot navigue sur les [G]flots
+# Il était un petit navire | qc | G | Trad. | D-DU | 108
+Il é[G]tait un pe[G]tit na[D7]vire [D7]
+Il é[D7]tait un pe[D7]tit na[G]vire [G]
+Qui n'avait [C]ja, ja, [C]jamais navi[G]gué [G]
+Qui n'avait [D7]ja, ja, [D7]jamais navi[G]gué, ohé, o[G]hé!
 
-# Au clair de la lune | qc | G | Traditionnel
+O[G]hé, o[G]hé, mate[D7]lot [D7]
+Mate[D7]lot na[D7]vigue sur les [G]flots [G]
+O[G]hé, o[G]hé, mate[D7]lot [D7]
+Mate[D7]lot na[D7]vigue sur les [G]flots [G]
+
+# Au clair de la lune | qc | G | Trad. | D-D-D-D- | 96
 [G]Au clair de la [D7]lune, [G]mon ami Pier[D7]rot
-[G]Prête-moi ta [D7]plume [G]pour é[D7]crire un [G]mot
-[Am]Ma chandelle est morte, [D7]je n'ai plus de feu
-[G]Ouvre-moi ta [D7]porte, [G]pour l'a[D7]mour de [G]Dieu
+[G]Prête-moi ta [D7]plume [G:2]pour é[D7:2]crire un [G]mot
+[Am]Ma chandelle est [Am]morte, [D7]je n'ai plus de [D7]feu
+[G]Ouvre-moi ta [D7]porte, [G:2]pour l'a[D7:2]mour de [G]Dieu
 
-# Sur le pont d'Avignon | qc | G | Traditionnel
+# Sur le pont d'Avignon | qc | G | Trad. | D-DU | 100
 [G]Sur le pont d'Avi[D7]gnon, on y [G]danse, on y [D7]danse
-[G]Sur le pont d'Avi[D7]gnon, on y [G]danse, [D7]tous en [G]rond
+[G]Sur le pont d'Avi[D7]gnon, on y [G:1]danse, [D7:1]tous en [G]rond
 
-Les beaux messieurs font comme [D7]ça
-Et puis encore comme [G]ça
+[G]Les beaux messieurs font comme [D7]ça [D7]
+[D7]Et puis encore comme [G]ça [G]
 
-# Frère Jacques | qc | G | Traditionnel. Un seul accord, parfait pour commencer.
-[G]Frère Jacques, frère Jacques
-Dormez-vous? Dormez-vous?
-Sonnez les matines, sonnez les matines
-Ding, ding, dong! Ding, ding, dong!
+# Frère Jacques | qc | G | Trad. | D-D-D-D- | 100
+[G]Frère Jacques, [G]frère Jacques
+[G]Dormez-vous? [G]Dormez-vous?
+[G]Sonnez les matines, [G]sonnez les matines
+[G]Ding, ding, dong! [G]Ding, ding, dong!
 
-# Ah! vous dirai-je, maman | qc | C | Traditionnel
-[C]Ah! vous dirai-je, ma[F]man, [C]ce qui [G7]cause [C]mon tour[G7]ment
-[C]Papa [F]veut que [C]je rai[G7]sonne [C]comme [F]une [C]grande per[G7]sonne
-[C]Moi, je dis que les bon[F]bons [C]valent [G7]mieux que [C]la rai[G7]son [C]
+# Ah! vous dirai-je, maman | qc | C | Trad. | D-D-D-D- | 100
+[C]Ah! vous dirai-[C]je, ma[F]man, [C]
+[F]Ce qui [C]cause [G7]mon tour[C]ment
+[C]Papa [F]veut que [C]je rai[G7]sonne
+[C]Comme [F]une [C]grande per[G7]sonne
+[C]Moi, je dis que [C]les bon[F]bons [C]
+[F]Valent [C]mieux que [G7]la rai[C]son
 
-# Mon beau sapin | noel | G | Paroles de Laurent Delcasso, 1856
-Mon beau sa[G]pin, roi des fo[D7]rêts, que j'aime ta ver[G]dure
-Mon beau sa[G]pin, roi des fo[D7]rêts, que j'aime ta ver[G]dure
-Quand par l'hi[C]ver, bois et gué[D7]rets sont dépouil[D7]lés de leurs at[G]traits
-Mon beau sa[G]pin, roi des fo[D7]rêts, tu gardes ta pa[G]rure
+# Mon beau sapin | noel | G | Laurent Delcasso, 1856 | D-DUDU | 100
+Mon beau sa[G]pin, roi [G]des fo[D7]rêts, que [D7]j'aime ta ver[G]dure [G]
+Mon beau sa[G]pin, roi [G]des fo[D7]rêts, que [D7]j'aime ta ver[G]dure [G]
+Quand par l'hi[C]ver, bois [C]et gué[D7]rets sont [D7]dépouil[G]lés de [G]leurs at[D7]traits [D7]
+Mon beau sa[G]pin, roi [G]des fo[D7]rêts, tu [D7]gardes ta pa[G]rure [G]
 
-# Il est né, le divin enfant | noel | G | Traditionnel
+# Il est né, le divin enfant | noel | G | Trad. | D-DU-UDU | 108
 Il est [G]né, le divin en[D7]fant
 Jouez haut[G]bois, résonnez mu[D7]settes
 Il est [G]né, le divin en[D7]fant
-Chantons [G]tous son [D7]avène[G]ment
+Chantons [G:2]tous son [D7:2]avène[G]ment
 
 Depuis [G]plus de quatre mille [C]ans
 Nous le pro[G]mettaient les pro[D7]phètes
 Depuis [G]plus de quatre mille [C]ans
-Nous atten[G]dions cet [D7]heureux [G]temps
+Nous atten[G:2]dions cet [D7:2]heureux [G]temps
 
-# Les anges dans nos campagnes | noel | G | Traditionnel
-Les [G]anges dans nos cam[D7]pa[G]gnes
-Ont entonné l'hymne [D7]des [G]cieux
-Et l'écho de nos mon[D7]ta[G]gnes
-Redit ce chant mélo[D7]di[G]eux
+# Les anges dans nos campagnes | noel | G | Trad. | D-DU-UDU | 100
+Les [G]anges dans nos cam[G:2]pa[D7:2]a[G]gnes
+[G]Ont entonné l'hymne [G:2]des [D7:2] [G]cieux
+Et [G]l'écho de nos mon[G:2]ta[D7:2]a[G]gnes
+[G]Redit ce chant mélo[G:2]di[D7:2] [G]eux
 
-[G]Glo[Em]o[Am]o[D7]o[G]o[C]o[D7]ria
-[G]In ex[D7]celsis [G]De[C]o [D7]
-[G]Glo[Em]o[Am]o[D7]o[G]o[C]o[D7]ria
-[G]In ex[D7]celsis [G]De[D7]e[G]o
+[G]Glo[Em]o[Am]o[D7]o[G]o[C]o[D7]ria [D7]
+[G:2]In ex[D7:2]celsis [G:2]De[C:2]e[D7]o [D7]
+[G]Glo[Em]o[Am]o[D7]o[G]o[C]o[D7]ria [D7]
+[G:2]In ex[D7:2]celsis [G:2]De[D7:2]e[G]o
 
-# D'où viens-tu, bergère? | noel | G | Traditionnel
-[G]D'où viens-tu, ber[D7]gère, d'où viens-[G]tu?
-D'où viens-tu, ber[D7]gère, d'où viens-[G]tu?
-Je viens de l'é[C]table, de m'y prome[G]ner
-J'ai vu un mi[D7]racle ce soir arri[G]ver
+# D'où viens-tu, bergère? | noel | G | Trad. | D-DU | 100
+[G]D'où viens-[G]tu, ber[D7]gère, [D7]d'où viens-[G]tu? [G]
+[G]D'où viens-[G]tu, ber[D7]gère, [D7]d'où viens-[G]tu? [G]
+Je viens de l'é[C]table, [C]de m'y prome[G]ner [G]
+J'ai vu un mi[D7]racle [D7]ce soir arri[G]ver [G]
 
-# Silent Night | noel | G | Joseph Mohr et Franz Gruber, 1818. Paroles anglaises de 1859.
-[G]Silent night, holy night
+# Silent Night | noel | G | Mohr / Gruber, 1818 | D--D-U | 120
+[G]Silent night, [G]holy night
 [D7]All is calm, [G]all is bright
 [C]Round yon Virgin, [G]Mother and Child
 [C]Holy Infant so [G]tender and mild
-[D7]Sleep in heavenly [G]peace
-Sleep in [D7]heavenly [G]peace
+[D7]Sleep in heavenly [G]peace [G]
+[G]Sleep in [D7]heavenly [G]peace [G]
 
-# Jingle Bells | noel | G | James Lord Pierpont, 1857
-[G]Dashing through the snow, in a one-horse open [C]sleigh
-O'er the fields we [D7]go, laughing all the [G]way
-Bells on bobtail ring, making spirits [C]bright
-What fun it is to [D7]ride and sing a sleighing song to[G]night
+# Jingle Bells | noel | G | James Lord Pierpont, 1857 | D-DU-UDU | 112
+[G]Dashing through the [G]snow, in a [G]one-horse open [C]sleigh
+[C]O'er the fields we [D7]go, [D7]laughing all the [G]way
+[G]Bells on bobtail [G]ring, [G]making spirits [C]bright
+What [C]fun it is to [D7]ride and sing a [D7]sleighing song to[G]night
 
-[G]Jingle bells, jingle bells, jingle all the way
+[G]Jingle bells, [G]jingle bells, [G]jingle all the [G]way
 [C]Oh, what fun it [G]is to ride in a [A7]one-horse open [D7]sleigh
-[G]Jingle bells, jingle bells, jingle all the way
+[G]Jingle bells, [G]jingle bells, [G]jingle all the [G]way
 [C]Oh, what fun it [G]is to ride in a [D7]one-horse open [G]sleigh
 
-# We Wish You a Merry Christmas | noel | G | Traditionnel anglais
+# We Wish You a Merry Christmas | noel | G | Trad. | D-DUDU | 132
 We [G]wish you a merry [C]Christmas
 We [A7]wish you a merry [D7]Christmas
 We [B7]wish you a merry [Em]Christmas
 And a [C]happy [D7]New [G]Year
 
-Good tidings we [D7]bring to [Em]you and your [D7]kin
+Good [G]tidings we [D7]bring to [Em]you and your [D7]kin
 We [G]wish you a merry [C]Christmas and a [C]happy [D7]New [G]Year
 
-# Amazing Grace | folk | G | John Newton, 1779
-A[G]mazing grace, how [C]sweet the [G]sound
-That saved a wretch like [D7]me
-I [G]once was lost, but [C]now am [G]found
-Was [Em]blind, but [D7]now I [G]see
+# Amazing Grace | folk | G | John Newton, 1779 | D-DUDU | 84
+A[G]mazing [G]grace, how [C]sweet the [G]sound
+That [G]saved a [G]wretch like [D7]me [D7]
+I [G]once was [G]lost, but [C]now am [G]found
+Was [Em]blind, but [D7]now I [G]see [G]
 
-# Oh! Susanna | folk | G | Stephen Foster, 1848
-I [G]come from Alabama with a banjo on my [D7]knee
-I'm [G]going to Louisiana, my true love [D7]for to [G]see
+# Oh! Susanna | folk | G | Stephen Foster, 1848 | D-DU | 112
+I [G]come from Ala[G]bama with a [G]banjo on my [D7]knee
+I'm [G]going to Louisi[G]ana, my [G:1]true love [D7:1]for to [G]see
 
-[C]Oh! Susanna, oh, [G]don't you cry for [D7]me
-For I [G]come from Alabama with a banjo [D7]on my [G]knee
+[C]Oh! Su[C]sanna, oh, [G]don't you cry for [D7]me
+For I [G]come from Ala[G]bama with a [G:1]banjo [D7:1]on my [G]knee
 
-# Swing Low, Sweet Chariot | folk | G | Spiritual, vers 1865
-Swing [G]low, sweet [C]chari[G]ot
-Coming for to carry me [D7]home
-Swing [G]low, sweet [C]chari[G]ot
-Coming for to [D7]carry me [G]home
+# Swing Low, Sweet Chariot | folk | G | Spiritual, c. 1865 | D-DU-UDU | 84
+Swing [G]low, sweet [C]chari[G]ot [G]
+Coming for to [G]carry me [D7]home [D7]
+Swing [G]low, sweet [C]chari[G]ot [G]
+Coming for to [G:2]carry [D7:2]me [G]home [G]
 
-# When the Saints Go Marching In | folk | G | Traditionnel
-Oh, when the [G]saints go marching in
-Oh, when the saints go marching [D7]in
-Oh Lord, I [G]want to be in that [C]number
-When the [G]saints go [D7]marching [G]in
+# When the Saints Go Marching In | folk | G | Trad. | D-DU-UDU | 112
+Oh, when the [G]saints go marching [G]in
+Oh, when the [G]saints go marching [D7]in [D7]
+Oh Lord, I [G]want to [G]be in that [C]number [C]
+When the [G]saints go [D7]marching [G]in [G]
 
-# Red River Valley | folk | G | Traditionnel
-From this [G]valley they say you are going
-We will miss your bright eyes and sweet [D7]smile
-For they [G]say you are taking the [C]sunshine
-That has [D7]brightened our pathway a[G]while
+# Red River Valley | folk | G | Trad. | D-DU-UDU | 96
+From this [G]valley they [G]say you are [G]going [G]
+We will [G]miss your bright [G]eyes and sweet [D7]smile [D7]
+For they [G]say you are [G]taking the [C]sunshine [C]
+That has [D7]brightened our [D7]pathway a[G]while [G]
 
-# Auld Lang Syne | folk | G | Robert Burns, 1788. La toune du jour de l'An.
+# Auld Lang Syne | folk | G | Robert Burns, 1788 | D-DU-UDU | 92
 Should [G]auld acquaintance [D7]be forgot
 And [G]never brought to [C]mind?
 Should [G]auld acquaintance [D7]be forgot
-And [Em]auld [C]lang [D7]syne [G]
+And [Em:2]auld [C:2]lang [D7:2]syne [G:2]
 
 For [G]auld lang [D7]syne, my dear
 For [G]auld lang [C]syne
 We'll [G]take a cup of [D7]kindness yet
-For [Em]auld [C]lang [D7]syne [G]
+For [Em:2]auld [C:2]lang [D7:2]syne [G:2]
 
-# Scarborough Fair | folk | Am | Traditionnel anglais
-[Am]Are you going to [G]Scarborough [Am]Fair?
-[C]Parsley, [Am]sage, rose[D]mary and [Am]thyme
-Remember [C]me to one who lives [G]there
-[Am]She once [G]was a true love of [Am]mine
+# Scarborough Fair | folk | Am | Trad. | D-DUDU | 108
+[Am]Are you [Am]going to [G]Scarborough [Am]Fair? [Am]
+[C]Parsley, [Am]sage, rose[D]mary and [Am]thyme [Am]
+Re[Am]member [C]me to [C]one who lives [G]there [G]
+[Am]She once [G]was a [G]true love of [Am]mine [Am]
 
-# Bonne fête | folk | G | Sur l'air de Happy Birthday to You
-Bonne [G]fête à [D7]toi
-Bonne fête à [G]toi
-Bonne fête, bonne [C]fête
-Bonne [G]fête [D7]à [G]toi
+# Bonne fête | folk | G | Happy Birthday to You | D-DUDU | 100
+Bonne [G]fête à [D7]toi [D7]
+Bonne [D7]fête à [G]toi [G]
+Bonne [G]fête, bonne [C]fête [C]
+Bonne [G:2]fête [D7:1]à [G]toi
 </script>
 
 </main>
@@ -494,11 +522,155 @@ function midiOf(n){var m=RE.exec(n);return 12*(+m[3]+1)+SEMI[m[1]]+(m[2]==="#"?1
 function freqOf(midi){return state.a4*Math.pow(2,(midi-69)/12);}
 function noteHTML(n){var m=RE.exec(n);return m[1]+(m[2]?"<sup>"+acc(m[2])+"</sup>":"")+"<sub>"+m[3]+"</sub>";}
 function plain(n){var m=RE.exec(n);return m[1]+acc(m[2])+m[3];}
-function french(n){var m=RE.exec(n);return FR[m[1]]+acc(m[2]);}
+function french(n){var m=RE.exec(n),s=SOL[LANG];return s?s[m[1]]+acc(m[2]):"";}
+function nm(n){var s=french(n);return s?s+" ("+plain(n)+")":plain(n);}
+function nword(n){var m=RE.exec(n);return french(n)||m[1]+acc(m[2]);}
+function chordName(ch){var m=/^([A-G])(♭?)(m7|m|7)?( barré)?$/.exec(ch[0]),q=QUAL[LANG]||QUAL.fr,s=SOL[LANG];if(!m)return ch[1];
+  return(s?s[m[1]]:m[1])+(m[2]?q[4]:"")+q[m[3]==="m7"?3:m[3]==="m"?1:m[3]==="7"?2:0]+(m[4]?q[5]:"");}
+function chordShow(ch){return ch[0].replace("barré",T("barré"));}
 function $(id){return document.getElementById(id);}
 
-var state={inst:"g6",tuning:0,a4:440,tone:true,view:"tune",chord:0,guided:true,pview:false};
-try{var s=JSON.parse(localStorage.getItem("accordeur.v1")||"null");if(s){["inst","tuning","a4","tone","view","chord","guided","pview"].forEach(function(k){if(k in s)state[k]=s[k];});}}catch(e){}
+var state={inst:"g6",tuning:0,a4:440,tone:true,view:"tune",chord:0,guided:true,pview:false,lang:""};
+try{var s=JSON.parse(localStorage.getItem("accordeur.v1")||"null");if(s){["inst","tuning","a4","tone","view","chord","guided","pview","lang"].forEach(function(k){if(k in s)state[k]=s[k];});}}catch(e){}
+var LANG=(function(){var ok={fr:1,en:1,es:1,pt:1,de:1},l=state.lang||String(navigator.language||"fr").slice(0,2).toLowerCase();return ok[l]?l:"fr";})();
+/* ---- Langues: la clé est le texte français; valeurs dans l'ordre [en, es, pt, de]. ---- */
+var LANGS=[["fr","Français"],["en","English"],["es","Español"],["pt","Português"],["de","Deutsch"]],LIDX={en:0,es:1,pt:2,de:3};
+var SOL={fr:{C:"Do",D:"Ré",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"},es:{C:"Do",D:"Re",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"},pt:{C:"Dó",D:"Ré",E:"Mi",F:"Fá",G:"Sol",A:"Lá",B:"Si"}};
+var QUAL={fr:[" majeur"," mineur"," septième"," mineur 7"," bémol"," barré"],en:[" major"," minor"," seventh"," minor seventh"," flat"," (barre)"],
+  es:[" mayor"," menor"," séptima"," menor séptima"," bemol"," con cejilla"],pt:[" maior"," menor"," com sétima"," menor com sétima"," bemol"," com pestana"],
+  de:["-Dur","-Moll"," Septakkord"," Moll-Septakkord","♭"," (Barré)"]};
+var TR={
+"Accordeur":["Tuner","Afinador","Afinador","Stimmgerät"],
+"Accorder":["Tune","Afinar","Afinar","Stimmen"],
+"Accords":["Chords","Acordes","Acordes","Akkorde"],
+"Tounes":["Songs","Canciones","Músicas","Songs"],
+"Accordage":["Tuning","Afinación","Afinação","Stimmung"],
+"En attente":["Waiting","En espera","Aguardando","Bereit"],
+"Touche une note pour l'entendre.":["Tap a note to hear it.","Toca una nota para escucharla.","Toque numa nota para ouvi-la.","Tippe auf eine Note, um sie zu hören."],
+"Écart":["Offset","Desvío","Desvio","Abweichung"],
+"Fréquence":["Frequency","Frecuencia","Frequência","Frequenz"],
+"Cible":["Target","Objetivo","Alvo","Ziel"],
+"Activer le micro":["Turn on the mic","Activar el micrófono","Ativar o microfone","Mikrofon einschalten"],
+"Arrêter le micro":["Turn off the mic","Apagar el micrófono","Desligar o microfone","Mikrofon ausschalten"],
+"Une corde à la fois":["One string at a time","Una cuerda a la vez","Uma corda de cada vez","Eine Saite nach der anderen"],
+"Jouer la note au toucher":["Play the note on tap","Sonar la nota al tocar","Tocar a nota ao toque","Note beim Antippen spielen"],
+"Vue de face":["Front view","Vista de frente","Vista de frente","Ansicht von vorn"],
+"Ma vue en jouant":["My view while playing","Mi vista al tocar","Minha visão ao tocar","Meine Sicht beim Spielen"],
+"Écouter l'accord":["Hear the chord","Escuchar el acorde","Ouvir o acorde","Akkord anhören"],
+"Guitare 6 cordes, accordage standard. Chiffres: 1 index, 2 majeur, 3 annulaire, 4 auriculaire. × corde muette, ○ corde à vide.":["6-string guitar, standard tuning. Numbers: 1 index, 2 middle, 3 ring, 4 pinky. × muted string, ○ open string.","Guitarra de 6 cuerdas, afinación estándar. Números: 1 índice, 2 medio, 3 anular, 4 meñique. × cuerda muda, ○ cuerda al aire.","Violão de 6 cordas, afinação padrão. Números: 1 indicador, 2 médio, 3 anelar, 4 mínimo. × corda abafada, ○ corda solta.","6-saitige Gitarre, Standardstimmung. Zahlen: 1 Zeigefinger, 2 Mittelfinger, 3 Ringfinger, 4 kleiner Finger. × gedämpfte Saite, ○ leere Saite."],
+"Doigtés d'après le Guitar Chord Handbook de Bill Matney et Brenna Niemuth, Université du Kansas (CC BY-NC 4.0). Dessins originaux.":["Fingerings based on the Guitar Chord Handbook by Bill Matney and Brenna Niemuth, University of Kansas (CC BY-NC 4.0). Original drawings.","Digitaciones según el Guitar Chord Handbook de Bill Matney y Brenna Niemuth, Universidad de Kansas (CC BY-NC 4.0). Dibujos originales.","Digitações segundo o Guitar Chord Handbook de Bill Matney e Brenna Niemuth, Universidade do Kansas (CC BY-NC 4.0). Desenhos originais.","Fingersätze nach dem Guitar Chord Handbook von Bill Matney und Brenna Niemuth, University of Kansas (CC BY-NC 4.0). Eigene Zeichnungen."],
+"Ajouter une de mes tounes":["Add one of my songs","Añadir una de mis canciones","Adicionar uma música minha","Eigenen Song hinzufügen"],
+"Écris les paroles et place un accord entre crochets au début de chaque mesure, juste avant la syllabe où il tombe. Exemple: [G]Bonjour mon [D7]ami.":["Type the lyrics and put a chord in brackets at the start of each bar, right before the syllable it lands on. Example: [G]Hello my [D7]friend.","Escribe la letra y pon un acorde entre corchetes al inicio de cada compás, justo antes de la sílaba donde cae. Ejemplo: [G]Hola mi [D7]amigo.","Escreva a letra e ponha um acorde entre colchetes no início de cada compasso, logo antes da sílaba em que ele cai. Exemplo: [G]Olá meu [D7]amigo.","Schreib den Text und setze am Anfang jedes Takts einen Akkord in eckige Klammern, direkt vor die Silbe, auf die er fällt. Beispiel: [G]Hallo mein [D7]Freund."],
+"Enregistrer la toune":["Save the song","Guardar la canción","Salvar a música","Song speichern"],
+"Tes tounes restent sur cet appareil seulement.":["Your songs stay on this device only.","Tus canciones se quedan solo en este dispositivo.","Suas músicas ficam só neste aparelho.","Deine Songs bleiben nur auf diesem Gerät."],
+"Une toune connue qui n'est pas ici?":["A well-known song that isn't here?","¿Una canción conocida que no está aquí?","Uma música conhecida que não está aqui?","Ein bekannter Song fehlt hier?"],
+"Les tounes récentes sont protégées par le droit d'auteur: l'application ne peut pas les contenir. Cherche leurs accords sur le web, puis ajoute-les à tes tounes.":["Recent songs are protected by copyright, so the app can't include them. Look up their chords on the web, then add them to your songs.","Las canciones recientes están protegidas por derechos de autor: la aplicación no puede incluirlas. Busca sus acordes en la web y añádelas a tus canciones.","As músicas recentes são protegidas por direitos autorais: o aplicativo não pode incluí-las. Procure as cifras na web e adicione às suas músicas.","Neuere Songs sind urheberrechtlich geschützt, die App darf sie nicht enthalten. Such ihre Akkorde im Web und füge sie deinen Songs hinzu."],
+"Chercher ses accords sur le web":["Search its chords on the web","Buscar sus acordes en la web","Procurar a cifra na web","Akkorde im Web suchen"],
+"‹ Toutes les tounes":["‹ All songs","‹ Todas las canciones","‹ Todas as músicas","‹ Alle Songs"],
+"Tonalité":["Key","Tonalidad","Tom","Tonart"],
+"Supprimer":["Delete","Eliminar","Excluir","Löschen"],
+"Confirmer la suppression":["Confirm delete","Confirmar eliminación","Confirmar exclusão","Löschen bestätigen"],
+"Touche un accord pour voir la position de la main. Les accords et le rythme proposés sont un accompagnement simple: fie-toi à ton oreille.":["Tap a chord to see the hand position. The chords and rhythm shown are a simple accompaniment: trust your ear.","Toca un acorde para ver la posición de la mano. Los acordes y el ritmo propuestos son un acompañamiento sencillo: fíate de tu oído.","Toque num acorde para ver a posição da mão. Os acordes e o ritmo sugeridos são um acompanhamento simples: confie no seu ouvido.","Tippe auf einen Akkord, um die Handhaltung zu sehen. Akkorde und Rhythmus sind eine einfache Begleitung: Vertrau deinem Ohr."],
+"Chercher une toune":["Search for a song","Buscar una canción","Procurar uma música","Song suchen"],
+"Titre de la toune":["Song title","Título de la canción","Título da música","Songtitel"],
+"[G]Première ligne avec ses [D7]accords":["[G]First line with its [D7]chords","[G]Primera línea con sus [D7]acordes","[G]Primeira linha com seus [D7]acordes","[G]Erste Zeile mit ihren [D7]Akkorden"],
+"Titre et artiste":["Title and artist","Título y artista","Título e artista","Titel und Interpret"],
+"Jouer":["Play","Tocar","Tocar","Abspielen"],
+"Pause":["Pause","Pausa","Pausa","Pause"],
+"Tempo":["Tempo","Tempo","Andamento","Tempo"],
+"Grattage":["Strumming","Rasgueo","Batida","Schlagmuster"],
+"Son de guitare":["Guitar sound","Sonido de guitarra","Som de violão","Gitarrenklang"],
+"Métronome":["Metronome","Metrónomo","Metrônomo","Metronom"],
+"↓ gratte vers le bas, ↑ vers le haut. Touche une ligne pour repartir de là.":["↓ strum down, ↑ strum up. Tap a line to restart from there.","↓ rasguea hacia abajo, ↑ hacia arriba. Toca una línea para retomar desde ahí.","↓ bata para baixo, ↑ para cima. Toque numa linha para recomeçar dali.","↓ Abschlag, ↑ Aufschlag. Tippe auf eine Zeile, um von dort weiterzuspielen."],
+"Toutes les cordes sont accordées":["All strings are in tune","Todas las cuerdas están afinadas","Todas as cordas estão afinadas","Alle Saiten sind gestimmt"],
+"Étape {0} de {1}":["Step {0} of {1}","Paso {0} de {1}","Passo {0} de {1}","Schritt {0} von {1}"],
+"BIEN!":["GOOD!","¡BIEN!","BOA!","GUT!"],
+"Instrument accordé":["Instrument in tune","Instrumento afinado","Instrumento afinado","Instrument gestimmt"],
+"Accordée ✓":["In tune ✓","Afinada ✓","Afinada ✓","Gestimmt ✓"],
+"Corde accordée.":["String in tune.","Cuerda afinada.","Corda afinada.","Saite gestimmt."],
+"Toutes les cordes sont justes. Bon jam!":["Every string is in tune. Have a great jam!","Todas las cuerdas están afinadas. ¡A tocar!","Todas as cordas estão afinadas. Bom som!","Alle Saiten stimmen. Viel Spaß beim Spielen!"],
+"L'accordeur te guide une corde à la fois, de la plus grave à la plus aiguë. Quand la note est juste et stable, tu entends un son et il passe à la suivante.":["The tuner guides you one string at a time, from lowest to highest. When the note is steady and in tune, you hear a sound and it moves to the next one.","El afinador te guía una cuerda a la vez, de la más grave a la más aguda. Cuando la nota está afinada y estable, oyes un sonido y pasa a la siguiente.","O afinador guia você uma corda de cada vez, da mais grave à mais aguda. Quando a nota fica afinada e estável, você ouve um som e ele passa para a próxima.","Das Stimmgerät führt dich Saite für Saite, von der tiefsten zur höchsten. Wenn der Ton stabil stimmt, hörst du ein Signal und es geht zur nächsten."],
+"Joue une corde: l'accordeur la reconnaît tout seul. Touche une note pour viser cette corde.":["Play a string: the tuner recognizes it on its own. Tap a note to target that string.","Toca una cuerda: el afinador la reconoce solo. Toca una nota para apuntar a esa cuerda.","Toque uma corda: o afinador a reconhece sozinho. Toque numa nota para mirar nessa corda.","Spiel eine Saite: Das Stimmgerät erkennt sie selbst. Tippe auf eine Note, um diese Saite zu wählen."],
+"Note de référence":["Reference note","Nota de referencia","Nota de referência","Referenzton"],
+"Accorde ta corde jusqu'à entendre la même note.":["Tune your string until you hear the same note.","Afina tu cuerda hasta oír la misma nota.","Afine sua corda até ouvir a mesma nota.","Stimme deine Saite, bis du denselben Ton hörst."],
+"Le micro est bloqué dans cet aperçu. Ici, tu peux accorder à l'oreille avec les notes de référence. L'écoute au micro fonctionne quand l'accordeur est ouvert à sa propre adresse https.":["The mic is blocked in this preview. Here you can tune by ear with the reference notes. Mic listening works when the tuner is opened at its own https address.","El micrófono está bloqueado en esta vista previa. Aquí puedes afinar de oído con las notas de referencia. La escucha por micrófono funciona cuando el afinador se abre en su propia dirección https.","O microfone está bloqueado nesta prévia. Aqui você pode afinar de ouvido com as notas de referência. A escuta pelo microfone funciona quando o afinador é aberto no seu próprio endereço https.","Das Mikrofon ist in dieser Vorschau gesperrt. Hier kannst du nach Gehör mit den Referenztönen stimmen. Das Mikrofon funktioniert, wenn das Stimmgerät unter seiner eigenen https-Adresse geöffnet wird."],
+"Le micro exige une adresse https. Ouvre l'accordeur depuis son adresse hébergée; les notes de référence fonctionnent déjà ici.":["The mic requires an https address. Open the tuner from its hosted address; the reference notes already work here.","El micrófono requiere una dirección https. Abre el afinador desde su dirección alojada; las notas de referencia ya funcionan aquí.","O microfone exige um endereço https. Abra o afinador pelo endereço hospedado; as notas de referência já funcionam aqui.","Das Mikrofon braucht eine https-Adresse. Öffne das Stimmgerät über seine gehostete Adresse; die Referenztöne funktionieren schon hier."],
+"Ce navigateur ne permet pas l'analyse audio.":["This browser doesn't support audio analysis.","Este navegador no permite el análisis de audio.","Este navegador não permite análise de áudio.","Dieser Browser unterstützt keine Audioanalyse."],
+"Aucun micro détecté sur cet appareil.":["No microphone found on this device.","No se detectó ningún micrófono en este dispositivo.","Nenhum microfone detectado neste aparelho.","Kein Mikrofon auf diesem Gerät gefunden."],
+"Accès au micro refusé. Autorise le micro pour ce site dans les réglages du navigateur, puis réessaie.":["Mic access was denied. Allow the microphone for this site in your browser settings, then try again.","Acceso al micrófono denegado. Permite el micrófono para este sitio en los ajustes del navegador y vuelve a intentarlo.","Acesso ao microfone negado. Permita o microfone para este site nos ajustes do navegador e tente de novo.","Mikrofonzugriff verweigert. Erlaube das Mikrofon für diese Seite in den Browsereinstellungen und versuch es erneut."],
+"Impossible d'ouvrir le micro ({0}). Ferme les autres applications qui l'utilisent et réessaie.":["Couldn't open the mic ({0}). Close other apps that use it and try again.","No se pudo abrir el micrófono ({0}). Cierra las otras aplicaciones que lo usan y vuelve a intentarlo.","Não foi possível abrir o microfone ({0}). Feche os outros aplicativos que o usam e tente de novo.","Mikrofon konnte nicht geöffnet werden ({0}). Schließ andere Apps, die es nutzen, und versuch es erneut."],
+"trop bas":["too low","muy grave","muito grave","zu tief"],
+"trop haut":["too high","muy aguda","muito aguda","zu hoch"],
+"J'écoute":["Listening","Escuchando","Ouvindo","Ich höre zu"],
+"Joue une seule corde, près du micro.":["Play a single string, close to the mic.","Toca una sola cuerda, cerca del micrófono.","Toque uma só corda, perto do microfone.","Spiel eine einzelne Saite nah am Mikrofon."],
+"Active le micro pour voir la note jouée.":["Turn on the mic to see the note played.","Activa el micrófono para ver la nota tocada.","Ative o microfone para ver a nota tocada.","Schalte das Mikrofon ein, um den gespielten Ton zu sehen."],
+"Joue cette corde":["Play this string","Toca esta cuerda","Toque esta corda","Spiel diese Saite"],
+"{0}: joue-la seule, près du micro.":["{0}: play it alone, close to the mic.","{0}: tócala sola, cerca del micrófono.","{0}: toque só ela, perto do microfone.","{0}: Spiel sie allein, nah am Mikrofon."],
+"Touche la note pour l'entendre, ou active le micro.":["Tap the note to hear it, or turn on the mic.","Toca la nota para escucharla, o activa el micrófono.","Toque na nota para ouvi-la, ou ative o microfone.","Tippe auf die Note, um sie zu hören, oder schalte das Mikrofon ein."],
+"Juste":["In tune","Afinada","Afinada","Stimmt"],
+"Trop bas":["Too low","Muy grave","Muito grave","Zu tief"],
+"Trop haut":["Too high","Muy aguda","Muito aguda","Zu hoch"],
+"Parfait, passe à la corde suivante.":["Perfect, move on to the next string.","Perfecto, pasa a la siguiente cuerda.","Perfeito, passe para a próxima corda.","Perfekt, weiter zur nächsten Saite."],
+"Beaucoup trop bas: serre la corde.":["Much too low: tighten the string.","Demasiado grave: tensa la cuerda.","Grave demais: aperte a corda.","Viel zu tief: Saite spannen."],
+"Serre un peu la corde.":["Tighten the string a little.","Tensa un poco la cuerda.","Aperte um pouco a corda.","Saite etwas spannen."],
+"Beaucoup trop haut: desserre la corde.":["Much too high: loosen the string.","Demasiado aguda: afloja la cuerda.","Aguda demais: afrouxe a corda.","Viel zu hoch: Saite lockern."],
+"Desserre un peu la corde.":["Loosen the string a little.","Afloja un poco la cuerda.","Afrouxe um pouco a corda.","Saite etwas lockern."],
+"On dirait plutôt la note {0} ({1}). Vérifie que tu joues la bonne corde.":["That sounds more like {0} ({1}). Check that you're playing the right string.","Suena más bien a {0} ({1}). Comprueba que tocas la cuerda correcta.","Parece mais a nota {0} ({1}). Confira se está tocando a corda certa.","Das klingt eher nach {0} ({1}). Prüf, ob du die richtige Saite spielst."],
+"Paire {0}, 1re corde":["Pair {0}, 1st string","Par {0}, 1.ª cuerda","Par {0}, 1ª corda","Paar {0}, 1. Saite"],
+"Paire {0}, 2e corde":["Pair {0}, 2nd string","Par {0}, 2.ª cuerda","Par {0}, 2ª corda","Paar {0}, 2. Saite"],
+"Corde 5 (courte)":["String 5 (short)","Cuerda 5 (corta)","Corda 5 (curta)","Saite 5 (kurz)"],
+"Corde {0}":["String {0}","Cuerda {0}","Corda {0}","Saite {0}"],
+"5e courte":["short 5th","5.ª corta","5ª curta","kurze 5."],
+"Ta vue en jouant: tête de la guitare à gauche, corde grave en bas, ta main arrive par le haut.":["Your view while playing: headstock on the left, low string at the bottom, your hand comes in from the top.","Tu vista al tocar: clavijero a la izquierda, cuerda grave abajo, tu mano llega desde arriba.","Sua visão ao tocar: cabeça do violão à esquerda, corda grave embaixo, sua mão chega por cima.","Deine Sicht beim Spielen: Kopfplatte links, tiefe Saite unten, deine Hand kommt von oben."],
+"Vue de face, comme sur une photo du guitariste: tête de la guitare à droite, corde grave en haut.":["Front view, like a photo of the guitarist: headstock on the right, low string at the top.","Vista de frente, como en una foto del guitarrista: clavijero a la derecha, cuerda grave arriba.","Vista de frente, como numa foto do violonista: cabeça do violão à direita, corda grave em cima.","Ansicht von vorn, wie auf einem Foto des Gitarristen: Kopfplatte rechts, tiefe Saite oben."],
+"grave":["low","grave","grave","tief"],
+"aiguë":["high","aguda","aguda","hoch"],
+"frette":["fret","traste","casa","Bund"],
+"Toutes":["All","Todas","Todas","Alle"],
+"Québec et France":["Québec and France","Quebec y Francia","Quebec e França","Québec und Frankreich"],
+"Noël":["Christmas","Navidad","Natal","Weihnachten"],
+"Folk anglais":["English folk","Folk inglés","Folk inglês","Englischer Folk"],
+"Mes tounes":["My songs","Mis canciones","Minhas músicas","Meine Songs"],
+"Ajoutée par toi":["Added by you","Añadida por ti","Adicionada por você","Von dir hinzugefügt"],
+"Tu n'as pas encore ajouté de toune. Le formulaire est juste en dessous.":["You haven't added a song yet. The form is just below.","Aún no has añadido ninguna canción. El formulario está justo abajo.","Você ainda não adicionou nenhuma música. O formulário está logo abaixo.","Du hast noch keinen Song hinzugefügt. Das Formular ist direkt darunter."],
+"Aucune toune ne correspond.":["No song matches.","Ninguna canción coincide.","Nenhuma música corresponde.","Kein passender Song."],
+"origine":["original","original","original","Original"],
+"Pas encore de schéma":["No diagram yet","Aún sin diagrama","Ainda sem diagrama","Noch kein Diagramm"],
+"Il faut un titre et au moins une ligne de paroles.":["A title and at least one line of lyrics are needed.","Hace falta un título y al menos una línea de letra.","É preciso um título e pelo menos uma linha de letra.","Ein Titel und mindestens eine Textzeile sind nötig."],
+"Toune enregistrée sur cet appareil. Tu la retrouves dans « Mes tounes ».":["Song saved on this device. You'll find it under My songs.","Canción guardada en este dispositivo. La encuentras en Mis canciones.","Música salva neste aparelho. Você a encontra em Minhas músicas.","Song auf diesem Gerät gespeichert. Du findest ihn unter Meine Songs."],
+"La toune est ajoutée pour cette session, mais cet appareil refuse de la garder en mémoire.":["The song is added for this session, but this device won't keep it in storage.","La canción se añadió para esta sesión, pero este dispositivo no permite guardarla.","A música foi adicionada para esta sessão, mas este aparelho não permite guardá-la.","Der Song ist für diese Sitzung hinzugefügt, aber dieses Gerät speichert ihn nicht."],
+"accords guitare":["guitar chords","acordes guitarra","cifra violão","Gitarre Akkorde"],
+"Guitare":["Guitar","Guitarra","Violão","Gitarre"],
+"Basse":["Bass","Bajo","Baixo","Bass"],
+"Banjo":["Banjo","Banjo","Banjo","Banjo"],
+"Mandoline":["Mandolin","Mandolina","Bandolim","Mandoline"],
+"Ukulélé":["Ukulele","Ukelele","Ukulele","Ukulele"],
+"Chromatique":["Chromatic","Cromático","Cromático","Chromatisch"],
+"6 cordes":["6 strings","6 cuerdas","6 cordas","6 Saiten"],
+"12 cordes":["12 strings","12 cuerdas","12 cordas","12 Saiten"],
+"4 cordes":["4 strings","4 cuerdas","4 cordas","4 Saiten"],
+"5 cordes":["5 strings","5 cuerdas","5 cordas","5 Saiten"],
+"4 chœurs":["4 courses","4 órdenes","4 pares","4 Chöre"],
+"toute note":["any note","cualquier nota","qualquer nota","jeder Ton"],
+"Un demi-ton plus bas":["Half step down","Medio tono abajo","Meio tom abaixo","Halbton tiefer"],
+"Un ton plus bas":["Whole step down","Un tono abajo","Um tom abaixo","Ganzton tiefer"],
+"Standard (Si grave)":["Standard (low B)","Estándar (Si grave)","Padrão (Si grave)","Standard (tiefes H)"],
+"Do aigu":["High C","Do agudo","Dó agudo","Hohes C"],
+"Do (Drop C)":["C (Drop C)","Do (Drop C)","Dó (Drop C)","C (Drop C)"],
+"Sawmill (Sol modal)":["Sawmill (G modal)","Sawmill (Sol modal)","Sawmill (Sol modal)","Sawmill (G modal)"],
+"Standard (Sol aigu)":["Standard (high G)","Estándar (Sol agudo)","Padrão (Sol agudo)","Standard (hohes G)"],
+"Sol grave":["Low G","Sol grave","Sol grave","Tiefes G"],
+"Baryton":["Baritone","Barítono","Barítono","Bariton"],
+"Toutes les notes":["All notes","Todas las notas","Todas as notas","Alle Töne"],
+"Les 4 paires graves sont à l'octave, les 2 aiguës à l'unisson. L'ordre des clés varie selon le fabricant: suis chaque corde jusqu'à sa clé.":["The 4 low pairs are in octaves, the 2 high ones in unison. Peg order varies by maker: follow each string to its peg.","Los 4 pares graves van a la octava, los 2 agudos al unísono. El orden de las clavijas varía según el fabricante: sigue cada cuerda hasta su clavija.","Os 4 pares graves são em oitava, os 2 agudos em uníssono. A ordem das tarraxas varia conforme o fabricante: siga cada corda até a tarraxa.","Die 4 tiefen Paare sind in Oktaven gestimmt, die 2 hohen im Einklang. Die Reihenfolge der Wirbel variiert je nach Hersteller: Folge jeder Saite bis zu ihrem Wirbel."],
+"La 5e corde est la courte, la plus aiguë.":["The 5th string is the short one, the highest.","La 5.ª cuerda es la corta, la más aguda.","A 5ª corda é a curta, a mais aguda.","Die 5. Saite ist die kurze, die höchste."],
+"Accorde les deux cordes de chaque chœur sur la même note, une à la fois.":["Tune both strings of each course to the same note, one at a time.","Afina las dos cuerdas de cada orden a la misma nota, una a la vez.","Afine as duas cordas de cada par na mesma nota, uma de cada vez.","Stimme beide Saiten jedes Chors auf denselben Ton, eine nach der anderen."],
+"Affiche la note la plus proche, peu importe l'instrument.":["Shows the nearest note, whatever the instrument.","Muestra la nota más cercana, sea cual sea el instrumento.","Mostra a nota mais próxima, seja qual for o instrumento.","Zeigt den nächstgelegenen Ton, egal welches Instrument."],
+"barré":["barre","cejilla","pestana","Barré"]
+};
+function T(s){var r=TR[s],i=LIDX[LANG],o=(LANG==="fr"||!r||i==null||!r[i])?s:r[i],a=arguments;
+  return o.replace(/\{(\d)\}/g,function(_,n){return a[+n+1]==null?"":a[+n+1];});}
+
 function save(){try{localStorage.setItem("accordeur.v1",JSON.stringify(state));}catch(e){}}
 function inst(){for(var i=0;i<INST.length;i++)if(INST[i].id===state.inst)return INST[i];state.inst="g6";return INST[0];}
 
@@ -508,7 +680,7 @@ function renderChips(){
   var c=$("chips");c.innerHTML="";
   INST.forEach(function(I){
     var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",I.id===state.inst);
-    b.innerHTML="<b>"+I.name+"</b><small>"+I.sub+"</small>";
+    b.innerHTML="<b>"+T(I.name)+"</b><small>"+T(I.sub)+"</small>";
     b.onclick=function(){state.inst=I.id;state.tuning=0;save();renderChips();renderTuning();};
     c.appendChild(b);
   });
@@ -516,10 +688,10 @@ function renderChips(){
 function renderTuning(){
   var I=inst(),sel=$("tuningSel");sel.innerHTML="";
   if(state.tuning>=I.tunings.length)state.tuning=0;
-  I.tunings.forEach(function(t,i){
-    var o=document.createElement("option"),seen="",letters=t[1]?t[1].split(" ").map(function(n){var m=RE.exec(n);return m[1]+acc(m[2]);}):[];
+  I.tunings.forEach(function(tu,i){
+    var o=document.createElement("option"),seen="",letters=tu[1]?tu[1].split(" ").map(function(n){var m=RE.exec(n);return m[1]+acc(m[2]);}):[];
     if(I.id==="g12"||I.id==="md")letters=letters.filter(function(x,k){return k%2===1;});
-    o.value=i;o.textContent=t[0]+(letters.length?"  ("+letters.join(" ")+")":"");sel.appendChild(o);});
+    o.value=i;o.textContent=T(tu[0])+(letters.length?"  ("+letters.join(" ")+")":"");sel.appendChild(o);});
   sel.value=state.tuning;sel.disabled=I.tunings.length<2;
   renderNeck();
 }
@@ -573,7 +745,7 @@ function renderNeck(){
       o.push('<line class="sline" data-s="0" x1="'+sx+'" y1="'+H+'" x2="'+sx+'" y2="'+shortY+'" stroke="#dccfa9" stroke-width="0.9"/>');
       pegs.push('<line x1="'+sx+'" y1="'+shortY+'" x2="'+kx2+'" y2="'+shortY+'" stroke="#9aa6b2" stroke-width="3"/><circle cx="'+sx+'" cy="'+shortY+'" r="4" fill="#d5dbe1" stroke="#7d8894"/>'+
         '<rect class="knob" data-s="0" x="'+(kx2-12)+'" y="'+(shortY-8)+'" width="12" height="16" rx="5" fill="#cfd6dd" stroke="#7d8894"/><line x1="'+(kx2-12)+'" y1="'+shortY+'" x2="'+(bx2+18)+'" y2="'+shortY+'" stroke="#4a6482" stroke-width="1"/>');
-      bubs.push(bubble(0,bx2,shortY,s0,-1,"5e courte"));
+      bubs.push(bubble(0,bx2,shortY,s0,-1,T("5e courte")));
     }
     o.push(pegs.join(""));
     o.push('<rect x="0" y="'+nutY+'" width="360" height="'+neckLen+'" fill="url(#fade)" pointer-events="none"/>');
@@ -590,7 +762,7 @@ function renderNeck(){
   setHint();idle(true);
 }
 function bubble(i,bx,y,st,side,extra){
-  var t=french(st.name)+(extra?" · "+extra:"");
+  var fn=french(st.name),t=fn+(fn&&extra?" · ":"")+(extra||"");
   return '<g class="bub" data-i="'+i+'" role="button" tabindex="0" aria-label="'+french(st.name)+" "+plain(st.name)+(extra?", "+extra:"")+'">'+
     '<circle cx="'+bx+'" cy="'+y+'" r="18"/><text x="'+bx+'" y="'+(y+4.5)+'" text-anchor="middle">'+plain(st.name)+'</text>'+
     '<text class="chk" x="'+(bx+side*-13)+'" y="'+(y-11)+'" text-anchor="middle">✓</text></g>'+
@@ -598,9 +770,9 @@ function bubble(i,bx,y,st,side,extra){
      '<text class="lbl" x="'+(bx+side*24)+'" y="'+(y+4)+'" text-anchor="'+(side<0?"end":"start")+'">'+t+'</text>');
 }
 function strLabel(i){var I=inst(),n=strings.length;
-  if(I.id==="g12"||I.id==="md")return"Paire "+(n/2-Math.floor(i/2))+", "+(i%2?"2e":"1re")+" corde";
-  if(I.short)return i===0?"Corde 5 (courte)":"Corde "+(5-i);
-  return"Corde "+(n-i);}
+  if(I.id==="g12"||I.id==="md")return T(i%2?"Paire {0}, 2e corde":"Paire {0}, 1re corde",n/2-Math.floor(i/2));
+  if(I.short)return i===0?T("Corde 5 (courte)"):T("Corde {0}",5-i);
+  return T("Corde {0}",n-i);}
 function guidedOn(){return !!state.guided&&strings.length>0;}
 function applyGuide(){
   var g=guidedOn(),box=$("neck");$("guide").hidden=!g;box.classList.toggle("guided",g);
@@ -608,29 +780,29 @@ function applyGuide(){
   strings.forEach(function(st,k){st.el.classList.toggle("sel",k===locked);});
   Array.prototype.forEach.call(box.querySelectorAll(".sline,.knob"),function(el){el.classList.toggle("act",g&&+el.getAttribute("data-s")===locked);});
   if(g){var st=strings[locked],nd=strings.filter(function(s){return s.el.classList.contains("done");}).length;
-    $("gTitle").textContent=strLabel(locked)+" · "+french(st.name)+" ("+plain(st.name)+")";
-    $("gStep").textContent=nd===strings.length?"Toutes les cordes sont accordées":"Étape "+(gpos+1)+" de "+strings.length+(nd?" · "+nd+" accordée"+(nd>1?"s":""):"");}
+    $("gTitle").textContent=strLabel(locked)+" · "+nm(st.name);
+    $("gStep").textContent=nd===strings.length?T("Toutes les cordes sont accordées"):T("Étape {0} de {1}",gpos+1,strings.length)+(nd?" · "+nd+" ✓":"");}
   hist=[];holdIdx=-1;holdCount=0;
 }
 /* Mot de confirmation selon la langue de l'application (une seule langue pour l'instant). */
-var LANG="fr",GOODW={fr:"BIEN!",en:"GOOD!",es:"¡BIEN!"},DONEW={fr:"Instrument accordé",en:"All strings in tune",es:"Instrumento afinado"},idxDoneLabel="";
+var idxDoneLabel="";
 function confirmDone(){
-  idxDoneLabel=locked>=0&&strings[locked]?strLabel(locked)+" · "+french(strings[locked].name):"";
+  idxDoneLabel=locked>=0&&strings[locked]?strLabel(locked)+" · "+nword(strings[locked].name):"";
   var all=strings.every(function(s){return s.el.classList.contains("done");});
   chime(all);try{navigator.vibrate&&navigator.vibrate(all?[60,60,120]:60);}catch(e){}
-  $("bien").innerHTML=esc(GOODW[LANG]||GOODW.fr)+"<small>"+esc(all?(DONEW[LANG]||DONEW.fr):(idxDoneLabel||""))+"</small>";
-  var dl=$("dial");dl.classList.add("pop","ok");setNeedle(0);$("verdict").textContent="Accordée ✓";$("advice").textContent="Corde accordée.";
+  $("bien").innerHTML=esc(T("BIEN!"))+"<small>"+esc(all?T("Instrument accordé"):(idxDoneLabel||""))+"</small>";
+  var dl=$("dial");dl.classList.add("pop","ok");setNeedle(0);$("verdict").textContent=T("Accordée ✓");$("advice").textContent=T("Corde accordée.");
   setTimeout(function(){dl.classList.remove("pop");},all?1400:950);
   if(!guidedOn())return;
   advancing=true;
   setTimeout(function(){advancing=false;if(!guidedOn())return;
     if(!all){for(var s=1;s<=order.length;s++){var p=(gpos+s)%order.length;if(!strings[order[p]].el.classList.contains("done")){gpos=p;break;}}}
     applyGuide();idle(true);
-    if(all){$("verdict").textContent="Instrument accordé";$("advice").textContent="Toutes les cordes sont justes. Bon jam!";$("dial").classList.add("ok");}
+    if(all){$("verdict").textContent=T("Instrument accordé");$("advice").textContent=T("Toutes les cordes sont justes. Bon jam!");$("dial").classList.add("ok");}
   },all?1400:950);
 }
 function setHint(){
-  var I=inst(),t=I.hint||(guidedOn()?"L'accordeur te guide une corde à la fois, de la plus grave à la plus aiguë. Quand la note est juste et stable, tu entends un son et il passe à la suivante.":"")||(listening&&strings.length?"Joue une corde: l'accordeur la reconnaît tout seul. Touche une note pour viser cette corde.":"");
+  var I=inst(),t=(I.hint?T(I.hint):"")||(guidedOn()?T("L'accordeur te guide une corde à la fois, de la plus grave à la plus aiguë. Quand la note est juste et stable, tu entends un son et il passe à la suivante."):"")||(listening&&strings.length?T("Joue une corde: l'accordeur la reconnaît tout seul. Touche une note pour viser cette corde."):"");
   $("hint").textContent=t;$("hint").hidden=!t;
 }
 function tapString(i){
@@ -639,23 +811,23 @@ function tapString(i){
   strings.forEach(function(st,k){st.el.classList.toggle("sel",k===locked);});
   if(locked>=0&&!listening){
     $("note").innerHTML=noteHTML(strings[i].name);$("fr").textContent=french(strings[i].name);$("target").textContent=freqOf(strings[i].midi).toFixed(1)+" Hz";
-    $("verdict").textContent="Note de référence";$("advice").textContent="Accorde ta corde jusqu'à entendre la même note.";
+    $("verdict").textContent=T("Note de référence");$("advice").textContent=T("Accorde ta corde jusqu'à entendre la même note.");
   }else if(!listening){idle(true);}
 }
 
 /* ---- Son de référence ---- */
 var ctx=null,muteUntil=0;
 function audio(){if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();}if(ctx.state==="suspended")ctx.resume().catch(function(){});return ctx;}
-function playTone(f,delay,vol){
+function playTone(f,delay,vol,dur){
   var c=audio();if(!c)return;
   try{
     var t=c.currentTime+(delay||0),g=c.createGain(),lp=c.createBiquadFilter();
     lp.type="lowpass";lp.frequency.value=Math.min(6000,Math.max(500,f*6));
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.55,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+2.6);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.55,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||2.6));
     var o=c.createOscillator();o.type="sawtooth";o.frequency.value=f;o.connect(lp);
-    if(f<90){var o2=c.createOscillator(),g2=c.createGain();o2.type="triangle";o2.frequency.value=f*2;g2.gain.value=0.6;o2.connect(g2);g2.connect(lp);o2.start(t);o2.stop(t+2.7);}
-    lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+2.7);
-    muteUntil=performance.now()+2800;
+    if(f<90){var o2=c.createOscillator(),g2=c.createGain();o2.type="triangle";o2.frequency.value=f*2;g2.gain.value=0.6;o2.connect(g2);g2.connect(lp);o2.start(t);o2.stop(t+(dur||2.6)+0.1);}
+    lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+(dur||2.6)+0.1);
+    if(!dur)muteUntil=performance.now()+2800;
   }catch(e){}
 }
 
@@ -699,34 +871,34 @@ var embedded=false;try{embedded=window.self!==window.top;}catch(e){embedded=true
 function showMsg(t,err){var m=$("msg");m.textContent=t;m.hidden=!t;m.classList.toggle("err",!!err);}
 function setupMic(){
   var btn=$("micBtn");
-  if(embedded){btn.hidden=true;showMsg("Le micro est bloqué dans cet aperçu. Ici, tu peux accorder à l'oreille avec les notes de référence. L'écoute au micro fonctionne quand l'accordeur est ouvert à sa propre adresse https.");return;}
+  if(embedded){btn.hidden=true;showMsg(T("Le micro est bloqué dans cet aperçu. Ici, tu peux accorder à l'oreille avec les notes de référence. L'écoute au micro fonctionne quand l'accordeur est ouvert à sa propre adresse https."));return;}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.isSecureContext){
-    btn.hidden=true;showMsg("Le micro exige une adresse https. Ouvre l'accordeur depuis son adresse hébergée; les notes de référence fonctionnent déjà ici.");return;}
+    btn.hidden=true;showMsg(T("Le micro exige une adresse https. Ouvre l'accordeur depuis son adresse hébergée; les notes de référence fonctionnent déjà ici."));return;}
   btn.onclick=function(){listening?stopMic():startMic();};
 }
 function startMic(){
-  var c=audio();if(!c){showMsg("Ce navigateur ne permet pas l'analyse audio.",true);return;}
+  var c=audio();if(!c){showMsg(T("Ce navigateur ne permet pas l'analyse audio."),true);return;}
   showMsg("");
   try{if(navigator.audioSession)navigator.audioSession.type="play-and-record";}catch(e){}
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(s){
     stream=s;var src=c.createMediaStreamSource(s);analyser=c.createAnalyser();analyser.fftSize=8192;analyser.smoothingTimeConstant=0;
     src.connect(analyser);buf=new Float32Array(analyser.fftSize);
-    listening=true;$("micBtn").textContent="Arrêter le micro";$("micBtn").classList.add("on");
+    listening=true;$("micBtn").textContent=T("Arrêter le micro");$("micBtn").classList.add("on");
     setHint();idle(true);
     try{$("dial").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
     try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(function(w){wake=w;}).catch(function(){});}catch(e){}
     requestAnimationFrame(tick);
   }).catch(function(e){
     var n=e&&e.name;
-    showMsg(n==="NotFoundError"?"Aucun micro détecté sur cet appareil.":
-      n==="NotAllowedError"||n==="SecurityError"?"Accès au micro refusé. Autorise le micro pour ce site dans les réglages du navigateur, puis réessaie.":
-      "Impossible d'ouvrir le micro ("+(n||"erreur")+"). Ferme les autres applications qui l'utilisent et réessaie.",true);
+    showMsg(n==="NotFoundError"?T("Aucun micro détecté sur cet appareil."):
+      n==="NotAllowedError"||n==="SecurityError"?T("Accès au micro refusé. Autorise le micro pour ce site dans les réglages du navigateur, puis réessaie."):
+      T("Impossible d'ouvrir le micro ({0}). Ferme les autres applications qui l'utilisent et réessaie.",n||"?"),true);
   });
 }
 function stopMic(){
   listening=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;analyser=null;
   if(wake){try{wake.release();}catch(e){}wake=null;}
-  $("micBtn").textContent="Activer le micro";$("micBtn").classList.remove("on");setHint();idle(true);
+  $("micBtn").textContent=T("Activer le micro");$("micBtn").classList.remove("on");setHint();idle(true);
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden&&listening)stopMic();});
 
@@ -741,7 +913,7 @@ function buildMetro(){
   for(c=-50;c<=50;c+=5){var big=c%10===0,p1=pt(c,R),p2=pt(c,R-(big?13:7));
     o.push('<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="'+(c===0?"#6fd08c":"#4a6482")+'" stroke-width="'+(big?2:1.2)+'"/>');}
   [[-50,"−50"],[0,"0"],[50,"+50"]].forEach(function(l){var q=pt(l[0],R+13);o.push('<text class="lbl" x="'+q[0]+'" y="'+(+q[1]+4)+'" text-anchor="middle">'+l[1]+'</text>');});
-  o.push('<text class="lbl" x="44" y="176" text-anchor="middle">trop bas</text><text class="lbl" x="276" y="176" text-anchor="middle">trop haut</text>');
+  o.push('<text class="lbl" x="44" y="176" text-anchor="middle">'+esc(T("trop bas"))+'</text><text class="lbl" x="276" y="176" text-anchor="middle">'+esc(T("trop haut"))+'</text>');
   o.push('<g id="needle"><line class="ndl" x1="'+px+'" y1="'+py+'" x2="'+px+'" y2="'+(py-R+6)+'" stroke-width="4" stroke-linecap="round"/>'+
     '<rect class="ndl" x="'+(px-10)+'" y="'+(py-R*0.58)+'" width="20" height="13" rx="3" stroke-width="0"/></g>');
   o.push('<circle cx="'+px+'" cy="'+py+'" r="9" fill="#16263a" stroke="#4a6482" stroke-width="2"/></svg>');
@@ -753,13 +925,13 @@ function idle(hard){
   if(hard){
     $("note").textContent="–";$("fr").textContent="";$("cents").textContent="–";$("hz").textContent="–";$("target").textContent="–";
     setNeedle(0);
-    $("verdict").textContent=listening?"J'écoute":"En attente";
-    $("advice").textContent=listening?"Joue une seule corde, près du micro.":(strings.length?"Touche une note pour l'entendre.":"Active le micro pour voir la note jouée.");
+    $("verdict").textContent=T(listening?"J'écoute":"En attente");
+    $("advice").textContent=T(listening?"Joue une seule corde, près du micro.":(strings.length?"Touche une note pour l'entendre.":"Active le micro pour voir la note jouée."));
     strings.forEach(function(st){st.el.classList.remove("hit");});
     if(guidedOn()&&locked>=0){var gs=strings[locked];
       $("note").innerHTML=noteHTML(gs.name);$("fr").textContent=french(gs.name);$("target").textContent=freqOf(gs.midi).toFixed(1)+" Hz";
-      $("verdict").textContent=listening?"Joue cette corde":"En attente";
-      $("advice").textContent=listening?strLabel(locked)+": joue-la seule, près du micro.":"Touche la note pour l'entendre, ou active le micro.";}
+      $("verdict").textContent=T(listening?"Joue cette corde":"En attente");
+      $("advice").textContent=listening?T("{0}: joue-la seule, près du micro.",strLabel(locked)):T("Touche la note pour l'entendre, ou active le micro.");}
   }
 }
 function range(){
@@ -801,19 +973,19 @@ function show(f){
   setNeedle(cents);
   var ok=abs<=5,far=abs>50;
   d.classList.add("live");d.classList.toggle("ok",ok);d.classList.toggle("far",far);
-  $("verdict").textContent=ok?"Juste":cents<0?"Trop bas":"Trop haut";
-  $("advice").textContent=ok?"Parfait, passe à la corde suivante.":
-    cents<0?(far?"Beaucoup trop bas: serre la corde.":"Serre un peu la corde."):(far?"Beaucoup trop haut: desserre la corde.":"Desserre un peu la corde.");
+  $("verdict").textContent=T(ok?"Juste":cents<0?"Trop bas":"Trop haut");
+  $("advice").textContent=T(ok?"Parfait, passe à la corde suivante.":
+    cents<0?(far?"Beaucoup trop bas: serre la corde.":"Serre un peu la corde."):(far?"Beaucoup trop haut: desserre la corde.":"Desserre un peu la corde."));
   strings.forEach(function(st,k){st.el.classList.toggle("hit",k===idx);});
   if(idx>=0){
     if(guidedOn()&&abs>150){var other=-1;strings.forEach(function(s2,k){if(s2.midi!==midi&&Math.abs(1200*Math.log(f/freqOf(s2.midi))/Math.LN2)<45)other=k;});
-      if(other>=0)$("advice").textContent="On dirait plutôt la note "+french(strings[other].name)+" ("+strLabel(other).toLowerCase()+"). Vérifie que tu joues la bonne corde.";}
+      if(other>=0)$("advice").textContent=T("On dirait plutôt la note {0} ({1}). Vérifie que tu joues la bonne corde.",nword(strings[other].name),strLabel(other).toLowerCase());}
     if(ok&&holdIdx===idx){if(++holdCount>=10){var was=strings[idx].el.classList.contains("done");strings[idx].el.classList.add("done");holdIdx=-1;holdCount=0;if(!was)confirmDone();}}
     else{holdIdx=ok?idx:-1;holdCount=0;if(!ok&&abs>12&&locked===idx)strings[idx].el.classList.remove("done");}
   }
 }
 
-function setA4(v){state.a4=Math.max(430,Math.min(450,v));$("a4out").textContent=state.a4+" Hz";$("refLabel").textContent="La = "+state.a4+" Hz";save();
+function setA4(v){state.a4=Math.max(430,Math.min(450,v));$("a4out").textContent=state.a4+" Hz";$("refLabel").textContent=(SOL[LANG]?SOL[LANG].A:"A")+" = "+state.a4+" Hz";save();
   strings.forEach(function(st){st.el.classList.remove("done");});if(strings.length)applyGuide();}
 $("gPrev").onclick=function(){gpos=(gpos+order.length-1)%order.length;applyGuide();idle(true);};
 $("gNext").onclick=function(){gpos=(gpos+1)%order.length;applyGuide();idle(true);};
@@ -837,14 +1009,14 @@ function renderChordChips(){
   var c=$("cchips");c.innerHTML="";
   CH.forEach(function(ch,i){
     var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",i===state.chord);
-    b.innerHTML="<b>"+ch[0]+"</b><small>"+ch[1].replace(" majeur","").replace(" mineur 7"," m7").replace(" mineur"," m").replace(" septième"," 7")+"</small>";
+    b.innerHTML="<b>"+esc(chordShow(ch))+"</b><small>"+esc(chordName(ch))+"</small>";
     b.onclick=function(){state.chord=i;save();renderChordChips();renderChord();strum();};
     c.appendChild(b);
   });
 }
 function chordBox(ch){
   var o=[],i,f,x,y,X0=40,Y0=56,FH=38,bar=ch[4];
-  o.push('<svg class="cbx" viewBox="0 0 230 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma de l\'accord '+ch[1]+'">');
+  o.push('<svg class="cbx" viewBox="0 0 230 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(chordName(ch))+'">');
   o.push('<rect x="30" y="'+Y0+'" width="170" height="'+(FH*5)+'" fill="#3b2416"/><rect x="29" y="'+(Y0-6)+'" width="172" height="7" rx="1.5" fill="#efe7d2"/>');
   for(f=1;f<=5;f++){o.push('<rect x="30" y="'+(Y0+f*FH-1)+'" width="170" height="2" fill="#c9c4b8"/>');
     if(f%2)o.push('<text class="lbl" x="14" y="'+(Y0+(f-0.5)*FH+4)+'" text-anchor="middle">'+f+'</text>');}
@@ -862,10 +1034,10 @@ function chordBox(ch){
 function renderChord(){
   if(!(state.chord>=0&&state.chord<CH.length))state.chord=0;
   var ch=CH[state.chord];
-  $("cname").textContent=ch[0];$("cfr").textContent=ch[1];$("cdiag").innerHTML=chordBox(ch);
+  $("cname").textContent=chordShow(ch);$("cfr").textContent=chordName(ch);$("cdiag").innerHTML=chordBox(ch);
   $("chandDraw").innerHTML=drawHand(ch);
   $("vFace").setAttribute("aria-pressed",!state.pview);$("vMoi").setAttribute("aria-pressed",!!state.pview);
-  $("vCap").textContent=state.pview?"Ta vue en jouant: tête de la guitare à gauche, corde grave en bas, ta main arrive par le haut.":"Vue de face, comme sur une photo du guitariste: tête de la guitare à droite, corde grave en haut.";
+  $("vCap").textContent=T(state.pview?"Ta vue en jouant: tête de la guitare à gauche, corde grave en bas, ta main arrive par le haut.":"Vue de face, comme sur une photo du guitariste: tête de la guitare à droite, corde grave en haut.");
 }
 /* Main dessinée: chaque doigt part de la paume et se pose exactement sur sa corde, juste derrière la frette. */
 function drawHand(ch){
@@ -877,7 +1049,7 @@ function drawHand(ch){
   for(i=0;i<6;i++){var c=ch[2].charAt(i),fg=ch[3].charAt(i);if(c==="x"||c==="0")continue;xs.push(TX(+c));
     if(!(bar&&+c===bar[0]&&fg==="1"))tips[fg]={x:TX(+c),y:SY(i)};}
   var handX=250;if(bar)handX=TX(bar[0])-54;else if(xs.length)handX=Math.max(118,Math.min(296,xs.reduce(function(a,b){return a+b;},0)/xs.length));
-  o.push('<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Position de la main pour l\'accord '+ch[1]+'">');
+  o.push('<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(chordName(ch))+'">');
   var thx=handX+46;[1,3,5].forEach(function(n){if(Math.abs(thx-(NUT-(n-0.5)*FW))<30)thx=NUT-(n-0.5)*FW-38;});
   o.push('<ellipse cx="'+X(thx)+'" cy="'+Y(58)+'" rx="17" ry="17" fill="#e8bd98" stroke="#9a6a48" stroke-width="1.5"/>');
   o.push('<path d="M'+P(381,58)+' L'+P(440,50)+' L'+P(440,204)+' L'+P(381,196)+' Z" fill="#8a5530" stroke="#4a2a15" stroke-width="1.5"/>');
@@ -889,8 +1061,8 @@ function drawHand(ch){
     var c2=ch[2].charAt(i);
     if(c2==="x")o.push('<text x="'+X(404)+'" y="'+(Y(SY(i))+5.5)+'" text-anchor="middle" fill="#fff" font-family="Barlow,sans-serif" font-weight="600" font-size="17">×</text>');
     else if(c2==="0")o.push('<circle cx="'+X(404)+'" cy="'+Y(SY(i))+'" r="6" fill="#8a5530" stroke="#fff" stroke-width="2"/>');}
-  o.push('<text class="lbl" x="'+X(436)+'" y="'+(Y(46)+4)+'" text-anchor="'+(fl?"start":"end")+'">grave</text><text class="lbl" x="'+X(436)+'" y="'+(Y(218)+4)+'" text-anchor="'+(fl?"start":"end")+'">aiguë</text>');
-  for(k=1;k<=5;k+=2)o.push('<text class="lbl" x="'+X(NUT-(k-0.5)*FW)+'" y="'+(Y(52)+4)+'" text-anchor="middle">'+(k===1?"frette 1":k)+'</text>');
+  o.push('<text class="lbl" x="'+X(436)+'" y="'+(Y(46)+4)+'" text-anchor="'+(fl?"start":"end")+'">'+esc(T("grave"))+'</text><text class="lbl" x="'+X(436)+'" y="'+(Y(218)+4)+'" text-anchor="'+(fl?"start":"end")+'">'+esc(T("aiguë"))+'</text>');
+  for(k=1;k<=5;k+=2)o.push('<text class="lbl" x="'+X(NUT-(k-0.5)*FW)+'" y="'+(Y(52)+4)+'" text-anchor="middle">'+(k===1?esc(T("frette"))+" 1":k)+'</text>');
   o.push('<path d="M'+P(handX-94,300)+' L'+P(handX-86,270)+' Q'+P(handX-82,246)+' '+P(handX-56,246)+' L'+P(handX+62,246)+' Q'+P(handX+88,246)+' '+P(handX+91,270)+' L'+P(handX+97,300)+' Z" fill="#e8bd98" stroke="#9a6a48" stroke-width="1.5"/>');
   function finger(d){o.push('<path d="'+d+'" fill="none" stroke="#9a6a48" stroke-width="25" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#e8bd98" stroke-width="22" stroke-linecap="round"/>');}
   var used=[];
@@ -908,69 +1080,132 @@ function setView(v){
   state.view=v==="chords"||v==="songs"?v:"tune";save();
   var m=document.querySelector("main");m.classList.toggle("chords",state.view==="chords");m.classList.toggle("songs",state.view==="songs");
   $("tabTune").setAttribute("aria-pressed",state.view==="tune");$("tabChords").setAttribute("aria-pressed",state.view==="chords");$("tabSongs").setAttribute("aria-pressed",state.view==="songs");
-  if(state.view!=="tune"&&listening)stopMic();
+  if(state.view!=="tune"&&listening)stopMic();if(state.view!=="songs")pStop();
 }
 /* ---- Registre de tounes ---- */
 var NOTE=["C","C#","D","E♭","E","F","F#","G","A♭","A","B♭","B"],CATS=[["all","Toutes"],["qc","Québec et France"],["noel","Noël"],["folk","Folk anglais"],["mine","Mes tounes"]];
 var SONGS=[],MINE=[],scat="all",cur=null,strans=0;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function parseSongs(txt){var out=[],c=null;txt.split(/\r?\n/).forEach(function(l){
-    if(l.charAt(0)==="#"){var p=l.slice(1).split("|").map(function(s){return s.trim();});c={t:p[0],c:p[1]||"mine",k:p[2]||"",n:p[3]||"",x:[]};out.push(c);}else if(c)c.x.push(l);});
+    if(l.charAt(0)==="#"){var p=l.slice(1).split("|").map(function(s){return s.trim();});c={t:p[0],c:p[1]||"mine",k:p[2]||"",n:p[3]||"",pat:p[4]||"",bpm:+p[5]||0,x:[]};out.push(c);}else if(c)c.x.push(l);});
   out.forEach(function(s){while(s.x.length&&!s.x[s.x.length-1].trim())s.x.pop();while(s.x.length&&!s.x[0].trim())s.x.shift();});return out;}
 function trChord(c,n){var m=/^([A-G])([#b♭]?)(.*)$/.exec(c);if(!m)return c;var i=SEMI[m[1]]+(m[2]==="#"?1:m[2]?-1:0);return NOTE[((i+n)%12+12)%12]+m[3];}
-function songChords(s,n){var seen=[];s.x.forEach(function(l){l.replace(/\[([^\]]+)\]/g,function(_,c){c=trChord(c.trim(),n);if(seen.indexOf(c)<0)seen.push(c);return"";});});return seen;}
+function songChords(s,n){var seen=[];s.x.forEach(function(l){l.replace(/\[([^\]]+)\]/g,function(_,c){c=trChord(c.split(":")[0].trim(),n);if(seen.indexOf(c)<0)seen.push(c);return"";});});return seen;}
 function chIndex(name){for(var i=0;i<CH.length;i++)if(CH[i][0]===name)return i;return -1;}
-function allSongs(){return SONGS.concat(MINE.map(function(m,i){return{t:m.t,c:"mine",k:"",n:"Ajoutée par toi",x:String(m.x).split(/\r?\n/),mine:i};}));}
+function allSongs(){return SONGS.concat(MINE.map(function(m,i){return{t:m.t,c:"mine",k:"",n:T("Ajoutée par toi"),x:String(m.x).split(/\r?\n/),mine:i};}));}
 function renderCats(){var c=$("sCats");c.innerHTML="";CATS.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",k[0]===scat);
-    b.innerHTML="<b>"+k[1]+"</b>";b.onclick=function(){scat=k[0];renderCats();renderSongList();};c.appendChild(b);});}
+    b.innerHTML="<b>"+esc(T(k[1]))+"</b>";b.onclick=function(){scat=k[0];renderCats();renderSongList();};c.appendChild(b);});}
 function renderSongList(){
   var q=$("sSearch").value.trim().toLowerCase(),box=$("sItems"),list=allSongs().filter(function(s){return(scat==="all"||s.c===scat)&&(!q||s.t.toLowerCase().indexOf(q)>=0);});
   box.innerHTML="";
-  if(!list.length){var p=document.createElement("p");p.className="hint";p.textContent=scat==="mine"&&!q?"Tu n'as pas encore ajouté de toune. Le formulaire est juste en dessous.":"Aucune toune ne correspond.";box.appendChild(p);return;}
+  if(!list.length){var p=document.createElement("p");p.className="hint";p.textContent=T(scat==="mine"&&!q?"Tu n'as pas encore ajouté de toune. Le formulaire est juste en dessous.":"Aucune toune ne correspond.");box.appendChild(p);return;}
   list.sort(function(a,b){return a.t.localeCompare(b.t,"fr");}).forEach(function(s){
     var b=document.createElement("button");b.type="button";b.className="sitem";
     var t=document.createElement("b");t.textContent=s.t;var m=document.createElement("small");m.textContent=songChords(s,0).join(" ");
-    b.appendChild(t);b.appendChild(m);b.onclick=function(){cur=s;strans=0;renderSong();};box.appendChild(b);});
+    b.appendChild(t);b.appendChild(m);b.onclick=function(){cur=s;strans=0;pInit(s);renderSong();window.scrollTo(0,0);};box.appendChild(b);});
 }
 function renderSong(){
   var s=cur;$("sList").hidden=!!s;$("sPage").hidden=!s;if(!s)return;
-  $("sTitle").textContent=s.t;$("sMeta").textContent=s.n;$("sDel").hidden=s.mine==null;$("sDel").textContent="Supprimer";
-  $("tKey").textContent=(s.k?trChord(s.k,strans):"")+(strans?" ("+(strans>0?"+":"−")+Math.abs(strans)+")":(s.k?"":"origine"));
+  $("sTitle").textContent=s.t;$("sMeta").textContent=s.n;$("sDel").hidden=s.mine==null;$("sDel").textContent=T("Supprimer");
+  $("tKey").textContent=(s.k?trChord(s.k,strans):"")+(strans?" ("+(strans>0?"+":"−")+Math.abs(strans)+")":(s.k?"":T("origine")));
   var bx=$("sBoxes");bx.innerHTML="";
   songChords(s,strans).forEach(function(c){var i=chIndex(c),d=document.createElement("button");d.type="button";d.className="sbox";
     var nm=document.createElement("b");nm.textContent=c;d.appendChild(nm);
     if(i>=0){var w=document.createElement("div");w.innerHTML=chordBox(CH[i]);d.appendChild(w);d.onclick=function(){state.chord=i;renderChordChips();renderChord();setView("chords");window.scrollTo(0,0);};}
-    else{var sm=document.createElement("small");sm.textContent="Pas encore de schéma";d.appendChild(sm);d.disabled=true;}
+    else{var sm=document.createElement("small");sm.textContent=T("Pas encore de schéma");d.appendChild(sm);d.disabled=true;}
     bx.appendChild(d);});
-  var out=[];s.x.forEach(function(l){
+  var out=[];P.steps=[];s.x.forEach(function(l){
     if(!l.trim()){out.push('<div class="sp"></div>');return;}
-    var segs=[],last=0,chd="",re=/\[([^\]]+)\]/g,m;
-    while((m=re.exec(l))){if(m.index>last||chd)segs.push([chd,l.slice(last,m.index)]);chd=trChord(m[1].trim(),strans);last=re.lastIndex;}
-    segs.push([chd,l.slice(last)]);
-    out.push('<div class="sl">'+segs.map(function(g){return'<span class="sg"><b>'+esc(g[0])+'</b><span>'+(esc(g[1])||"&nbsp;")+'</span></span>';}).join("")+'</div>');});
+    var segs=[],last=0,chd=null,re=/\[([^\]]+)\]/g,m;
+    function push(txt){var si=P.steps.length-1,name="";
+      if(chd){var pr=chd.split(":"),bt=parseFloat(pr[1]);name=trChord(pr[0].trim(),strans);P.steps.push({ch:name,slots:bt>0?Math.max(1,Math.round(bt*2)):0});si=P.steps.length-1;}
+      segs.push('<span class="sg" data-s="'+si+'"><b>'+esc(name)+'</b><span>'+(esc(txt)||"&nbsp;")+'</span></span>');}
+    while((m=re.exec(l))){if(m.index>last||chd)push(l.slice(last,m.index));chd=m[1];last=re.lastIndex;}
+    push(l.slice(last));
+    out.push('<div class="sl">'+segs.join("")+'</div>');});
   $("sLyr").innerHTML=out.join("");
+  Array.prototype.forEach.call($("sLyr").querySelectorAll(".sg"),function(el){el.onclick=function(){var i=+el.getAttribute("data-s");if(i>=0)pSeek(i);};});
+  renderPat();pShow();
+}
+/* ---- Lecteur: flèches de grattage qui suivent le tempo, accord courant surligné ---- */
+var PATS=["D-DU-UDU","D-D-D-D-","DUDUDUDU","D-DUDU","D-D-D-","D-DU","D--D-U","D-UD-U"];
+var P={on:false,timer:null,step:0,sis:0,bar:0,count:0,next:0,bpm:92,pat:PATS[0],steps:[],wake:null};
+function patLabel(p){return p.replace(/D/g,"↓").replace(/U/g,"↑").replace(/-/g,"·").split("").join(" ");}
+function pInit(s){pStop();P.pat=s.pat||PATS[0];P.bpm=s.bpm||92;P.step=0;P.sis=0;P.bar=0;
+  var sel=$("patSel");sel.innerHTML="";var list=PATS.indexOf(P.pat)<0?[P.pat].concat(PATS):PATS;
+  list.forEach(function(p){var o=document.createElement("option");o.value=p;o.textContent=patLabel(p);sel.appendChild(o);});sel.value=P.pat;}
+function renderPat(){var h2=[],i,c;for(i=0;i<P.pat.length;i++){c=P.pat.charAt(i);
+    h2.push('<span class="ps'+(c==="-"?" r":"")+'">'+(c==="D"?"↓":c==="U"?"↑":"·")+'<small>'+(i%2?"&amp;":(i/2+1))+'</small></span>');}
+  $("pat").innerHTML=h2.join("");$("bOut").textContent=P.bpm+" bpm";}
+function pShow(){$("pPlay").textContent=(P.on?"⏸ ":"▶ ")+T(P.on?"Pause":"Jouer");$("pPlay").classList.toggle("on",P.on);}
+function pHL(){var els=$("sLyr").querySelectorAll(".sg"),first=null;
+  Array.prototype.forEach.call(els,function(el){var on=+el.getAttribute("data-s")===P.step&&(P.on||P.step>0);el.classList.toggle("cur",on);if(on&&!first)first=el;});
+  if(first&&P.on){var r=first.getBoundingClientRect(),vh=window.innerHeight||600;if(r.top<vh*0.42||r.bottom>vh*0.85){try{window.scrollBy({top:r.top-vh*0.5,behavior:"smooth"});}catch(e){window.scrollBy(0,r.top-vh*0.5);}}}}
+function pSlotHL(i){Array.prototype.forEach.call($("pat").children,function(el,k){el.classList.toggle("on",k===i);});}
+function click(acc){var c=audio();if(!c)return;try{var t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=acc?1760:1175;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(acc?0.3:0.18,t+0.003);g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.06);}catch(e){}}
+function strumNow(name,dir){var i=chIndex(name);if(i<0)return;var ch=CH[i],fs=[],k,c;
+  for(k=0;k<6;k++){c=ch[2].charAt(k);if(c!=="x")fs.push(freqOf(OPEN[k]+(+c)));}
+  if(dir==="U"){fs=fs.slice(-3).reverse();fs.forEach(function(f,j){playTone(f,j*0.012,0.09,0.4);});}
+  else fs.forEach(function(f,j){playTone(f,j*0.014,0.13,0.6);});}
+function pSlot(){
+  var L=P.pat.length;
+  if(P.count>0){pSlotHL(P.bar);if($("pClk").checked||true){if(P.bar%2===0)click(P.bar===0);}P.count--;P.bar=(P.bar+1)%L;if(P.count===0){P.bar=0;P.sis=0;}return;}
+  if(P.step>=P.steps.length){pStop();P.step=0;pHL();return;}
+  var st=P.steps[P.step],len=st.slots||L;
+  if(P.sis===0){if(!st.slots)P.bar=0;pHL();}
+  var c=P.pat.charAt(P.bar);
+  pSlotHL(P.bar);
+  if(c!=="-"&&$("pGtr").checked)strumNow(st.ch,c);
+  if($("pClk").checked&&P.bar%2===0)click(P.bar===0);
+  P.bar=(P.bar+1)%L;P.sis++;
+  if(P.sis>=len){P.step++;P.sis=0;}
+}
+function pTick(){if(!P.on)return;var now=performance.now();if(now-P.next>600)P.next=now;
+  while(P.on&&P.next<=now+4){pSlot();P.next+=30000/P.bpm;}
+  if(P.on)P.timer=setTimeout(pTick,Math.max(4,P.next-performance.now()));}
+function pStart(){if(!P.steps.length)return;audio();if(P.step>=P.steps.length)P.step=0;P.on=true;P.sis=0;P.bar=0;P.count=P.pat.length;P.next=performance.now()+120;pShow();
+  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(function(w){P.wake=w;}).catch(function(){});}catch(e){}
+  pTick();}
+function pStop(){P.on=false;clearTimeout(P.timer);if(P.wake){try{P.wake.release();}catch(e){}P.wake=null;}if($("pat"))pSlotHL(-1);if($("pPlay"))pShow();}
+function pSeek(i){P.step=i;P.sis=0;P.bar=0;if(P.on){P.count=0;P.next=performance.now()+60;}pHL();
+  if(!P.on){Array.prototype.forEach.call($("sLyr").querySelectorAll(".sg"),function(el){el.classList.toggle("cur",+el.getAttribute("data-s")===i);});}}
+function initPlayer(){
+  $("pPlay").onclick=function(){P.on?pStop():pStart();};
+  $("bDown").onclick=function(){P.bpm=Math.max(40,P.bpm-4);renderPat();};$("bUp").onclick=function(){P.bpm=Math.min(220,P.bpm+4);renderPat();};
+  $("patSel").onchange=function(){P.pat=this.value;P.bar=0;renderPat();};
+  document.addEventListener("visibilitychange",function(){if(document.hidden)pStop();});
 }
 function loadMine(){try{var m=JSON.parse(localStorage.getItem("accordeur.tounes.v1")||"[]");if(Array.isArray(m))MINE=m.filter(function(x){return x&&typeof x.t==="string"&&typeof x.x==="string";});}catch(e){}}
 function saveMine(){try{localStorage.setItem("accordeur.tounes.v1",JSON.stringify(MINE));return true;}catch(e){return false;}}
 function initSongs(){
   SONGS=parseSongs($("songData").textContent);loadMine();renderCats();renderSongList();renderSong();
   $("sSearch").oninput=renderSongList;
-  $("sBack").onclick=function(){cur=null;renderSong();renderSongList();};
-  $("tDown").onclick=function(){strans=strans<=-6?-6:strans-1;renderSong();};$("tUp").onclick=function(){strans=strans>=6?6:strans+1;renderSong();};
-  $("sDel").onclick=function(){if(!cur||cur.mine==null)return;if(this.textContent!=="Confirmer la suppression"){this.textContent="Confirmer la suppression";return;}
+  $("sBack").onclick=function(){pStop();cur=null;renderSong();renderSongList();};initPlayer();
+  $("tDown").onclick=function(){strans=strans<=-6?-6:strans-1;var k=P.step;renderSong();P.step=k;};$("tUp").onclick=function(){strans=strans>=6?6:strans+1;var k=P.step;renderSong();P.step=k;};
+  $("sDel").onclick=function(){if(!cur||cur.mine==null)return;if(!this._c){this._c=1;this.textContent=T("Confirmer la suppression");return;}this._c=0;
     MINE.splice(cur.mine,1);saveMine();cur=null;renderSong();renderSongList();};
   $("nSave").onclick=function(){var t=$("nTitle").value.trim(),x=$("nText").value.replace(/\s+$/,"");
-    if(!t||!x.trim()){$("nMsg").textContent="Il faut un titre et au moins une ligne de paroles.";return;}
+    if(!t||!x.trim()){$("nMsg").textContent=T("Il faut un titre et au moins une ligne de paroles.");return;}
     MINE.push({t:t.slice(0,120),x:x.slice(0,20000)});var ok=saveMine();$("nTitle").value="";$("nText").value="";
-    $("nMsg").textContent=ok?"Toune enregistrée sur cet appareil. Tu la retrouves dans « Mes tounes ».":"La toune est ajoutée pour cette session, mais cet appareil refuse de la garder en mémoire.";
+    $("nMsg").textContent=T(ok?"Toune enregistrée sur cet appareil. Tu la retrouves dans « Mes tounes ».":"La toune est ajoutée pour cette session, mais cet appareil refuse de la garder en mémoire.");
     scat="mine";renderCats();renderSongList();};
-  $("wq").oninput=function(){var q=this.value.trim(),a=$("wgo");a.setAttribute("aria-disabled",q?"false":"true");a.href="https://www.google.com/search?q="+encodeURIComponent((q?q+" ":"")+"accords guitare");};
+  $("wq").oninput=function(){var q=this.value.trim(),a=$("wgo");a.setAttribute("aria-disabled",q?"false":"true");a.href="https://www.google.com/search?q="+encodeURIComponent((q?q+" ":"")+T("accords guitare"));};
 }
 $("tabTune").onclick=function(){setView("tune");};$("tabChords").onclick=function(){setView("chords");};$("tabSongs").onclick=function(){setView("songs");};
 $("strumBtn").onclick=strum;
 $("vFace").onclick=function(){state.pview=false;save();renderChord();};$("vMoi").onclick=function(){state.pview=true;save();renderChord();};
 
 buildMetro();renderChips();renderTuning();setA4(state.a4);setupMic();renderChordChips();renderChord();initSongs();setView(state.view);
+function applyLang(){
+  document.documentElement.lang=LANG;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(el){if(el._fr==null)el._fr=el.textContent;el.textContent=T(el._fr);});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tp]"),function(el){if(el._frp==null)el._frp=el.getAttribute("placeholder");var v=T(el._frp);el.setAttribute("placeholder",v);el.setAttribute("aria-label",v);});
+  document.title=T("Accordeur");$("micBtn").textContent=T(listening?"Arrêter le micro":"Activer le micro");
+  pStop();buildMetro();renderChips();renderTuning();setA4(state.a4);setupMic();renderChordChips();renderChord();renderCats();renderSongList();renderSong();
+}
+(function(){var s=$("langSel");LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];s.appendChild(o);});s.value=LANG;
+  s.onchange=function(){LANG=this.value;state.lang=LANG;save();applyLang();};applyLang();})();
 try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
 })();
 </script>
