@@ -91,11 +91,18 @@ main.songs .songView{display:flex}
 .dial.live .ndl{stroke:var(--accent);fill:var(--accent)} .dial.ok .ndl{stroke:var(--good);fill:var(--good)} .dial.far .ndl{stroke:var(--far);fill:var(--far)}
 .dial{transition:border-color .2s,box-shadow .2s}
 .dial.pop{border-color:var(--good);box-shadow:0 0 0 3px rgba(111,208,140,.35)}
+.dial{position:relative}
+.bien{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:15px;background:rgba(18,34,52,.93);
+  color:var(--good);font-family:var(--display);font-weight:700;font-size:96px;letter-spacing:.04em;line-height:1;opacity:0;pointer-events:none;transform:scale(.6);
+  transition:opacity .12s,transform .28s cubic-bezier(.2,1.7,.4,1)}
+.bien small{font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.dial.pop .bien{opacity:1;transform:scale(1)}
 .scale{display:flex;justify-content:space-between;width:100%;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .read{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .read b{color:var(--text);font-weight:500}
 </style>
 <section class="dial" id="dial" aria-live="polite">
+  <div class="bien" id="bien" aria-hidden="true"></div>
   <div class="noteRow"><div class="note" id="note">–</div><div class="fr" id="fr"></div></div>
   <div class="verdict" id="verdict">En attente</div>
   <div class="advice" id="advice">Touche une note pour l'entendre.</div>
@@ -605,9 +612,13 @@ function applyGuide(){
     $("gStep").textContent=nd===strings.length?"Toutes les cordes sont accordées":"Étape "+(gpos+1)+" de "+strings.length+(nd?" · "+nd+" accordée"+(nd>1?"s":""):"");}
   hist=[];holdIdx=-1;holdCount=0;
 }
+/* Mot de confirmation selon la langue de l'application (une seule langue pour l'instant). */
+var LANG="fr",GOODW={fr:"BIEN!",en:"GOOD!",es:"¡BIEN!"},DONEW={fr:"Instrument accordé",en:"All strings in tune",es:"Instrumento afinado"},idxDoneLabel="";
 function confirmDone(){
+  idxDoneLabel=locked>=0&&strings[locked]?strLabel(locked)+" · "+french(strings[locked].name):"";
   var all=strings.every(function(s){return s.el.classList.contains("done");});
   chime(all);try{navigator.vibrate&&navigator.vibrate(all?[60,60,120]:60);}catch(e){}
+  $("bien").innerHTML=esc(GOODW[LANG]||GOODW.fr)+"<small>"+esc(all?(DONEW[LANG]||DONEW.fr):(idxDoneLabel||""))+"</small>";
   var dl=$("dial");dl.classList.add("pop","ok");setNeedle(0);$("verdict").textContent="Accordée ✓";$("advice").textContent="Corde accordée.";
   setTimeout(function(){dl.classList.remove("pop");},all?1400:950);
   if(!guidedOn())return;
@@ -702,6 +713,7 @@ function startMic(){
     src.connect(analyser);buf=new Float32Array(analyser.fftSize);
     listening=true;$("micBtn").textContent="Arrêter le micro";$("micBtn").classList.add("on");
     setHint();idle(true);
+    try{$("dial").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
     try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(function(w){wake=w;}).catch(function(){});}catch(e){}
     requestAnimationFrame(tick);
   }).catch(function(e){
