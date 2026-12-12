@@ -24,6 +24,9 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+#splash{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .4s;cursor:pointer}
+#splash img{width:min(94vw,600px);height:auto}
+#splash.out{opacity:0;pointer-events:none}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.4;-webkit-tap-highlight-color:transparent}
 button,select,input{font:inherit;color:inherit}
@@ -35,6 +38,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-dire
 </style>
 </head>
 <body>
+<div id="splash" hidden><img id="splashImg" alt="JustCents" width="512" height="288"></div>
 <main>
 
 <style>
@@ -1484,6 +1488,11 @@ function applyLang(){
 (function(){var s=$("langSel");LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];s.appendChild(o);});s.value=LANG;
   s.onchange=function(){LANG=this.value;state.lang=LANG;save();applyLang();};applyLang();})();
 try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
+/* Animation du logo au lancement: une fois par session, touchable pour passer. */
+(function(){var s=$("splash"),im=$("splashImg");
+  try{if(sessionStorage.getItem("jc.splash")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;sessionStorage.setItem("jc.splash","1");}catch(e){}
+  function close(){s.classList.add("out");setTimeout(function(){s.hidden=true;},450);}
+  im.onload=function(){s.hidden=false;setTimeout(close,3000);};im.onerror=function(){s.hidden=true;};s.onclick=close;im.src="intro.webp";})();
 })();
 </script>
 </body>
