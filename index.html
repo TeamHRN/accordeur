@@ -80,6 +80,13 @@ main.chords>.chips,main.chords>.tuning,main.chords>.dial,main.chords>.neckWrap,m
 .meter .zone{position:absolute;left:45%;width:10%;top:14px;height:18px;background:rgba(111,208,140,.22);border-left:1px solid var(--good);border-right:1px solid var(--good)}
 .meter .needle{position:absolute;top:6px;left:50%;width:4px;height:34px;margin-left:-2px;border-radius:2px;background:var(--muted);transition:left .09s linear,background .15s}
 .dial.live .needle{background:var(--accent)} .dial.ok .needle{background:var(--good)} .dial.far .needle{background:var(--far)}
+.metro{width:100%}
+.metro svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+#needle{transform-origin:160px 168px;transition:transform .12s linear}
+.ndl{stroke:var(--muted);fill:var(--muted);transition:stroke .15s,fill .15s}
+.dial.live .ndl{stroke:var(--accent);fill:var(--accent)} .dial.ok .ndl{stroke:var(--good);fill:var(--good)} .dial.far .ndl{stroke:var(--far);fill:var(--far)}
+.dial{transition:border-color .2s,box-shadow .2s}
+.dial.pop{border-color:var(--good);box-shadow:0 0 0 3px rgba(111,208,140,.35)}
 .scale{display:flex;justify-content:space-between;width:100%;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .read{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .read b{color:var(--text);font-weight:500}
@@ -88,8 +95,7 @@ main.chords>.chips,main.chords>.tuning,main.chords>.dial,main.chords>.neckWrap,m
   <div class="noteRow"><div class="note" id="note">–</div><div class="fr" id="fr"></div></div>
   <div class="verdict" id="verdict">En attente</div>
   <div class="advice" id="advice">Touche une note pour l'entendre.</div>
-  <div class="meter"><div class="track"></div><div class="zone"></div><div class="needle" id="needle"></div></div>
-  <div class="scale"><span>−50</span><span>bas</span><span>0</span><span>haut</span><span>+50</span></div>
+  <div class="metro" id="metro"></div>
   <div class="read"><span>Écart <b id="cents">–</b></span><span>Fréquence <b id="hz">–</b></span><span>Cible <b id="target">–</b></span></div>
 </section>
 
@@ -326,6 +332,8 @@ function applyGuide(){
 function confirmDone(){
   var all=strings.every(function(s){return s.el.classList.contains("done");});
   chime(all);try{navigator.vibrate&&navigator.vibrate(all?[60,60,120]:60);}catch(e){}
+  var dl=$("dial");dl.classList.add("pop","ok");setNeedle(0);$("verdict").textContent="Accordée ✓";$("advice").textContent="Corde accordée.";
+  setTimeout(function(){dl.classList.remove("pop");},all?1400:950);
   if(!guidedOn())return;
   advancing=true;
   setTimeout(function(){advancing=false;if(!guidedOn())return;
@@ -368,7 +376,7 @@ function chime(final){
   var c=audio();if(!c)return;
   try{(final?[784,988,1175,1568]:[988,1319]).forEach(function(f,k){
     var t=c.currentTime+k*0.11,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
     o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.6);});
     muteUntil=performance.now()+(final?1300:900);}catch(e){}
 }
@@ -409,6 +417,7 @@ function setupMic(){
 function startMic(){
   var c=audio();if(!c){showMsg("Ce navigateur ne permet pas l'analyse audio.",true);return;}
   showMsg("");
+  try{if(navigator.audioSession)navigator.audioSession.type="play-and-record";}catch(e){}
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(s){
     stream=s;var src=c.createMediaStreamSource(s);analyser=c.createAnalyser();analyser.fftSize=8192;analyser.smoothingTimeConstant=0;
     src.connect(analyser);buf=new Float32Array(analyser.fftSize);
@@ -430,11 +439,29 @@ function stopMic(){
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden&&listening)stopMic();});
 
+/* Cadran façon métronome: le balancier penche à gauche (trop bas) ou à droite (trop haut), droit = juste. */
+var SWING=42;
+function buildMetro(){
+  var px=160,py=168,R=140,o=[],c,a,x,y,r2;
+  function pt(cents,rad){var t=cents/50*SWING*Math.PI/180;return[(px+rad*Math.sin(t)).toFixed(1),(py-rad*Math.cos(t)).toFixed(1)];}
+  o.push('<svg viewBox="0 0 320 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aiguille d\'accordage">');
+  var g1=pt(-5,R-5),g2=pt(5,R-5);
+  o.push('<path d="M'+g1[0]+' '+g1[1]+' A'+(R-5)+' '+(R-5)+' 0 0 1 '+g2[0]+' '+g2[1]+'" fill="none" stroke="#6fd08c" stroke-width="12" stroke-linecap="round" opacity=".85"/>');
+  for(c=-50;c<=50;c+=5){var big=c%10===0,p1=pt(c,R),p2=pt(c,R-(big?13:7));
+    o.push('<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="'+(c===0?"#6fd08c":"#4a6482")+'" stroke-width="'+(big?2:1.2)+'"/>');}
+  [[-50,"−50"],[0,"0"],[50,"+50"]].forEach(function(l){var q=pt(l[0],R+13);o.push('<text class="lbl" x="'+q[0]+'" y="'+(+q[1]+4)+'" text-anchor="middle">'+l[1]+'</text>');});
+  o.push('<text class="lbl" x="44" y="176" text-anchor="middle">trop bas</text><text class="lbl" x="276" y="176" text-anchor="middle">trop haut</text>');
+  o.push('<g id="needle"><line class="ndl" x1="'+px+'" y1="'+py+'" x2="'+px+'" y2="'+(py-R+6)+'" stroke-width="4" stroke-linecap="round"/>'+
+    '<rect class="ndl" x="'+(px-10)+'" y="'+(py-R*0.58)+'" width="20" height="13" rx="3" stroke-width="0"/></g>');
+  o.push('<circle cx="'+px+'" cy="'+py+'" r="9" fill="#16263a" stroke="#4a6482" stroke-width="2"/></svg>');
+  $("metro").innerHTML=o.join("");
+}
+function setNeedle(c){var n=$("needle");if(n)n.style.transform="rotate("+(Math.max(-50,Math.min(50,c))/50*SWING).toFixed(1)+"deg)";}
 function idle(hard){
   var d=$("dial");d.classList.remove("live","ok","far");
   if(hard){
     $("note").textContent="–";$("fr").textContent="";$("cents").textContent="–";$("hz").textContent="–";$("target").textContent="–";
-    $("needle").style.left="50%";
+    setNeedle(0);
     $("verdict").textContent=listening?"J'écoute":"En attente";
     $("advice").textContent=listening?"Joue une seule corde, près du micro.":(strings.length?"Touche une note pour l'entendre.":"Active le micro pour voir la note jouée.");
     strings.forEach(function(st){st.el.classList.remove("hit");});
@@ -480,7 +507,7 @@ function show(f){
   $("note").innerHTML=noteHTML(name);$("fr").textContent=french(name);
   $("hz").textContent=f.toFixed(1)+" Hz";$("target").textContent=tf.toFixed(1)+" Hz";
   $("cents").textContent=(abs>99?(cents>0?"+":"−")+"99+":(cents>=0?"+":"−")+abs.toFixed(0))+" ¢";
-  $("needle").style.left=(50+Math.max(-50,Math.min(50,cents)))+"%";
+  setNeedle(cents);
   var ok=abs<=5,far=abs>50;
   d.classList.add("live");d.classList.toggle("ok",ok);d.classList.toggle("far",far);
   $("verdict").textContent=ok?"Juste":cents<0?"Trop bas":"Trop haut";
@@ -554,7 +581,7 @@ function setView(v){
 $("tabTune").onclick=function(){setView("tune");};$("tabChords").onclick=function(){setView("chords");};
 $("strumBtn").onclick=strum;
 
-renderChips();renderTuning();setA4(state.a4);setupMic();renderChordChips();renderChord();setView(state.view);
+buildMetro();renderChips();renderTuning();setA4(state.a4);setupMic();renderChordChips();renderChord();setView(state.view);
 try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
 })();
 </script>
