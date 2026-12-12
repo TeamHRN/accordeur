@@ -364,7 +364,7 @@ function playTone(f,delay,vol){
   try{
     var t=c.currentTime+(delay||0),g=c.createGain(),lp=c.createBiquadFilter();
     lp.type="lowpass";lp.frequency.value=Math.min(6000,Math.max(500,f*6));
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.32,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+2.6);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.55,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+2.6);
     var o=c.createOscillator();o.type="sawtooth";o.frequency.value=f;o.connect(lp);
     if(f<90){var o2=c.createOscillator(),g2=c.createGain();o2.type="triangle";o2.frequency.value=f*2;g2.gain.value=0.6;o2.connect(g2);g2.connect(lp);o2.start(t);o2.stop(t+2.7);}
     lp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+2.7);
@@ -374,10 +374,13 @@ function playTone(f,delay,vol){
 
 function chime(final){
   var c=audio();if(!c)return;
-  try{(final?[784,988,1175,1568]:[988,1319]).forEach(function(f,k){
-    var t=c.currentTime+k*0.11,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.6);});
+  try{var comp=c.createDynamicsCompressor();comp.connect(c.destination);
+    (final?[1047,1319,1568,2093]:[1568,2093]).forEach(function(f,k){
+      var t=c.currentTime+k*0.12,g=c.createGain();
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.95,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.7);g.connect(comp);
+      [["triangle",1,1],["sine",2,0.5],["square",1,0.14]].forEach(function(v){
+        var o=c.createOscillator(),gg=c.createGain();o.type=v[0];o.frequency.value=f*v[1];gg.gain.value=v[2];o.connect(gg);gg.connect(g);o.start(t);o.stop(t+0.75);});
+    });
     muteUntil=performance.now()+(final?1300:900);}catch(e){}
 }
 /* ---- Détection de hauteur (YIN) ---- */
@@ -571,7 +574,7 @@ function renderChord(){
   var fig=$("chandFig"),img=$("chand");
   if(ch[4]){img.onerror=function(){fig.hidden=true;};img.alt="Main gauche jouant l\'accord "+ch[1];img.src="mains/"+ch[4]+".webp";fig.hidden=false;}else{fig.hidden=true;img.removeAttribute("src");}
 }
-function strum(){var ch=CH[state.chord],k=0,i,c;for(i=0;i<6;i++){c=ch[2].charAt(i);if(c!=="x")playTone(freqOf(OPEN[i]+(+c)),(k++)*0.055,0.15);}}
+function strum(){var ch=CH[state.chord],k=0,i,c;for(i=0;i<6;i++){c=ch[2].charAt(i);if(c!=="x")playTone(freqOf(OPEN[i]+(+c)),(k++)*0.055,0.24);}}
 function setView(v){
   state.view=v==="chords"?"chords":"tune";save();
   document.querySelector("main").classList.toggle("chords",state.view==="chords");
