@@ -1710,7 +1710,12 @@ try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")nav
 (function(){var s=$("splash"),im=$("splashImg");
   try{if(sessionStorage.getItem("jc.splash")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;sessionStorage.setItem("jc.splash","1");}catch(e){}
   function close(){s.classList.add("out");setTimeout(function(){s.hidden=true;},450);}
-  im.onload=function(){s.hidden=false;setTimeout(close,3000);};im.onerror=function(){s.hidden=true;};s.onclick=close;im.src="intro.webp";})();
+  /* Signature sonore: jouée avec l'animation. Si le navigateur exige un toucher, elle part au premier toucher des premières secondes. */
+  var snd=null,t0=performance.now();
+  function jingle(){try{if(!snd){snd=new Audio("intro.mp3");snd.volume=0.9;}var pr=snd.play();if(pr&&pr.catch)pr.catch(function(){
+      function once(){document.removeEventListener("pointerdown",once,true);if(performance.now()-t0<8000&&!listening&&!HR.on){try{snd.play().catch(function(){});}catch(e){}}}
+      document.addEventListener("pointerdown",once,true);});}catch(e){}}
+  im.onload=function(){s.hidden=false;jingle();setTimeout(close,3000);};im.onerror=function(){s.hidden=true;};s.onclick=close;im.src="intro.webp";})();
 })();
 </script>
 </body>
