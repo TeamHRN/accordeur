@@ -386,8 +386,8 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
       <div class="hcap" id="mlCap" hidden>
         <div class="hnow"><div class="hch" id="mlNow">–</div><div class="hsub"><span id="mlCnt">0</span> <span data-t>notes entendues</span></div></div>
         <div class="hseq" id="mlSeq"></div>
-        <button class="micBtn" type="button" id="mlTap" style="background:#1b3a55;color:var(--text);border:1px solid var(--accent);padding:22px 12px;font-size:19px;touch-action:manipulation"><span data-t>Tape la pulsation</span> <span id="mlTapN"></span></button>
-        <p class="hint" data-t>Tape la pulsation de la chanson pendant l'écoute: c'est ce qui donne les vraies durées de notes et les mesures.</p>
+<p class="hint" data-t>L'application repère la pulsation toute seule. Tu n'as rien à taper.</p>
+        <button class="sbtn" type="button" id="mlTap" style="touch-action:manipulation"><span data-t>Corriger la pulsation en la tapant (facultatif)</span> <span id="mlTapN"></span></button>
         <div class="hrow"><button class="micBtn" type="button" id="mlDone" style="flex:1" data-t>Terminer</button><button class="sbtn" type="button" id="mlCancel" data-t>Annuler</button></div>
       </div>
     </div>
@@ -839,6 +839,10 @@ var TR={
 "Tape la pulsation":["Tap the beat","Marca el pulso","Marque a pulsação","Tippe den Puls"],
 "Tape la pulsation de la chanson pendant l'écoute: c'est ce qui donne les vraies durées de notes et les mesures.":["Tap the beat of the song while listening: that is what gives true note lengths and bars.","Marca el pulso de la canción mientras escuchas: eso da las duraciones reales y los compases.","Marque a pulsação da música enquanto ouve: é isso que dá as durações reais e os compassos.","Tippe beim Zuhören den Puls des Songs: Das ergibt die echten Notenwerte und Takte."],
 "Levée":["Pickup","Anacrusa","Anacruse","Auftakt"],
+"Corriger la pulsation en la tapant (facultatif)":["Correct the beat by tapping it (optional)","Corregir el pulso marcándolo (opcional)","Corrigir a pulsação marcando-a (opcional)","Puls durch Tippen korrigieren (optional)"],
+"L'application repère la pulsation toute seule. Tu n'as rien à taper.":["The app finds the beat by itself. You don't have to tap anything.","La aplicación detecta el pulso sola. No tienes que marcar nada.","O aplicativo encontra a pulsação sozinho. Você não precisa marcar nada.","Die App findet den Puls von selbst. Du musst nichts tippen."],
+"Pulsation repérée automatiquement.":["Beat detected automatically.","Pulso detectado automáticamente.","Pulsação detectada automaticamente.","Puls automatisch erkannt."],
+"Pulsation incertaine: tempo estimé.":["Beat unclear: tempo estimated.","Pulso incierto: tempo estimado.","Pulsação incerta: andamento estimado.","Puls unklar: Tempo geschätzt."],
 "temps":["beats","tiempos","tempos","Schläge"],
 "Partition approximative. Ajuste le tempo, la mesure et la levée jusqu'à ce que les mesures tombent bien. Chaque syllabe est posée sur une note à la suite.":["Approximate sheet music. Adjust the tempo, time signature and pickup until the bars fall right. Each syllable is placed on the next note in turn.","Partitura aproximada. Ajusta el tempo, el compás y la anacrusa hasta que los compases encajen. Cada sílaba se coloca en la nota siguiente.","Partitura aproximada. Ajuste o andamento, o compasso e a anacruse até os compassos encaixarem. Cada sílaba vai na nota seguinte.","Ungefähre Noten. Passe Tempo, Taktart und Auftakt an, bis die Takte stimmen. Jede Silbe steht der Reihe nach auf einem Ton."],
 "Tablature":["Tablature","Tablatura","Tablatura","Tabulatur"],
@@ -1713,7 +1717,7 @@ function initHear(){
 }
 var editIdx=null,pendingIn=null;
 function cleanSong(s){var r={t:String(s.t).slice(0,120),x:String(s.x).slice(0,20000),capo:Math.max(0,Math.min(9,s.capo|0))};
-  if(s.tab&&Array.isArray(s.notes)){r.tab=1;if(s.bpm)r.bpm=Math.max(40,Math.min(220,Math.round(+s.bpm)))||0;if(isFinite(+s.off))r.off=+(+s.off).toFixed(3);r.sig=s.sig===3?3:4;r.pick=Math.max(0,Math.min(3,s.pick|0));r.lyr=String(s.lyr||"").slice(0,6000);r.notes=s.notes.slice(0,1500).filter(function(n){return Array.isArray(n)&&n.length>=3&&isFinite(n[0])&&isFinite(n[1])&&isFinite(n[2]);}).map(function(n){return[Math.round(n[0]),+(+n[1]).toFixed(2),+(+n[2]).toFixed(2)];});}if(s.timed){r.timed=1;r.bpm=Math.max(40,Math.min(220,s.bpm|0))||120;}return r;}
+  if(s.tab&&Array.isArray(s.notes)){r.tab=1;if(s.bpm)r.bpm=Math.max(40,Math.min(220,Math.round(+s.bpm)))||0;if(isFinite(+s.off))r.off=+(+s.off).toFixed(3);r.sig=s.sig===3?3:4;r.pick=Math.max(0,Math.min(3,s.pick|0));r.lyr=String(s.lyr||"").slice(0,6000);r.notes=s.notes.slice(0,1500).filter(function(n){return Array.isArray(n)&&n.length>=3&&isFinite(n[0])&&isFinite(n[1])&&isFinite(n[2]);}).map(function(n){return[Math.round(n[0]),+(+n[1]).toFixed(3),+(+n[2]).toFixed(3)];});}if(s.timed){r.timed=1;r.bpm=Math.max(40,Math.min(220,s.bpm|0))||120;}return r;}
 function shareLink(rec){var b=btoa(unescape(encodeURIComponent(JSON.stringify(cleanSong(rec))))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return location.origin+location.pathname+"#t="+b;}
 function readShared(){try{var m=/^#t=([A-Za-z0-9_-]+)$/.exec(location.hash||"");if(!m)return null;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
     var s=JSON.parse(decodeURIComponent(escape(atob(b))));return s&&typeof s.t==="string"&&typeof s.x==="string"?cleanSong(s):null;}catch(e){return null;}}
@@ -1792,6 +1796,43 @@ function syllables(text){
 function quantize(notes){var ds=notes.map(function(n){return n[2];}).sort(function(a,b){return a-b;}),med=ds[ds.length>>1]||0.4;
   return notes.map(function(n){var r=n[2]/med;return r<0.7?"8":r<1.6?"q":r<3.2?"h":"w";});}
 /*SYL-END*/
+/*BEAT-START*/
+/* Courbe d'attaques régulière (pas de 10 ms) à partir du flux spectral [t, flux] et des débuts de notes. */
+function onsetEnv(flux,onsets,tEnd){
+  var dt=0.01,N=Math.max(10,Math.ceil(tEnd/dt)+1),e=new Float32Array(N),i,k;
+  for(i=0;i<flux.length;i++){k=Math.round(flux[i][0]/dt);if(k>=0&&k<N&&flux[i][1]>e[k])e[k]=flux[i][1];}
+  var out=new Float32Array(N),W=40,s=0,c=0;                       /* on retire le niveau moyen local (0,8 s) */
+  for(i=0;i<N;i++){var a=Math.max(0,i-W),b=Math.min(N-1,i+W),m=0;for(k=a;k<=b;k++)m+=e[k];m/=(b-a+1);out[i]=Math.max(0,e[i]-1.5*m);}
+  for(i=0;i<N;i++)if(out[i]>0){s+=out[i];c++;}var mean=c?s/c:1;for(i=0;i<N;i++)out[i]/=mean||1;
+  (onsets||[]).forEach(function(t){k=Math.round(t/dt);if(k>=0&&k<N)out[k]+=2;});
+  var sm=new Float32Array(N);for(i=0;i<N;i++){var v=out[i]*0.4,d;for(d=1;d<=3;d++){var w=d===1?0.2:d===2?0.08:0.02;if(i-d>=0)v+=out[i-d]*w;if(i+d<N)v+=out[i+d]*w;}sm[i]=v;}
+  return sm;
+}
+/* Tempo, calage et suivi des temps. Rend {bpm,T,beats,conf}. */
+function autoBeat(env){
+  var dt=0.01,N=env.length,L,i,best=0,bestL=0,scores=[];
+  function at(x){var k=Math.floor(x);if(k<0||k+1>=N)return 0;var f=x-k;return env[k]*(1-f)+env[k+1]*f;}
+  for(L=33;L<=100;L++){var s=0,n=0;for(i=0;i+2*L<N;i++){s+=env[i]*env[i+L]+0.5*env[i]*env[i+2*L];n++;}
+    if(!n)continue;s/=n;var bpm=60/(L*dt),pr=Math.exp(-0.5*Math.pow(Math.log(bpm/108)/Math.LN2/0.55,2));s*=pr;scores.push(s);if(s>best){best=s;bestL=L;}}
+  if(!bestL)return null;
+  scores.sort(function(a,b){return a-b;});var conf=best/(scores[scores.length>>1]||1e-9);
+  function comb(T,ph){var s=0,n=0,x;for(x=ph;x<N-1;x+=T){s+=at(x);n++;}return n?s/n:0;}
+  var bT=bestL,bP=0,bS=-1,T,ph;
+  for(T=bestL*0.96;T<=bestL*1.04;T+=bestL*0.002)for(ph=0;ph<T;ph+=1){var sc=comb(T,ph);if(sc>bS){bS=sc;bT=T;bP=ph;}}
+  /* suivi: chaque temps se recale un peu sur l'attaque la plus proche, pour suivre un tempo qui bouge */
+  var beats=[],avg=bS||1,x0=bP+Math.round((N/2-bP)/bT)*bT;
+  var srt=Array.prototype.slice.call(env).sort(function(a,b){return b-a;}),top=Math.max(1,Math.floor(N*0.03)),thr=0,q;for(q=0;q<top;q++)thr+=srt[q];thr=Math.max(avg*0.5,0.3*thr/top);
+  function lim(T){return Math.max(bT*0.93,Math.min(bT*1.07,T));}
+  function snap(x){var w=Math.round(bT*0.08),pk=x,pv=at(x),d;for(d=-w;d<=w;d++){var v=at(x+d)*(1-Math.abs(d)/(w*2.5));if(v>pv){pv=v;pk=x+d;}}return pv>thr?pk-x:0;}
+  var x=x0,Tf=bT,er;while(x<N){er=snap(x);x+=0.6*er;Tf=lim(Tf+0.2*er);beats.push(x*dt);x+=Tf;}
+  var Tb=bT;x=beats[0]/dt-Tb;while(x>=0){er=snap(x);x+=0.6*er;Tb=lim(Tb-0.2*er);beats.unshift(x*dt);x-=Tb;}
+  var step=beats.length>1?(beats[beats.length-1]-beats[0])/(beats.length-1):bT*dt;
+  return{bpm:Math.max(40,Math.min(220,Math.round(60/step))),T:step,beats:beats,conf:conf};
+}
+/* Ramène un instant réel sur une ligne de temps à tempo constant. */
+function warpTime(t,beats,T){var n=beats.length;if(n<2)return t;if(t<=beats[0])return t-beats[0];if(t>=beats[n-1])return(n-1)*T+(t-beats[n-1]);
+  var lo=0,hi=n-1;while(hi-lo>1){var mid=(lo+hi)>>1;if(beats[mid]<=t)lo=mid;else hi=mid;}return(lo+(t-beats[lo])/(beats[hi]-beats[lo]))*T;}
+/*BEAT-END*/
 /*MEAS-START*/
 /* Tempo deviné quand personne n'a tapé la pulsation: l'écart le plus courant entre deux notes vaut une noire. */
 function estBpm(notes){var d=[],i;for(i=1;i<notes.length;i++)d.push(notes[i][1]-notes[i-1][1]);if(!d.length)return 100;d.sort(function(a,b){return a-b;});
@@ -1856,13 +1897,15 @@ function mlFrames(){if(!ML.song)return ML.frames;var v=ML.frames.filter(function
   if(v.length<8)return ML.frames;var thr=v[Math.floor(v.length*0.8)]*0.35;return ML.frames.map(function(f){return f[2]<thr?[f[0],-1,f[2]]:f;});}
 function tabText(notes,shift){var set=CS();return tabTextFor(notes,set.open,set.labels,shift,Math.max(24,Math.min(44,Math.floor(((window.innerWidth||400)-40)/9.2))));}
 var ML={m:null,timer:null,an:null,buf:null,frames:[],t0:0,song:true,playing:false};
-function mlStop(){if(ML.timer)clearInterval(ML.timer);ML.timer=null;if(ML.m){closeMic(ML.m);ML.m=null;}if($("mlCap")){$("mlCap").hidden=true;$("mlSetup").hidden=false;}}
+function mlStop(){if(ML.timer)clearInterval(ML.timer);ML.timer=null;if(ML.ftimer)clearInterval(ML.ftimer);ML.ftimer=null;if(ML.m){closeMic(ML.m);ML.m=null;}if($("mlCap")){$("mlCap").hidden=true;$("mlSetup").hidden=false;}}
 function mlStart(){
   var msg=$("mlMsg");msg.hidden=true;msg.classList.remove("err");ML.song=$("mlSrc").value==="song";
   openMic(4096,0).then(function(m){
     ML.m=m;var c=ctx,src=c.createMediaStreamSource(m.stream),an=c.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;
     if(ML.song){var h1=c.createBiquadFilter(),h2=c.createBiquadFilter();h1.type=h2.type="highpass";h1.frequency.value=h2.frequency.value=190;h1.Q.value=h2.Q.value=0.7;src.connect(h1);h1.connect(h2);h2.connect(an);}else src.connect(an);
-    ML.an=an;ML.buf=new Float32Array(an.fftSize);ML.frames=[];ML.taps=[];$("mlTapN").textContent="";ML.t0=performance.now();
+    ML.an=an;ML.buf=new Float32Array(an.fftSize);ML.frames=[];ML.flux=[];ML.taps=[];
+    var an2=c.createAnalyser();an2.fftSize=1024;an2.smoothingTimeConstant=0;an2.minDecibels=-90;an2.maxDecibels=-10;src.connect(an2);var fb=new Uint8Array(an2.frequencyBinCount),fp=new Uint8Array(an2.frequencyBinCount);
+    ML.ftimer=setInterval(function(){an2.getByteFrequencyData(fb);var s=0,k;for(k=2;k<220;k++){var d=fb[k]-fp[k];if(d>0)s+=d;}fp.set(fb);ML.flux.push([(performance.now()-ML.t0)/1000,s]);},20);$("mlTapN").textContent="";ML.t0=performance.now();
     $("mlSetup").hidden=true;$("mlCap").hidden=false;$("mlNow").textContent="–";$("mlCnt").textContent="0";$("mlSeq").innerHTML="";
     try{$("mlBlock").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
     var tick=0;
@@ -1879,10 +1922,17 @@ function mlStart(){
 function mlDone(){
   var ns=notesFromFrames(mlFrames(),ML.song?3:2);mlStop();
   if(ns.length<2){var msg=$("mlMsg");msg.textContent=T("Aucune note claire. Rapproche le micro ou essaie l'autre source.");msg.classList.remove("err");msg.hidden=false;return;}
-  var t0=ns[0][1];ns=ns.map(function(n){return[n[0],+(n[1]-t0).toFixed(2),n[2]];});
-  var bt=beatFromTaps((ML.taps||[]).map(function(t){return t-t0;}))||{bpm:estBpm(ns),off:0};
+  var bt=null,how="",t0=ns[0][1];
+  if((ML.taps||[]).length>=4){bt=beatFromTaps(ML.taps.map(function(t){return t-t0;}));}
+  if(!bt){try{var last=ns[ns.length-1],ab=autoBeat(onsetEnv(ML.flux||[],ns.map(function(n){return n[1];}),last[1]+last[2]+0.3));
+      if(ab&&ab.conf>=1.25&&ab.beats.length>=4){ns=ns.map(function(n){var a=warpTime(n[1],ab.beats,ab.T),b=warpTime(n[1]+n[2],ab.beats,ab.T);return[n[0],a,Math.max(0.05,b-a)];});
+        t0=ns[0][1];var o=((-t0)%ab.T+ab.T)%ab.T;if(o>ab.T/2)o-=ab.T;bt={bpm:Math.round(60/ab.T),off:o,exact:60/ab.T};how=T("Pulsation repérée automatiquement.");}}catch(e){}}
+  ns=ns.map(function(n){return[n[0],+(n[1]-t0).toFixed(3),+(+n[2]).toFixed(3)];});
+  if(!bt){bt={bpm:estBpm(ns),off:0};how=T("Pulsation incertaine: tempo estimé.");}
+  if(bt.exact){var k=bt.exact/bt.bpm;ns=ns.map(function(n){return[n[0],n[1]*k,n[2]*k];});bt.off*=k;}
   MINE.push(cleanSong({bpm:bt.bpm,off:bt.off,sig:4,pick:0,t:$("mlTitle").value.trim()||T("Mélodie sans titre"),x:tabTextFor(ns,OPEN,"EADGBE",0,30),tab:1,notes:ns,lyr:$("mlLyr").value}));saveMine();$("mlTitle").value="";$("mlLyr").value="";
   scat="mine";renderCats();renderSongList();openMine(MINE.length-1);
+  if(how&&$("sNote")){$("sNote").textContent=how+" "+$("sNote").textContent;}
 }
 function tabPlay(){
   if(!cur||!cur.tab||ML.playing)return;var L=tabLayout(cur.notes,CS().open,strans),end=0;audio();keepLoud(true);
