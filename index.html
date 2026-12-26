@@ -345,6 +345,19 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 .stitle.ren{cursor:pointer}.stitle.ren:after{content:" ✏️";font-size:.6em;opacity:.7}
 .stitle input{font:inherit;color:inherit;background:var(--panel,#16263a);border:1px solid var(--accent);border-radius:8px;padding:4px 8px;width:100%;box-sizing:border-box}
 .chip.cch b{text-transform:none;letter-spacing:.01em}
+.setrow{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--line)}
+.setrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.setrow i{font-style:normal;color:var(--accent);font-weight:700;min-width:22px}
+.setrow button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;width:38px;height:36px;font-size:15px;cursor:pointer;flex:none}
+.setrow.now span{color:var(--accent);font-weight:600}
+.tpSet{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #223;font-size:14px;color:#9fb3c8}
+.tpSet span{flex:1;min-width:0;overflow:hidden;line-height:1.25;max-height:2.5em;font-size:13.5px}
+.tpSet span b{color:#fff;font-weight:600}
+.tpSet button{background:#111c2a;border:1px solid #2b3f58;color:#fff;border-radius:10px;height:46px;padding:0 14px;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation;flex:none}
+.tpSet button.go{background:#2fd08a;border-color:#2fd08a;color:#06121f;min-width:128px}
+.tpSet button:disabled{opacity:.35}
+#tpNextBig{position:absolute;left:8%;right:8%;bottom:9%;z-index:4;background:#2fd08a;color:#06121f;border:0;border-radius:18px;padding:22px 16px;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#tpNextBig small{display:block;font-size:15px;font-weight:600;opacity:.8;margin-bottom:4px}
 .sheet{background:#fff;border-radius:10px;padding:6px 4px;overflow-x:auto}
 .sheet svg{display:block;max-width:none}
 @media print{body{background:#fff!important;color:#000!important}main>*:not(.songView),.tabs,.top,#sList,#sBack,.strans,#tabBar,#tabMode,#shCtl,#sNote,.credit,#player,#sHint,#sBoxes,#splash{display:none!important}
@@ -383,6 +396,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 </style>
 <section class="songView" id="songView" aria-label="Registre de tounes">
   <div class="sgrp" id="sList">
+    <div class="sgrp" id="setBox" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px"></div>
     <div class="sgrp" id="expWarn" hidden style="border:1px solid var(--accent);border-radius:12px;padding:10px 12px"><span id="expWarnT"></span><div class="hrow"><button class="micBtn" type="button" id="expNow" style="flex:1" data-t>Exporter maintenant</button><button class="sbtn" type="button" id="expLater" data-t>Plus tard</button></div></div>
     <button class="sbtn" type="button" id="phJump" style="align-self:flex-start">📷 <span data-t>Ajouter une feuille (photo, image ou PDF)</span></button>
     <button class="sbtn" type="button" id="mlJump" style="align-self:flex-start">🎼 <span data-t>Noter une mélodie sur une partition</span></button>
@@ -456,7 +470,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
     <button class="sbtn" type="button" id="sBack" data-t>‹ Toutes les tounes</button>
     <div class="stitle" id="sTitle"></div>
     <div class="smeta" id="sMeta"></div>
-    <div class="strans"><span data-t>Tonalité</span><button type="button" id="tDown" aria-label="Baisser d'un demi-ton">−</button><output id="tKey"></output><button type="button" id="tUp" aria-label="Monter d'un demi-ton">+</button><span data-t>Capo</span><button type="button" id="cDown" aria-label="Capo −">−</button><output id="cOut" class="cout"></output><button type="button" id="cUp" aria-label="Capo +">+</button><button type="button" id="sEdit" hidden data-t>Modifier</button><button type="button" id="sCopy" data-t>Copier pour modifier</button><button type="button" id="sHide" hidden></button><button type="button" id="sShare" hidden data-t>Partager</button><button type="button" id="sDel" hidden>Supprimer</button></div>
+    <div class="strans"><span data-t>Tonalité</span><button type="button" id="tDown" aria-label="Baisser d'un demi-ton">−</button><output id="tKey"></output><button type="button" id="tUp" aria-label="Monter d'un demi-ton">+</button><span data-t>Capo</span><button type="button" id="cDown" aria-label="Capo −">−</button><output id="cOut" class="cout"></output><button type="button" id="cUp" aria-label="Capo +">+</button><button type="button" id="sEdit" hidden data-t>Modifier</button><button type="button" id="sCopy" data-t>Copier pour modifier</button><button type="button" id="sHide" hidden></button><button type="button" id="sSet"></button><button type="button" id="sShare" hidden data-t>Partager</button><button type="button" id="sDel" hidden>Supprimer</button></div>
     <p class="msg" id="sNote" hidden></p>
     <div class="player" id="player">
       <div class="prow"><button class="micBtn pbtn" type="button" id="pPlay"></button>
@@ -486,7 +500,8 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 <div id="upd" hidden><span data-t>Nouvelle version disponible</span><button type="button" id="updGo" data-t>Mettre à jour</button><button type="button" class="x" id="updX" aria-label="Fermer">✕</button></div>
 <div id="tp" hidden>
   <div class="tpTop"><span id="tpTime">0:00</span><b id="tpTitle"></b><button type="button" id="tpRw" aria-label="Début">⏮</button><button type="button" id="tpPrev" aria-label="Ligne précédente">⏪</button><button type="button" class="go" id="tpPlay">▶</button><button type="button" id="tpNext" aria-label="Ligne suivante">⏩</button><button type="button" id="tpX" aria-label="Fermer">✕</button></div>
-  <div class="tpView" id="tpView"><div class="tpMark"></div><div id="tpText"></div><div id="tpCount" hidden></div></div>
+  <div class="tpSet" id="tpSet" hidden><button type="button" id="tpSetPrev" aria-label="Précédente">◀</button><span id="tpSetInfo"></span><button type="button" class="go" id="tpSetNext"></button></div>
+  <div class="tpView" id="tpView"><button type="button" id="tpNextBig" hidden></button><div class="tpMark"></div><div id="tpText"></div><div id="tpCount" hidden></div></div>
   <div class="tpBar" id="tpBar"></div>
 </div>
 <script type="text/plain" id="songData">
@@ -734,7 +749,7 @@ function chordShow(ch){return ch[0].replace("barré",T("barré"));}
 function $(id){return document.getElementById(id);}
 
 var state={inst:"g6",tuning:0,a4:440,tone:true,view:"home",chord:0,guided:true,pview:false,lang:"",cinst:"g",sheet:true};
-try{var s=JSON.parse(localStorage.getItem("accordeur.v1")||"null");if(s){["inst","tuning","a4","tone","view","chord","guided","pview","lang","cinst","mbpm","msig","msub","sheet","tpSize","tpGap","tpSpd","tpMir","tpClk","tpFree","ucats","tpZoom","hid","expAt","expDirty","expSnooze"].forEach(function(k){if(k in s)state[k]=s[k];});}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem("accordeur.v1")||"null");if(s){["inst","tuning","a4","tone","view","chord","guided","pview","lang","cinst","mbpm","msig","msub","sheet","tpSize","tpGap","tpSpd","tpMir","tpClk","tpFree","ucats","tpZoom","hid","expAt","expDirty","expSnooze","soiree","soireePos","soireeOpen"].forEach(function(k){if(k in s)state[k]=s[k];});}}catch(e){}
 var LANG=(function(){var ok={fr:1,en:1,es:1,pt:1,de:1},l=state.lang||String(navigator.language||"fr").slice(0,2).toLowerCase();return ok[l]?l:"fr";})();
 /* ---- Langues: la clé est le texte français; valeurs dans l'ordre [en, es, pt, de]. ---- */
 var LANGS=[["fr","Français"],["en","English"],["es","Español"],["pt","Português"],["de","Deutsch"]],LIDX={en:0,es:1,pt:2,de:3};
@@ -892,6 +907,23 @@ var TR={
 "Tape la pulsation":["Tap the beat","Marca el pulso","Marque a pulsação","Tippe den Puls"],
 "Tape la pulsation de la chanson pendant l'écoute: c'est ce qui donne les vraies durées de notes et les mesures.":["Tap the beat of the song while listening: that is what gives true note lengths and bars.","Marca el pulso de la canción mientras escuchas: eso da las duraciones reales y los compases.","Marque a pulsação da música enquanto ouve: é isso que dá as durações reais e os compassos.","Tippe beim Zuhören den Puls des Songs: Das ergibt die echten Notenwerte und Takte."],
 "Levée":["Pickup","Anacrusa","Anacruse","Auftakt"],
+"Soirée":["Set list","Velada","Noitada","Setliste"],
+"Ma soirée":["My set list","Mi velada","Minha noitada","Meine Setliste"],
+"Prépare ta liste de tounes dans l'ordre, puis joue-les une après l'autre dans le téléprompteur sans revenir à la liste.":["Line up your songs in order, then play them one after another in the teleprompter without going back to the list.","Prepara tu lista de canciones en orden y tócalas una tras otra en el teleprompter sin volver a la lista.","Prepare sua lista de músicas em ordem e toque uma após a outra no teleprompter sem voltar à lista.","Stell deine Songs in der Reihenfolge zusammen und spiel sie nacheinander im Teleprompter, ohne zur Liste zurückzugehen."],
+"Démarrer la soirée":["Start the set","Empezar la velada","Começar a noitada","Set starten"],
+"Reprendre à la toune {0}":["Resume at song {0}","Reanudar en la canción {0}","Retomar na música {0}","Bei Song {0} fortsetzen"],
+"Depuis le début":["From the start","Desde el principio","Desde o início","Von vorn"],
+"Vider la liste":["Clear the list","Vaciar la lista","Esvaziar a lista","Liste leeren"],
+"Confirmer":["Confirm","Confirmar","Confirmar","Bestätigen"],
+"＋ Soirée":["＋ Set list","＋ Velada","＋ Noitada","＋ Setliste"],
+"✓ Dans la soirée":["✓ In the set list","✓ En la velada","✓ Na noitada","✓ In der Setliste"],
+"Suivante":["Next","Siguiente","Próxima","Nächster"],
+"Précédente":["Previous","Anterior","Anterior","Vorheriger"],
+"Toune {0} de {1}":["Song {0} of {1}","Canción {0} de {1}","Música {0} de {1}","Song {0} von {1}"],
+"Fin de la soirée":["End of the set","Fin de la velada","Fim da noitada","Ende des Sets"],
+"Monter":["Move up","Subir","Subir","Nach oben"],
+"Descendre":["Move down","Bajar","Descer","Nach unten"],
+"Retirer":["Remove","Quitar","Remover","Entfernen"],
 "Capo en case {0}: tu fais la forme {1}, on entend {2}.":["Capo on fret {0}: you play the {1} shape, it sounds as {2}.","Cejilla en el traste {0}: haces la forma de {1}, suena {2}.","Capo na casa {0}: você faz a forma de {1}, soa {2}.","Kapo im {0}. Bund: Du greifst {1}, es klingt {2}."],
 "Dernier export: {0}.":["Last export: {0}.","Última exportación: {0}.","Última exportação: {0}.","Letzter Export: {0}."],
 "Tes tounes n'ont encore jamais été exportées.":["Your songs have never been exported yet.","Tus canciones aún no se han exportado nunca.","Suas músicas ainda nunca foram exportadas.","Deine Songs wurden noch nie exportiert."],
@@ -1634,7 +1666,42 @@ function parseSongs(txt){var out=[],c=null;txt.split(/\r?\n/).forEach(function(l
 function trChord(c,n){var m=/^([A-G])([#b♭]?)(.*)$/.exec(c);if(!m)return c;var i=SEMI[m[1]]+(m[2]==="#"?1:m[2]?-1:0);return NOTE[((i+n)%12+12)%12]+m[3];}
 function songChords(s,n){var seen=[];s.x.forEach(function(l){l.replace(/\[([^\]]+)\]/g,function(_,c){c=trChord(c.split(":")[0].trim(),n);if(seen.indexOf(c)<0)seen.push(c);return"";});});return seen;}
 function chIndex(name){var L=CL();for(var i=0;i<L.length;i++)if(L[i][0]===name)return i;return -1;}
-function allSongs(){return SONGS.concat(MINE.map(function(m,i){return{t:m.t,c:"mine",k:"",n:T("Ajoutée par toi"),x:String(m.x).split(/\r?\n/),mine:i,capo:m.capo|0,bpm:m.bpm|0,timed:!!m.timed,tab:!!m.tab,notes:m.notes||[],lyr:m.lyr||"",img:!!m.img,pid:m.pid||[],g:m.g||"",tps:m.tps|0,tpv:m.tpv|0,tpz:m.tpz|0,free:!!m.free,off:+m.off||0,sig:m.sig===3?3:4,pick:m.pick|0};}));}
+function allSongs(){return SONGS.concat(MINE.map(function(m,i){return{t:m.t,c:"mine",k:"",n:T("Ajoutée par toi"),x:String(m.x).split(/\r?\n/),mine:i,id:m.id||"",capo:m.capo|0,bpm:m.bpm|0,timed:!!m.timed,tab:!!m.tab,notes:m.notes||[],lyr:m.lyr||"",img:!!m.img,pid:m.pid||[],g:m.g||"",tps:m.tps|0,tpv:m.tpv|0,tpz:m.tpz|0,free:!!m.free,off:+m.off||0,sig:m.sig===3?3:4,pick:m.pick|0};}));}
+/* ---- Mode soirée: une liste ordonnée de tounes à jouer à la suite dans le téléprompteur ---- */
+var setPick=false;
+function songKey(s){return s.mine!=null?"m:"+(s.id||(MINE[s.mine]&&MINE[s.mine].id)||""):"b:"+s.t;}
+function setKeys(){return Array.isArray(state.soiree)?state.soiree:[];}
+function setSongs(){var all=allSongs(),by={};all.forEach(function(s){by[songKey(s)]=s;});return setKeys().map(function(k){return by[k];}).filter(function(s){return s&&!s.tab;});}
+function setSave(keys){state.soiree=keys;if((state.soireePos|0)>=keys.length)state.soireePos=0;save();renderSet();if(cur)setBtn();}
+function setBtn(){var b=$("sSet");if(!b||!cur)return;b.hidden=!!cur.tab;var on=setKeys().indexOf(songKey(cur))>=0;b.textContent=on?T("✓ Dans la soirée"):T("＋ Soirée");b.setAttribute("aria-pressed",on);}
+function renderSet(){var box=$("setBox");if(!box)return;var list=setSongs(),open=state.soireeOpen!==0,pos=Math.max(0,Math.min(list.length-1,state.soireePos|0));box.innerHTML="";
+  function btn(label,fn,cls){var x=document.createElement("button");x.type="button";x.className=cls||"sbtn";x.textContent=label;x.onclick=fn;return x;}
+  var hd=btn("🔥 "+T("Ma soirée")+(list.length?" · "+list.length:"")+(open?"  ▾":"  ▸"),function(){state.soireeOpen=open?0:1;save();renderSet();});hd.id="setHead";hd.style.cssText="text-align:left;font-weight:700;font-size:16px;border:0;background:transparent;padding:4px 0;color:var(--text);cursor:pointer";box.appendChild(hd);
+  if(!open)return;
+  if(!list.length&&!setPick){var p=document.createElement("p");p.className="hint";p.style.textAlign="left";p.textContent=T("Prépare ta liste de tounes dans l'ordre, puis joue-les une après l'autre dans le téléprompteur sans revenir à la liste.");box.appendChild(p);}
+  if(list.length&&!setPick){var r0=document.createElement("div");r0.className="hrow";
+    var go=btn("▶ "+(pos>0?T("Reprendre à la toune {0}",pos+1):T("Démarrer la soirée")),function(){setGo(pos);},"micBtn");go.id="setGoBtn";go.style.flex="1";r0.appendChild(go);
+    if(pos>0){var g0=btn(T("Depuis le début"),function(){setGo(0);});g0.id="setGo0";r0.appendChild(g0);}box.appendChild(r0);
+    list.forEach(function(s,i){var row=document.createElement("div");row.className="setrow"+(i===pos&&pos>0?" now":"");var n=document.createElement("i");n.textContent=(i+1)+".";var sp=document.createElement("span");sp.textContent=s.t;row.appendChild(n);row.appendChild(sp);
+      function mv(d){var k=setKeys().filter(function(q){return setSongs().some(function(z){return songKey(z)===q;});}),a=k[i];k[i]=k[i+d];k[i+d]=a;setSave(k);}
+      var up=btn("↑",function(){mv(-1);},"x");up.setAttribute("aria-label",T("Monter"));up.disabled=i===0;var dn=btn("↓",function(){mv(1);},"x");dn.setAttribute("aria-label",T("Descendre"));dn.disabled=i===list.length-1;
+      var rm=btn("✕",function(){var key=songKey(s);setSave(setKeys().filter(function(q){return q!==key;}));},"x");rm.setAttribute("aria-label",T("Retirer"));row.appendChild(up);row.appendChild(dn);row.appendChild(rm);box.appendChild(row);});}
+  var r2=document.createElement("div");r2.className="hrow";var pk=btn(setPick?T("Terminé"):T("Choisir les tounes"),function(){setPick=!setPick;renderSet();},setPick?"micBtn":"sbtn");pk.id="setPickBtn";r2.appendChild(pk);
+  if(list.length&&!setPick){var cl=btn(T("Vider la liste"),function(){if(!cl._c){cl._c=1;cl.textContent=T("Confirmer");cl.style.borderColor="#e0625a";return;}state.soireePos=0;setSave([]);});r2.appendChild(cl);}
+  box.appendChild(r2);
+  if(setPick){var bx=document.createElement("div");bx.id="setPickList";bx.style.cssText="display:flex;flex-direction:column;max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px";var hidS=hidList();
+    allSongs().filter(function(s){return !s.tab&&!(s.mine==null&&hidS.indexOf(s.t)>=0);}).sort(function(a,b){return(a.mine!=null?0:1)-(b.mine!=null?0:1)||a.t.localeCompare(b.t,"fr");}).forEach(function(s){
+      var key=songKey(s),l=document.createElement("label");l.style.cssText="display:flex;gap:10px;align-items:center;padding:7px 0;font-size:15px";var ck=document.createElement("input");ck.type="checkbox";ck.checked=setKeys().indexOf(key)>=0;ck.style.cssText="width:20px;height:20px;accent-color:var(--accent);flex:none";
+      ck.onchange=function(){var k=setKeys().filter(function(q){return q!==key;});if(ck.checked)k.push(key);state.soiree=k;save();hd.textContent="🔥 "+T("Ma soirée")+" · "+setSongs().length+"  ▾";};
+      var sp=document.createElement("span");sp.textContent=s.t;sp.style.flex="1";var sm=document.createElement("small");sm.style.color="var(--muted)";sm.textContent=s.mine!=null?(s.img?"📷":"★"):"";l.appendChild(ck);l.appendChild(sp);l.appendChild(sm);bx.appendChild(l);});
+    box.appendChild(bx);}
+}
+function setGo(i){var list=setSongs();if(!list.length)return;i=Math.max(0,Math.min(list.length-1,i));if(!$("tp").hidden)tpClose();pStop();setView("songs");
+  cur=list[i];strans=0;pInit(cur);renderSong();state.soireePos=i;save();TP.setOn=true;TP.setI=i;tpOpen();renderSet();}
+function tpSetUpd(){var row=$("tpSet"),big=$("tpNextBig");big.hidden=true;if(!TP.setOn){row.hidden=true;return;}var list=setSongs(),i=TP.setI|0,nx=list[i+1];row.hidden=false;
+  $("tpSetInfo").innerHTML=esc(T("Toune {0} de {1}",i+1,list.length))+(nx?" · "+esc(T("Suivante"))+": <b>"+esc(nx.t)+"</b>":" · "+esc(T("Fin de la soirée")));
+  $("tpSetPrev").disabled=i<=0;$("tpSetNext").disabled=!nx;$("tpSetNext").textContent=T("Suivante")+" ▶";}
+function tpSetEnd(){if(!TP.setOn)return;var list=setSongs(),nx=list[(TP.setI|0)+1],big=$("tpNextBig");if(!nx){big.hidden=true;return;}big.innerHTML="<small>"+esc(T("Suivante"))+"</small>"+esc(nx.t)+" ▶";big.hidden=false;}
 /* Catégories personnelles: une par toune de « Mes tounes ». */
 var catNew=false,catPick=false;
 function userCats(){var o=[];(Array.isArray(state.ucats)?state.ucats:[]).concat(MINE.map(function(m){return m.g||"";})).forEach(function(n){n=String(n||"").trim();if(n&&o.indexOf(n)<0)o.push(n);});return o.sort(function(a,b){return a.localeCompare(b,"fr");});}
@@ -1673,6 +1740,7 @@ function renderHidden(box){var hd=hidList().filter(function(t){return SONGS.some
     var bk=document.createElement("button");bk.type="button";bk.className="sbtn";bk.textContent=T("Remettre");bk.onclick=function(){state.hid=hidList().filter(function(x){return x!==t;});save();renderSongList();};r.appendChild(sp);r.appendChild(bk);ls.appendChild(r);});
   lab.onclick=function(){open=!open;ls.hidden=!open;};w.appendChild(ls);box.appendChild(w);}
 function renderSongList(){
+  try{renderSet();}catch(e){}
   var hidS=hidList(),q=$("sSearch").value.trim().toLowerCase(),box=$("sItems"),isU=scat.indexOf("u:")===0,list=catPick&&isU?[]:allSongs().filter(function(s){return!(s.mine==null&&hidS.indexOf(s.t)>=0)&&(scat==="all"||(isU?s.mine!=null&&s.g===scat.slice(2):s.c===scat))&&(!q||s.t.toLowerCase().indexOf(q)>=0);});
   box.innerHTML="";
   if(catPick&&isU)return;
@@ -1685,7 +1753,7 @@ function renderSongList(){
 }
 function renderSong(){
   var s=cur;$("sList").hidden=!!s;$("sPage").hidden=!s;if(!s)return;
-  $("sTitle").textContent=s.t;$("sTitle").classList.toggle("ren",s.mine!=null);$("sMeta").textContent=s.n;$("sDel").hidden=s.mine==null;$("sDel").textContent=T("Supprimer");$("sDel")._c=0;$("sEdit").hidden=s.mine==null;$("sCopy").hidden=!!s.tab||!!s.img;$("sHide").hidden=s.mine!=null;$("sHide").textContent=T("Retirer de ma liste");$("sHide")._c=0;$("sShare").hidden=s.mine==null||embedded;$("sNote").hidden=true;
+  $("sTitle").textContent=s.t;$("sTitle").classList.toggle("ren",s.mine!=null);$("sMeta").textContent=s.n;$("sDel").hidden=s.mine==null;$("sDel").textContent=T("Supprimer");$("sDel")._c=0;$("sEdit").hidden=s.mine==null;$("sCopy").hidden=!!s.tab||!!s.img;setBtn();$("sHide").hidden=s.mine!=null;$("sHide").textContent=T("Retirer de ma liste");$("sHide")._c=0;$("sShare").hidden=s.mine==null||embedded;$("sNote").hidden=true;
   $("tKey").textContent=(s.k?trChord(s.k,strans):"")+(strans?" ("+(strans>0?"+":"−")+Math.abs(strans)+")":(s.k?"":T("origine")));
   var cr=$("sCatRow");cr.hidden=s.mine==null;if(s.mine!=null){var sel=$("sCat");sel.innerHTML="";[["",T("Aucune")]].concat(userCats().map(function(n){return[n,n];})).concat([["__new",T("＋ Nouvelle catégorie…")]]).forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});
     sel.value=s.g||"";$("sCatNew").hidden=true;$("sCatOk").hidden=true;$("sCatNew").value="";$("sCatNew").placeholder=T("Nom de la catégorie");}
@@ -1886,7 +1954,8 @@ function initHear(){
     openMine(MINE.length-1,T("Toune enregistrée dans Mes tounes. Vérifie les accords à l'oreille et touche Modifier pour les corriger.")+(cp?" "+T("Capo {0} proposé: les accords affichés sont les positions à jouer avec le capo.",cp):""));};
 }
 var editIdx=null,pendingIn=null;
-function cleanSong(s){var r={t:String(s.t).slice(0,120),x:String(s.x).slice(0,20000),capo:Math.max(0,Math.min(9,s.capo|0))};
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function cleanSong(s){var r={t:String(s.t).slice(0,120),x:String(s.x).slice(0,20000),capo:Math.max(0,Math.min(9,s.capo|0))};r.id=typeof s.id==="string"&&/^[a-z0-9]{6,24}$/.test(s.id)&&!MINE.some(function(m){return m.id===s.id;})?s.id:newId();
   if(s.tab&&Array.isArray(s.notes)){r.tab=1;if(s.bpm)r.bpm=Math.max(40,Math.min(220,Math.round(+s.bpm)))||0;if(isFinite(+s.off))r.off=+(+s.off).toFixed(3);r.sig=s.sig===3?3:4;r.pick=Math.max(0,Math.min(3,s.pick|0));r.lyr=String(s.lyr||"").slice(0,6000);r.notes=s.notes.slice(0,1500).filter(function(n){return Array.isArray(n)&&n.length>=3&&isFinite(n[0])&&isFinite(n[1])&&isFinite(n[2]);}).map(function(n){return[Math.round(n[0]),+(+n[1]).toFixed(3),+(+n[2]).toFixed(3)];});}if(s.img&&Array.isArray(s.pid)){r.img=1;r.pid=s.pid.slice(0,24).map(String);}if(s.g&&String(s.g).trim())r.g=String(s.g).trim().slice(0,40);if(s.tpz)r.tpz=Math.max(50,Math.min(300,s.tpz|0));if(s.tps)r.tps=Math.max(40,Math.min(240,s.tps|0));if(s.tpv)r.tpv=Math.max(1,Math.min(40,s.tpv|0));if(s.free)r.free=1;if(s.timed){r.timed=1;r.bpm=Math.max(40,Math.min(220,s.bpm|0))||120;}return r;}
 function shareLink(rec){var b=btoa(unescape(encodeURIComponent(JSON.stringify(cleanSong(rec))))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return location.origin+location.pathname+"#t="+b;}
 function readShared(){try{var m=/^#t=([A-Za-z0-9_-]+)$/.exec(location.hash||"");if(!m)return null;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -2100,11 +2169,11 @@ function tpDraw(){
 function tpFrame(now){
   if(!TP.on)return;var dt=Math.min(0.1,(now-TP.last)/1000);TP.last=now;TP.t+=dt;
   if(state.tpClk&&!tpFree()){var beat=60/TP.bpm;while(TP.t+0.08>=TP.nb*beat){click(((TP.nb%TP.bar)+TP.bar)%TP.bar===0,Math.max(0,TP.nb*beat-TP.t));TP.nb++;}}
-  tpDraw();if(TP.t>=tpEnd()+1.5){tpPause();return;}
+  tpDraw();if(TP.t>=tpEnd()+1.5){tpPause();tpSetEnd();return;}
   TP.raf=requestAnimationFrame(tpFrame);
 }
 function tpPlay(){
-  if(TP.on)return;if(TP.t>=tpEnd())TP.t=0;if(TP.t<=0&&!tpFree())TP.t=-TP.bar*60/TP.bpm;     /* une mesure de décompte */
+  if(TP.on)return;$("tpNextBig").hidden=true;if(TP.t>=tpEnd())TP.t=0;if(TP.t<=0&&!tpFree())TP.t=-TP.bar*60/TP.bpm;     /* une mesure de décompte */
   TP.on=true;TP.last=performance.now();TP.nb=Math.ceil(TP.t/(60/TP.bpm)-1e-6);$("tpPlay").textContent="⏸";
   if(state.tpClk){audio();keepLoud(true);}
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){TP.wl=w;}).catch(function(){});}catch(e){}
@@ -2137,9 +2206,9 @@ function tpBar(){
 function tpOpen(){
   if(!cur||cur.tab)return;pStop();TP.bpm=P.bpm||92;
   if(cur.tps)state.tpSize=cur.tps;if(cur.tpv)state.tpSpd=cur.tpv;if(cur.tpz)state.tpZoom=cur.tpz;if(TP.key!==cur.t){TP.key=cur.t;if(cur.free)state.tpFree=1;}TP.t=0;TP.on=false;$("tpTitle").textContent=cur.t+(scapo&&!cur.img?" · capo "+scapo:"");$("tp").hidden=false;document.body.style.overflow="hidden";
-  tpBuild();tpLayout();tpBar();tpDraw();$("tpPlay").textContent="▶";
+  tpBuild();tpLayout();tpBar();tpDraw();$("tpPlay").textContent="▶";tpSetUpd();if(TP.setOn){tpLayout();tpDraw();}
 }
-function tpClose(){tpPause();$("tp").hidden=true;document.body.style.overflow="";if(TP.hasCh&&TP.bpm!==P.bpm){P.bpm=TP.bpm;try{renderPat();}catch(e){}}}
+function tpClose(){tpPause();TP.setOn=false;$("tpSet").hidden=true;$("tpNextBig").hidden=true;$("tp").hidden=true;document.body.style.overflow="";if(TP.hasCh&&TP.bpm!==P.bpm){P.bpm=TP.bpm;try{renderPat();}catch(e){}}}
 function initTp(){
   $("tpOpen").onclick=tpOpen;$("tpX").onclick=tpClose;$("tpPlay").onclick=function(){if(TP.on)tpPause();else tpPlay();};
   $("tpRw").onclick=function(){var was=TP.on;tpPause();TP.t=0;tpDraw();if(was)tpPlay();};$("tpPrev").onclick=function(){tpStep(-1);};$("tpNext").onclick=function(){tpStep(1);};
@@ -2148,6 +2217,14 @@ function initTp(){
   v.addEventListener("pointermove",function(e){var d=TP.drag;if(!d)return;var dy=e.clientY-d.y;if(Math.abs(dy)>8)d.moved=1;if(d.moved){TP.t=tpTimeAt(d.base-dy);TP.nb=Math.ceil(TP.t/(60/TP.bpm)-1e-6);if(!TP.on)tpDraw();}});
   function up(){var d=TP.drag;TP.drag=null;if(d&&!d.moved){if(TP.on)tpPause();else tpPlay();}}
   v.addEventListener("pointerup",up);v.addEventListener("pointercancel",function(){TP.drag=null;});
+  $("tpSetNext").onclick=function(){setGo((TP.setI|0)+1);};$("tpSetPrev").onclick=function(){setGo((TP.setI|0)-1);};$("tpNextBig").onclick=function(e){e.stopPropagation();setGo((TP.setI|0)+1);};
+  $("tpNextBig").addEventListener("pointerdown",function(e){e.stopPropagation();});
+  /* clavier et pédales Bluetooth (elles envoient des touches): espace = lecture/pause, flèches et PgSuiv/PgPréc = suivante/précédente */
+  document.addEventListener("keydown",function(e){if($("tp").hidden||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||""))return;var k=e.key;
+    if(k===" "||k==="Enter"){e.preventDefault();if(TP.on)tpPause();else{$("tpNextBig").hidden=true;tpPlay();}}
+    else if(k==="PageDown"||k==="ArrowRight"){e.preventDefault();if(TP.setOn&&!$("tpSetNext").disabled)setGo((TP.setI|0)+1);else tpStep(1);}
+    else if(k==="PageUp"||k==="ArrowLeft"){e.preventDefault();if(TP.setOn&&(TP.setI|0)>0)setGo((TP.setI|0)-1);else tpStep(-1);}
+    else if(k==="ArrowDown"){e.preventDefault();tpStep(1);}else if(k==="ArrowUp"){e.preventDefault();tpStep(-1);}else if(k==="Escape"){tpClose();}});
   window.addEventListener("resize",function(){if(!$("tp").hidden){var y=tpY(Math.max(0,TP.t)),fr=TP.endY?y/TP.endY:0;tpLayout();if(TP.t>0)TP.t=tpTimeAt(fr*TP.endY);tpDraw();}});
 }
 /* ---- Mélodie en tablature ---- */
@@ -2431,7 +2508,8 @@ function initMelody(){$("mlGo").onclick=mlStart;$("mlDone").onclick=mlDone;$("ml
   $("shPm").onclick=function(){shSet(function(p){p.pick=Math.max(0,p.pick-1);});};$("shPp").onclick=function(){shSet(function(p){p.pick=Math.min(p.sig-1,p.pick+1);});};
   function toMl(){setView("songs");if(cur){pStop();cur=null;renderSong();renderSongList();}setTimeout(function(){try{$("mlBlock").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}},60);}
   $("goSheet").onclick=toMl;$("mlJump").onclick=toMl;$("tabSheet").onclick=toMl;}
-function loadMine(){try{var m=JSON.parse(localStorage.getItem("accordeur.tounes.v1")||"[]");if(Array.isArray(m))MINE=m.filter(function(x){return x&&typeof x.t==="string"&&typeof x.x==="string";});}catch(e){}}
+function loadMine(){try{var m=JSON.parse(localStorage.getItem("accordeur.tounes.v1")||"[]");if(Array.isArray(m))MINE=m.filter(function(x){return x&&typeof x.t==="string"&&typeof x.x==="string";});
+  var seen={},chg=false;MINE.forEach(function(x){if(!x.id||seen[x.id]){x.id=newId();chg=true;}seen[x.id]=1;});if(chg)localStorage.setItem("accordeur.tounes.v1",JSON.stringify(MINE));}catch(e){}}
 function expInfo(){var el=$("expInfo"),w=$("expWarn");if(!el||!w)return;var at=+state.expAt||0,now=Date.now(),n=MINE.length;
   el.hidden=embedded||!n;el.textContent=at?T("Dernier export: {0}.",new Date(at).toLocaleDateString(LANG||"fr",{day:"numeric",month:"long",year:"numeric"})):T("Tes tounes n'ont encore jamais été exportées.");
   var snoozed=(+state.expSnooze||0)>now,show=false,txt="";
@@ -2442,6 +2520,7 @@ function initSongs(){
   SONGS=parseSongs($("songData").textContent);loadMine();renderCats();renderSongList();renderSong();
   $("sSearch").oninput=renderSongList;
   $("sBack").onclick=function(){pStop();cur=null;renderSong();renderSongList();};initPlayer();initHear();initMelody();initTp();
+  $("sSet").onclick=function(){if(!cur||cur.tab)return;var key=songKey(cur),k=setKeys().slice(),at=k.indexOf(key);if(at>=0)k.splice(at,1);else k.push(key);setSave(k);};
   $("sHide").onclick=function(){if(!cur||cur.mine!=null)return;if(!this._c){this._c=1;this.textContent=T("Confirmer le retrait");return;}this._c=0;pStop();
     var hd=hidList().slice();if(hd.indexOf(cur.t)<0)hd.push(cur.t);state.hid=hd;save();cur=null;renderSong();renderSongList();};
   $("sCopy").onclick=function(){if(!cur||cur.tab||cur.img)return;pStop();var base=cur.t+" ("+T("copie")+")",t=base,k=2;while(MINE.some(function(m){return m.t===t;}))t=base.replace(/\)$/," "+(k++)+")");
@@ -2560,7 +2639,7 @@ try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")nav
   $("instBtn").onclick=function(){if(!dp)return;dp.prompt();(dp.userChoice||Promise.resolve()).then(function(){dp=null;$("instBtn").hidden=true;});};
   window.addEventListener("appinstalled",function(){$("instBtn").hidden=true;$("instIos").hidden=true;});})();
 /* Mise à jour: l'application compare sa version à celle du site et propose un bouton quand une plus récente existe. */
-var APPV="accordeur-v38";
+var APPV="accordeur-v39";
 (function(){var el=$("appVer");if(el)el.textContent=APPV.replace(/^\D+/,"");if(embedded)return;var last=0,off=false;
   function check(){if(off||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
     fetch("sw.js?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/VERSION="([^"]+)"/.exec(t);if(m&&m[1]!==APPV&&!$("tp").hidden===false)$("upd").hidden=false;else if(m&&m[1]!==APPV)$("upd").hidden=false;}).catch(function(){});}
