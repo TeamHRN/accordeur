@@ -18,7 +18,7 @@
    vert réservé à « juste ». Téléphone: une colonne. Écran large: manche à gauche, cadran et réglages à droite. */
 :root{
   color-scheme:dark;
-  --bg:#0e1a29; --panel:#16263a; --line:#2b3f58; --text:#eef3f8; --muted:#8fa3b9;
+  --bg:#0e1a29; --panel:#16263a; --line:#2b3f58; --text:#eef3f8; --muted:#a9bbcf;
   --accent:#55b8ee; --good:#6fd08c; --far:#f0876a;
   --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -68,6 +68,8 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-dire
 .tabs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
 .tabs button{flex:1 1 auto;min-width:0;background:transparent;border:0;border-radius:9px;padding:9px 5px;font-family:var(--display);font-size:15px;white-space:nowrap;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);cursor:pointer}
 .tabs button[aria-pressed="true"]{background:var(--accent);color:#0b1826}
+@media (max-width:480px){.tabs{gap:2px;padding:3px}.tabs button{font-size:12px;padding:10px 3px;letter-spacing:0}}
+@media (max-width:350px){.tabs button{font-size:11.5px}}
 .chordView{display:none;flex-direction:column;gap:14px;min-width:0}
 main.chords .chordView{display:flex}
 main.chords>.chips,main.chords>.tuning,main.chords>.dial,main.chords>.neckWrap,main.chords>.mic,main.chords>.opts,
@@ -116,7 +118,7 @@ main.home .homeView{display:flex}
 .songView{display:none;flex-direction:column;gap:14px;min-width:0}
 main.songs .songView{display:flex}
 </style>
-<nav class="tabs" aria-label="Section"><button type="button" id="tabTune" aria-pressed="true" data-t>Accorder</button><button type="button" id="tabChords" aria-pressed="false" data-t>Accords</button><button type="button" id="tabSongs" aria-pressed="false" data-t>Tounes</button><button type="button" id="tabBeat" aria-pressed="false" data-t>Rythme</button></nav>
+<nav class="tabs" aria-label="Section"><button type="button" id="tabTune" aria-pressed="true" data-t>Accorder</button><button type="button" id="tabChords" aria-pressed="false" data-t>Accords</button><button type="button" id="tabSongs" aria-pressed="false" data-t>Tounes</button><button type="button" id="tabBeat" aria-pressed="false" data-t>Rythme</button><button type="button" id="tabSheet" aria-pressed="false" data-t>Partition</button></nav>
 <section class="homeView" id="homeView">
   <img class="hlogo" src="logo.webp" alt="" onerror="this.hidden=true">
   <p class="htag" data-t>Accorde, apprends tes accords et joue tes tounes.</p>
@@ -125,6 +127,7 @@ main.songs .songView{display:flex}
   <button class="hcard" type="button" id="goSongs"><svg viewBox="0 0 58 58" aria-hidden="true"><g fill="#55b8ee" font-family="Barlow,sans-serif" font-weight="700" font-size="13"><text x="8" y="17">G</text><text x="34" y="17">D7</text><text x="8" y="40">C</text><text x="30" y="40">G</text></g><g stroke="#8fa3b9" stroke-width="3" stroke-linecap="round"><line x1="8" y1="24" x2="50" y2="24"/><line x1="8" y1="47" x2="42" y2="47"/></g></svg><div><b data-t>Tounes</b><span data-t>Des tounes avec leurs accords, un karaoké de grattage, et tes propres tounes reconnues à l'oreille.</span></div></button>
   <button class="hcard" type="button" id="goSheet"><svg viewBox="0 0 58 58" aria-hidden="true"><g stroke="#2b3f58" stroke-width="2"><line x1="6" y1="17" x2="52" y2="17"/><line x1="6" y1="24" x2="52" y2="24"/><line x1="6" y1="31" x2="52" y2="31"/><line x1="6" y1="38" x2="52" y2="38"/><line x1="6" y1="45" x2="52" y2="45"/></g><g fill="#55b8ee" stroke="#55b8ee" stroke-width="2.5" stroke-linecap="round"><ellipse cx="18" cy="41" rx="5.5" ry="4" transform="rotate(-20 18 41)"/><line x1="23" y1="40" x2="23" y2="13"/><ellipse cx="38" cy="34" rx="5.5" ry="4" transform="rotate(-20 38 34)"/><line x1="43" y1="33" x2="43" y2="8"/><line x1="23" y1="13" x2="43" y2="8"/></g></svg><div><b data-t>Partition</b><span data-t>Écoute une mélodie et écris-la sur une portée, avec les mesures, les durées de notes et les paroles.</span></div></button>
   <button class="hcard" type="button" id="goBeat"><svg viewBox="0 0 58 58" aria-hidden="true"><path d="M19 50 L25 10 L33 10 L39 50 Z" fill="#16263a" stroke="#55b8ee" stroke-width="3" stroke-linejoin="round"/><line x1="29" y1="44" x2="40" y2="14" stroke="#eef3f8" stroke-width="3" stroke-linecap="round"/><rect x="33" y="22" width="8" height="6" rx="1.5" fill="#6fd08c" transform="rotate(20 37 25)"/></svg><div><b data-t>Rythme</b><span data-t>Un métronome précis: choisis le tempo et la mesure, ou tape le tempo.</span></div></button>
+  <div id="instBox" style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;align-items:center"><button class="micBtn" type="button" id="instBtn" hidden>⬇ <span data-t>Installer l'application</span></button><p class="hint" id="instIos" hidden data-t>Sur iPhone ou iPad: touche Partager, puis « Sur l'écran d'accueil ».</p><p class="hint" id="instOff" data-t>Fonctionne hors ligne une fois ouverte.</p></div>
   <p class="hint" style="text-align:center;grid-column:1/-1"><span data-t>Version</span> <span id="appVer"></span></p>
 </section>
 <section class="beatView" id="beatView" aria-label="Métronome">
@@ -195,7 +198,7 @@ main.songs .songView{display:flex}
 .bub.done .chk{display:block}
 .bub:focus-visible circle{stroke:var(--text);stroke-width:3}
 .lbl{fill:var(--muted);font-family:var(--body);font-size:11px}
-.hint{color:var(--muted);font-size:13px;margin:0;text-align:center}
+.hint{color:var(--muted);font-size:14px;line-height:1.4;margin:0;text-align:center}
 .guide{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:8px}
 .guide button{width:40px;height:40px;flex:none;border-radius:9px;background:transparent;border:1px solid var(--line);font-size:20px;cursor:pointer;line-height:1}
 .guide .gt{flex:1;min-width:0;text-align:center;line-height:1.2}
@@ -341,6 +344,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 #upd .x{background:transparent;color:var(--muted);padding:10px 6px;font-weight:400}
 .stitle.ren{cursor:pointer}.stitle.ren:after{content:" ✏️";font-size:.6em;opacity:.7}
 .stitle input{font:inherit;color:inherit;background:var(--panel,#16263a);border:1px solid var(--accent);border-radius:8px;padding:4px 8px;width:100%;box-sizing:border-box}
+.chip.cch b{text-transform:none;letter-spacing:.01em}
 .sheet{background:#fff;border-radius:10px;padding:6px 4px;overflow-x:auto}
 .sheet svg{display:block;max-width:none}
 @media print{body{background:#fff!important;color:#000!important}main>*:not(.songView),.tabs,.top,#sList,#sBack,.strans,#tabBar,#tabMode,#shCtl,#sNote,.credit,#player,#sHint,#sBoxes,#splash{display:none!important}
@@ -379,6 +383,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 </style>
 <section class="songView" id="songView" aria-label="Registre de tounes">
   <div class="sgrp" id="sList">
+    <div class="sgrp" id="expWarn" hidden style="border:1px solid var(--accent);border-radius:12px;padding:10px 12px"><span id="expWarnT"></span><div class="hrow"><button class="micBtn" type="button" id="expNow" style="flex:1" data-t>Exporter maintenant</button><button class="sbtn" type="button" id="expLater" data-t>Plus tard</button></div></div>
     <button class="sbtn" type="button" id="phJump" style="align-self:flex-start">📷 <span data-t>Ajouter une feuille (photo, image ou PDF)</span></button>
     <button class="sbtn" type="button" id="mlJump" style="align-self:flex-start">🎼 <span data-t>Noter une mélodie sur une partition</span></button>
     <div class="hcap" id="sIn" hidden><div class="hline" id="sInTitle"></div><div class="hrow"><button class="micBtn" type="button" id="sInAdd" data-t>Ajouter à mes tounes</button><button class="sbtn" type="button" id="sInNo" data-t>Ignorer</button></div></div>
@@ -430,6 +435,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
       <textarea class="sfield" id="nText" placeholder="[G]Première ligne avec ses [D7]accords" data-tp aria-label="Paroles et accords"></textarea>
       <button class="sbtn" type="button" id="nSave" data-t>Enregistrer la toune</button>
       <p id="nMsg" data-t>Tes tounes sont gardées sur cet appareil, dans ce navigateur. Exporte-les de temps en temps pour en garder une copie.</p>
+      <p class="hint" id="expInfo" style="text-align:left"></p>
       <div class="hrow"><button class="sbtn" type="button" id="xExp" data-t>Exporter mes tounes</button><button class="sbtn" type="button" id="xImpBtn" data-t>Importer des tounes</button><input type="file" id="xImp" accept=".json,application/json" hidden></div>
       <div class="hrow"><button class="micBtn" type="button" id="wImpBtn" style="flex:1;background:#1b3a55;color:var(--text);border:1px solid var(--accent)">📄 <span data-t>Importer des fichiers Word, PDF ou texte</span></button><input type="file" id="wImp" accept=".docx,.txt,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" multiple hidden></div>
       <p class="hint" data-t>Tu peux choisir plusieurs fichiers à la fois. Les accords entre parenthèses, comme (G), ou écrits au-dessus des paroles sont reconnus. Tes fichiers restent sur ton appareil.</p>
@@ -462,6 +468,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
         <button type="button" class="ptap" id="pTap" data-t>Taper le tempo</button></div>
     </div>
     <p class="hint" id="sHint" data-t>↓ gratte vers le bas, ↑ vers le haut. Touche une ligne pour repartir de là.</p>
+    <p class="hint" id="capoNote" hidden style="margin:6px 0;color:var(--text)"></p>
     <div class="prow2" id="sCatRow" hidden><label><span data-t>Catégorie</span> <select id="sCat"></select></label><input class="sfield" type="text" id="sCatNew" maxlength="40" hidden style="flex:1;min-width:120px;margin:0"><button class="ptap" type="button" id="sCatOk" hidden>OK</button></div>
     <button class="micBtn" type="button" id="tpOpen" style="background:#1b3a55;color:var(--text);border:1px solid var(--accent)">📜 <span data-t>Téléprompteur</span></button>
     <div class="hrow" id="tabBar" hidden><button class="micBtn" type="button" id="tabPlay" style="flex:1"></button></div>
@@ -727,7 +734,7 @@ function chordShow(ch){return ch[0].replace("barré",T("barré"));}
 function $(id){return document.getElementById(id);}
 
 var state={inst:"g6",tuning:0,a4:440,tone:true,view:"home",chord:0,guided:true,pview:false,lang:"",cinst:"g",sheet:true};
-try{var s=JSON.parse(localStorage.getItem("accordeur.v1")||"null");if(s){["inst","tuning","a4","tone","view","chord","guided","pview","lang","cinst","mbpm","msig","msub","sheet","tpSize","tpGap","tpSpd","tpMir","tpClk","tpFree","ucats","tpZoom","hid"].forEach(function(k){if(k in s)state[k]=s[k];});}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem("accordeur.v1")||"null");if(s){["inst","tuning","a4","tone","view","chord","guided","pview","lang","cinst","mbpm","msig","msub","sheet","tpSize","tpGap","tpSpd","tpMir","tpClk","tpFree","ucats","tpZoom","hid","expAt","expDirty","expSnooze"].forEach(function(k){if(k in s)state[k]=s[k];});}}catch(e){}
 var LANG=(function(){var ok={fr:1,en:1,es:1,pt:1,de:1},l=state.lang||String(navigator.language||"fr").slice(0,2).toLowerCase();return ok[l]?l:"fr";})();
 /* ---- Langues: la clé est le texte français; valeurs dans l'ordre [en, es, pt, de]. ---- */
 var LANGS=[["fr","Français"],["en","English"],["es","Español"],["pt","Português"],["de","Deutsch"]],LIDX={en:0,es:1,pt:2,de:3};
@@ -885,6 +892,17 @@ var TR={
 "Tape la pulsation":["Tap the beat","Marca el pulso","Marque a pulsação","Tippe den Puls"],
 "Tape la pulsation de la chanson pendant l'écoute: c'est ce qui donne les vraies durées de notes et les mesures.":["Tap the beat of the song while listening: that is what gives true note lengths and bars.","Marca el pulso de la canción mientras escuchas: eso da las duraciones reales y los compases.","Marque a pulsação da música enquanto ouve: é isso que dá as durações reais e os compassos.","Tippe beim Zuhören den Puls des Songs: Das ergibt die echten Notenwerte und Takte."],
 "Levée":["Pickup","Anacrusa","Anacruse","Auftakt"],
+"Capo en case {0}: tu fais la forme {1}, on entend {2}.":["Capo on fret {0}: you play the {1} shape, it sounds as {2}.","Cejilla en el traste {0}: haces la forma de {1}, suena {2}.","Capo na casa {0}: você faz a forma de {1}, soa {2}.","Kapo im {0}. Bund: Du greifst {1}, es klingt {2}."],
+"Dernier export: {0}.":["Last export: {0}.","Última exportación: {0}.","Última exportação: {0}.","Letzter Export: {0}."],
+"Tes tounes n'ont encore jamais été exportées.":["Your songs have never been exported yet.","Tus canciones aún no se han exportado nunca.","Suas músicas ainda nunca foram exportadas.","Deine Songs wurden noch nie exportiert."],
+"Tes tounes ont changé depuis ta dernière sauvegarde.":["Your songs have changed since your last backup.","Tus canciones han cambiado desde tu última copia.","Suas músicas mudaram desde o último backup.","Deine Songs haben sich seit der letzten Sicherung geändert."],
+"Tu as {0} tounes à toi et aucune sauvegarde.":["You have {0} songs of your own and no backup.","Tienes {0} canciones tuyas y ninguna copia.","Você tem {0} músicas suas e nenhum backup.","Du hast {0} eigene Songs und keine Sicherung."],
+"Exporter maintenant":["Export now","Exportar ahora","Exportar agora","Jetzt exportieren"],
+"Plus tard":["Later","Más tarde","Mais tarde","Später"],
+"Installer l'application":["Install the app","Instalar la aplicación","Instalar o aplicativo","App installieren"],
+"Fonctionne hors ligne une fois ouverte.":["Works offline once opened.","Funciona sin conexión una vez abierta.","Funciona offline depois de aberto.","Funktioniert offline, sobald einmal geöffnet."],
+"Sur iPhone ou iPad: touche Partager, puis « Sur l'écran d'accueil ».":["On iPhone or iPad: tap Share, then “Add to Home Screen”.","En iPhone o iPad: toca Compartir y luego «Añadir a pantalla de inicio».","No iPhone ou iPad: toque em Compartilhar e depois «Adicionar à Tela de Início».","Auf iPhone oder iPad: Teilen antippen, dann „Zum Home-Bildschirm“."],
+"Application installée.":["App installed.","Aplicación instalada.","Aplicativo instalado.","App installiert."],
 "Retirer de ma liste":["Remove from my list","Quitar de mi lista","Remover da minha lista","Aus meiner Liste entfernen"],
 "Confirmer le retrait":["Confirm removal","Confirmar","Confirmar remoção","Entfernen bestätigen"],
 "Tounes retirées de ta liste: {0}":["Songs removed from your list: {0}","Canciones quitadas de tu lista: {0}","Músicas removidas da sua lista: {0}","Aus deiner Liste entfernte Songs: {0}"],
@@ -1362,9 +1380,10 @@ var OPEN=[40,45,50,55,59,64],CH=[
 function renderChordChips(){
   var ci=$("cInst");ci.innerHTML="";["g","u","b","m"].forEach(function(k){var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",k===state.cinst);
     b.innerHTML="<b>"+esc(T(CHSETS[k].name))+"</b>";b.onclick=function(){state.cinst=k;state.chord=0;save();renderChordChips();renderChord();if(cur){var s=P.step;renderSong();P.step=s;}};ci.appendChild(b);});
+  try{$("chordView").setAttribute("aria-label",T("Accords")+" — "+T(CHSETS[state.cinst].name));}catch(e){}
   var c=$("cchips");c.innerHTML="";
   CL().forEach(function(ch,i){
-    var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",i===state.chord);
+    var b=document.createElement("button");b.type="button";b.className="chip cch";b.setAttribute("aria-pressed",i===state.chord);
     b.innerHTML="<b>"+esc(chordShow(ch))+"</b><small>"+esc(chordName(ch))+"</small>";
     b.onclick=function(){state.chord=i;save();renderChordChips();renderChord();strum();};
     c.appendChild(b);
@@ -1450,7 +1469,9 @@ function drawHand(ch){
     if(bar&&k===1)continue;
     if(t)used.push({kx:kx,t:t});else finger("M"+P(kx,258)+" L"+P(kx-5,207));}
   if(bar){var bx=TX(bar[0]);finger("M"+P(bx,258)+" L"+P(bx,SY(bar[1])-3));}
-  used.sort(function(a,b){return a.t.y-b.t.y;}).forEach(function(u){finger("M"+P(u.kx,258)+" Q"+P(u.t.x+(u.kx-u.t.x)*0.15,214)+" "+P(u.t.x,u.t.y));});
+  /* doigts dans la même case: on écarte un peu leurs tracés pour les distinguer; les pastilles restent au point de contact exact */
+  used.forEach(function(u){var same=used.filter(function(v){return Math.abs(v.t.x-u.t.x)<1;}).sort(function(a,b){return a.kx-b.kx;});u.off=same.length>1?(same.indexOf(u)-(same.length-1)/2)*15:0;});
+  used.sort(function(a,b){return a.t.y-b.t.y;}).forEach(function(u){var ex=u.t.x+u.off;finger("M"+P(u.kx,258)+" Q"+P(ex+(u.kx-ex)*0.15,214)+" "+P(ex,u.t.y));});
   for(i=0;i<NS;i++){var c3=ch[2].charAt(i);if(c3==="x"||c3==="0")continue;var bx2=X(TX(+c3)),by2=Y(SY(i));
     o.push('<circle cx="'+bx2+'" cy="'+by2+'" r="10" fill="#55b8ee" stroke="#0b1826" stroke-width="1.5"/><text x="'+bx2+'" y="'+(by2+4.5)+'" text-anchor="middle" fill="#0b1826" font-family="Barlow,sans-serif" font-weight="600" font-size="13">'+ch[3].charAt(i)+'</text>');}
   o.push("</svg>");return o.join("");
@@ -1668,6 +1689,7 @@ function renderSong(){
   $("tKey").textContent=(s.k?trChord(s.k,strans):"")+(strans?" ("+(strans>0?"+":"−")+Math.abs(strans)+")":(s.k?"":T("origine")));
   var cr=$("sCatRow");cr.hidden=s.mine==null;if(s.mine!=null){var sel=$("sCat");sel.innerHTML="";[["",T("Aucune")]].concat(userCats().map(function(n){return[n,n];})).concat([["__new",T("＋ Nouvelle catégorie…")]]).forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});
     sel.value=s.g||"";$("sCatNew").hidden=true;$("sCatOk").hidden=true;$("sCatNew").value="";$("sCatNew").placeholder=T("Nom de la catégorie");}
+  if(s.img||s.tab)$("capoNote").hidden=true;
   if(s.img){["player","sHint","sBoxes","tabBar","tabMode","shCtl"].forEach(function(k){$(k).hidden=true;});$("tpOpen").hidden=false;$("sShare").hidden=true;P.steps=[];
     var lb=$("sLyr");lb.innerHTML="";s.pid.forEach(function(id){var im=document.createElement("img");im.alt=s.t;im.style.cssText="display:block;width:100%;border-radius:8px;margin-bottom:8px;background:#fff";lb.appendChild(im);imgUrl(id).then(function(u){if(u)im.src=u;});});
     $("sNote").textContent=T("Cette feuille est comprise dans « Exporter mes tounes », pour la passer d'un appareil à l'autre. Elle ne passe pas par le lien de partage.");$("sNote").hidden=false;return;}
@@ -1685,6 +1707,8 @@ function renderSong(){
     return;}
   var bx=$("sBoxes");bx.innerHTML="";
   $("cOut").textContent=scapo;
+  (function(){var cn=$("capoNote"),all=songChords(s,0);if(!scapo||!all.length){cn.hidden=true;return;}var raw=null;s.x.some(function(l){var m=/\[([^\]:]+)/.exec(l);if(m){raw=m[1].trim();return true;}return false;});
+    if(!raw){cn.hidden=true;return;}cn.textContent=T("Capo en case {0}: tu fais la forme {1}, on entend {2}.",scapo,trChord(raw,strans-scapo),trChord(raw,strans));cn.hidden=false;})();
   songChords(s,strans-scapo).forEach(function(c){var i=chIndex(c),d=document.createElement("button");d.type="button";d.className="sbox";
     var nm=document.createElement("b");nm.textContent=c;d.appendChild(nm);
     if(i>=0){var w=document.createElement("div");w.innerHTML=chordBox(CL()[i]);d.appendChild(w);d.onclick=function(){state.chord=i;renderChordChips();renderChord();setView("chords");window.scrollTo(0,0);};}
@@ -2112,7 +2136,7 @@ function tpBar(){
 }
 function tpOpen(){
   if(!cur||cur.tab)return;pStop();TP.bpm=P.bpm||92;
-  if(cur.tps)state.tpSize=cur.tps;if(cur.tpv)state.tpSpd=cur.tpv;if(cur.tpz)state.tpZoom=cur.tpz;if(TP.key!==cur.t){TP.key=cur.t;if(cur.free)state.tpFree=1;}TP.t=0;TP.on=false;$("tpTitle").textContent=cur.t;$("tp").hidden=false;document.body.style.overflow="hidden";
+  if(cur.tps)state.tpSize=cur.tps;if(cur.tpv)state.tpSpd=cur.tpv;if(cur.tpz)state.tpZoom=cur.tpz;if(TP.key!==cur.t){TP.key=cur.t;if(cur.free)state.tpFree=1;}TP.t=0;TP.on=false;$("tpTitle").textContent=cur.t+(scapo&&!cur.img?" · capo "+scapo:"");$("tp").hidden=false;document.body.style.overflow="hidden";
   tpBuild();tpLayout();tpBar();tpDraw();$("tpPlay").textContent="▶";
 }
 function tpClose(){tpPause();$("tp").hidden=true;document.body.style.overflow="";if(TP.hasCh&&TP.bpm!==P.bpm){P.bpm=TP.bpm;try{renderPat();}catch(e){}}}
@@ -2406,9 +2430,14 @@ function initMelody(){$("mlGo").onclick=mlStart;$("mlDone").onclick=mlDone;$("ml
   $("shSig").onclick=function(){shSet(function(p){p.sig=p.sig===4?3:4;p.pick=Math.min(p.pick,p.sig-1);});};
   $("shPm").onclick=function(){shSet(function(p){p.pick=Math.max(0,p.pick-1);});};$("shPp").onclick=function(){shSet(function(p){p.pick=Math.min(p.sig-1,p.pick+1);});};
   function toMl(){setView("songs");if(cur){pStop();cur=null;renderSong();renderSongList();}setTimeout(function(){try{$("mlBlock").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}},60);}
-  $("goSheet").onclick=toMl;$("mlJump").onclick=toMl;}
+  $("goSheet").onclick=toMl;$("mlJump").onclick=toMl;$("tabSheet").onclick=toMl;}
 function loadMine(){try{var m=JSON.parse(localStorage.getItem("accordeur.tounes.v1")||"[]");if(Array.isArray(m))MINE=m.filter(function(x){return x&&typeof x.t==="string"&&typeof x.x==="string";});}catch(e){}}
-function saveMine(){try{localStorage.setItem("accordeur.tounes.v1",JSON.stringify(MINE));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e2){}return true;}catch(e){return false;}}
+function expInfo(){var el=$("expInfo"),w=$("expWarn");if(!el||!w)return;var at=+state.expAt||0,now=Date.now(),n=MINE.length;
+  el.hidden=embedded||!n;el.textContent=at?T("Dernier export: {0}.",new Date(at).toLocaleDateString(LANG||"fr",{day:"numeric",month:"long",year:"numeric"})):T("Tes tounes n'ont encore jamais été exportées.");
+  var snoozed=(+state.expSnooze||0)>now,show=false,txt="";
+  if(!embedded&&!snoozed&&n){if(!at&&n>=3){show=true;txt=T("Tu as {0} tounes à toi et aucune sauvegarde.",n);}else if(at&&state.expDirty&&now-at>14*864e5){show=true;txt=T("Tes tounes ont changé depuis ta dernière sauvegarde.")+" "+el.textContent;}}
+  w.hidden=!show;$("expWarnT").textContent=txt;}
+function saveMine(){state.expDirty=1;try{save();}catch(e0){}try{expInfo();}catch(e1){}try{localStorage.setItem("accordeur.tounes.v1",JSON.stringify(MINE));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e2){}return true;}catch(e){return false;}}
 function initSongs(){
   SONGS=parseSongs($("songData").textContent);loadMine();renderCats();renderSongList();renderSong();
   $("sSearch").oninput=renderSongList;
@@ -2459,9 +2488,10 @@ function initSongs(){
         .then(function(px){var c={},k;for(k in m)if(k!=="pid")c[k]=m[k];c.pix=px.filter(Boolean);return c;});}))
     .then(function(list){list=list.filter(function(m){return !m.img||m.pix.length;});
       var b=new Blob([JSON.stringify({app:"accordeur",v:1,tounes:list})],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
-      a.href=u;a.download="mes-tounes.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},8000);})
+      a.href=u;a.download="mes-tounes.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},8000);state.expAt=Date.now();state.expDirty=0;save();expInfo();})
     .catch(function(){}).then(function(){btn.disabled=false;$("nMsg").textContent=old;});};
   $("xImpBtn").onclick=function(){$("xImp").click();};
+  $("expNow").onclick=function(){$("xExp").click();};$("expLater").onclick=function(){state.expSnooze=Date.now()+7*864e5;save();expInfo();};expInfo();
   $("wImpBtn").onclick=function(){$("wImp").click();};
   if(embedded){$("phRow").hidden=true;$("phHint").hidden=true;$("phRow2").hidden=true;$("pkHint").hidden=true;$("phJump").hidden=true;}
   $("phJump").onclick=function(){try{$("phRow").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}};
@@ -2524,8 +2554,13 @@ function applyLang(){
 (function(){var s=$("langSel");LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];s.appendChild(o);});s.value=LANG;
   s.onchange=function(){LANG=this.value;state.lang=LANG;save();applyLang();};applyLang();})();
 try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
+(function(){if(embedded){$("instBox").hidden=true;return;}var dp=null,alone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);if(ios&&!alone)$("instIos").hidden=false;
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("instBtn").hidden=false;});
+  $("instBtn").onclick=function(){if(!dp)return;dp.prompt();(dp.userChoice||Promise.resolve()).then(function(){dp=null;$("instBtn").hidden=true;});};
+  window.addEventListener("appinstalled",function(){$("instBtn").hidden=true;$("instIos").hidden=true;});})();
 /* Mise à jour: l'application compare sa version à celle du site et propose un bouton quand une plus récente existe. */
-var APPV="accordeur-v37";
+var APPV="accordeur-v38";
 (function(){var el=$("appVer");if(el)el.textContent=APPV.replace(/^\D+/,"");if(embedded)return;var last=0,off=false;
   function check(){if(off||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
     fetch("sw.js?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/VERSION="([^"]+)"/.exec(t);if(m&&m[1]!==APPV&&!$("tp").hidden===false)$("upd").hidden=false;else if(m&&m[1]!==APPV)$("upd").hidden=false;}).catch(function(){});}
