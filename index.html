@@ -1762,7 +1762,7 @@ function clearHash(){try{history.replaceState(null,"",location.pathname+location
 function openMine(i,note){var all=allSongs(),k;for(k=0;k<all.length;k++)if(all[k].mine===i){cur=all[k];strans=0;pInit(cur);renderSong();if(note){$("sNote").textContent=note;$("sNote").hidden=false;}window.scrollTo(0,0);return;}}
 /* ---- Téléprompteur ---- */
 var TP={on:false,t:0,last:0,raf:0,lines:[],bpm:92,bar:4,total:0,nb:0,wl:null,hasCh:false,drag:null};
-function tpNum(k,d,lo,hi){var v=+state[k];if(!isFinite(v)||!v)v=d;return Math.max(lo,Math.min(hi,v));}
+function tpNum(k,d,lo,hi){var r=state[k],v=(r===undefined||r===null||r===""||!isFinite(+r))?d:+r;if(k!=="tpGap"&&!v)v=d;return Math.round(Math.max(lo,Math.min(hi,v)));}
 function tpFree(){return !TP.hasCh||!!state.tpFree;}
 function tpBuild(){
   var box=$("tpText"),lines=[];box.innerHTML="";TP.bar=Math.max(2,Math.round((P.pat||"").length/2))||4;TP.hasCh=false;
@@ -1782,13 +1782,13 @@ function tpLayout(){
   var sz=tpNum("tpSize",100,40,240),gap=tpNum("tpGap",6,0,20),box=$("tpText"),beat=60/TP.bpm,t=0;
   box.style.fontSize=(0.30*sz)+"px";TP.lh=0.30*sz*1.15;
   TP.lines.forEach(function(L){L.el.style.marginBottom=(gap*0.03*sz*0.30)+"px";});
-  TP.lines.forEach(function(L){L.y=L.el.offsetTop+L.el.offsetHeight/2;L.t=t;t+=L.beats*beat;});TP.total=t;
-  TP.pxs=tpNum("tpSpd",13,1,40)*TP.lh/60;TP.endY=TP.lines.length?TP.lines[TP.lines.length-1].y+TP.lh:0;
+  TP.lines.forEach(function(L){var fpx=0.30*sz;L.y=L.el.offsetTop+(L.sec?Math.min(L.el.offsetHeight/2,fpx*0.4):Math.min(L.el.offsetHeight-fpx*0.5,fpx*1.42));L.bot=L.el.offsetTop+L.el.offsetHeight;L.t=t;t+=L.beats*beat;});TP.total=t;
+  TP.pxs=tpNum("tpSpd",13,1,40)*TP.lh/60;TP.endY=TP.lines.length?Math.max(TP.lines[TP.lines.length-1].y+TP.lh,TP.lines[TP.lines.length-1].bot):0;
 }
 function tpY(t){var L=TP.lines,n=L.length,i;if(!n)return 0;if(t<=0)return L[0].y;
   if(tpFree())return Math.min(TP.endY,L[0].y+TP.pxs*t);
   for(i=0;i<n-1;i++){if(t<L[i+1].t){var d=L[i+1].t-L[i].t;return d>0?L[i].y+(L[i+1].y-L[i].y)*(t-L[i].t)/d:L[i].y;}}
-  var dl=TP.total-L[n-1].t;return L[n-1].y+(dl>0?Math.min(1,(t-L[n-1].t)/dl):1)*TP.lh;}
+  var dl=TP.total-L[n-1].t;return L[n-1].y+(dl>0?Math.min(1,(t-L[n-1].t)/dl):1)*(TP.endY-L[n-1].y);}
 function tpTimeAt(y){var L=TP.lines,n=L.length,i;if(!n)return 0;if(y<=L[0].y)return 0;
   if(tpFree())return(y-L[0].y)/TP.pxs;
   for(i=0;i<n-1;i++)if(y<L[i+1].y)return L[i].t+(L[i+1].t-L[i].t)*(y-L[i].y)/Math.max(1,L[i+1].y-L[i].y);
@@ -1797,7 +1797,7 @@ function tpEnd(){return tpFree()?(TP.endY-(TP.lines[0]?TP.lines[0].y:0))/TP.pxs:
 function tpDraw(){
   var v=$("tpView"),y=tpY(TP.t),read=v.clientHeight*0.38,mir=state.tpMir?" scaleX(-1)":"";
   $("tpText").style.transform="translateY("+(read-y).toFixed(1)+"px)"+mir;
-  var ci=-1,i;for(i=0;i<TP.lines.length;i++)if(TP.lines[i].y<=y+TP.lh*0.5)ci=i;
+  var ci=-1,i;for(i=0;i<TP.lines.length;i++)if(TP.lines[i].y<=y+1)ci=i;
   TP.lines.forEach(function(L,k){var on=k===ci;if(L.on!==on){L.on=on;L.el.classList.toggle("cur",on);}});
   var s=Math.max(0,Math.floor(TP.t));$("tpTime").textContent=Math.floor(s/60)+":"+(s%60<10?"0":"")+s%60;
   var cd=$("tpCount");if(TP.t<0&&TP.on){cd.hidden=false;cd.textContent=Math.max(1,Math.ceil(-TP.t/(60/TP.bpm)));}else cd.hidden=true;
@@ -1830,7 +1830,7 @@ function tpBar(){
   ctl(T("Taille"),sz,function(){set("tpSize",Math.max(40,sz-10));},function(){set("tpSize",Math.min(240,sz+10));});
   if(free)ctl(T("Vitesse"),spd,function(){set("tpSpd",Math.max(1,spd-1));},function(){set("tpSpd",Math.min(40,spd+1));});
   else ctl(T("Tempo"),TP.bpm,function(){TP.bpm=Math.max(40,TP.bpm-2);set("tpSpd",spd);},function(){TP.bpm=Math.min(220,TP.bpm+2);set("tpSpd",spd);});
-  ctl(T("Espace"),gap,function(){set("tpGap",Math.max(0,gap-1)||0.001);},function(){set("tpGap",Math.min(20,gap+1));});
+  ctl(T("Espace"),gap,function(){set("tpGap",Math.max(0,gap-1));},function(){set("tpGap",Math.min(20,gap+1));});
   if(TP.hasCh)tog(free?T("Libre"):T("Au tempo"),!free,function(){set("tpFree",state.tpFree?0:1);});
   if(!free)tog(T("Clic"),state.tpClk,function(){state.tpClk=state.tpClk?0:1;save();if(state.tpClk&&TP.on){audio();keepLoud(true);}tpBar();});
   tog(T("Miroir"),state.tpMir,function(){set("tpMir",state.tpMir?0:1);});
