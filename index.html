@@ -450,7 +450,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
     <button class="sbtn" type="button" id="sBack" data-t>‹ Toutes les tounes</button>
     <div class="stitle" id="sTitle"></div>
     <div class="smeta" id="sMeta"></div>
-    <div class="strans"><span data-t>Tonalité</span><button type="button" id="tDown" aria-label="Baisser d'un demi-ton">−</button><output id="tKey"></output><button type="button" id="tUp" aria-label="Monter d'un demi-ton">+</button><span data-t>Capo</span><button type="button" id="cDown" aria-label="Capo −">−</button><output id="cOut" class="cout"></output><button type="button" id="cUp" aria-label="Capo +">+</button><button type="button" id="sEdit" hidden data-t>Modifier</button><button type="button" id="sShare" hidden data-t>Partager</button><button type="button" id="sDel" hidden>Supprimer</button></div>
+    <div class="strans"><span data-t>Tonalité</span><button type="button" id="tDown" aria-label="Baisser d'un demi-ton">−</button><output id="tKey"></output><button type="button" id="tUp" aria-label="Monter d'un demi-ton">+</button><span data-t>Capo</span><button type="button" id="cDown" aria-label="Capo −">−</button><output id="cOut" class="cout"></output><button type="button" id="cUp" aria-label="Capo +">+</button><button type="button" id="sEdit" hidden data-t>Modifier</button><button type="button" id="sCopy" data-t>Copier pour modifier</button><button type="button" id="sShare" hidden data-t>Partager</button><button type="button" id="sDel" hidden>Supprimer</button></div>
     <p class="msg" id="sNote" hidden></p>
     <div class="player" id="player">
       <div class="prow"><button class="micBtn pbtn" type="button" id="pPlay"></button>
@@ -885,6 +885,9 @@ var TR={
 "Tape la pulsation":["Tap the beat","Marca el pulso","Marque a pulsação","Tippe den Puls"],
 "Tape la pulsation de la chanson pendant l'écoute: c'est ce qui donne les vraies durées de notes et les mesures.":["Tap the beat of the song while listening: that is what gives true note lengths and bars.","Marca el pulso de la canción mientras escuchas: eso da las duraciones reales y los compases.","Marque a pulsação da música enquanto ouve: é isso que dá as durações reais e os compassos.","Tippe beim Zuhören den Puls des Songs: Das ergibt die echten Notenwerte und Takte."],
 "Levée":["Pickup","Anacrusa","Anacruse","Auftakt"],
+"Copier pour modifier":["Copy to edit","Copiar para editar","Copiar para editar","Kopieren zum Bearbeiten"],
+"copie":["copy","copia","cópia","Kopie"],
+"Voici ta copie: change le texte comme tu veux (par exemple, colle-le une deuxième fois à la suite), puis enregistre. L'originale reste intacte.":["Here is your copy: change the text as you like (for example, paste it a second time after itself), then save. The original stays untouched.","Aquí está tu copia: cambia el texto como quieras (por ejemplo, pégalo una segunda vez a continuación) y guarda. El original queda intacto.","Aqui está a sua cópia: mude o texto como quiser (por exemplo, cole-o uma segunda vez em seguida) e salve. O original fica intacto.","Hier ist deine Kopie: Ändere den Text nach Belieben (zum Beispiel ein zweites Mal dahinter einfügen) und speichere. Das Original bleibt unverändert."],
 "Photo, image ou PDF: garder tel quel":["Photo, image or PDF: keep as it is","Foto, imagen o PDF: conservar tal cual","Foto, imagem ou PDF: manter como está","Foto, Bild oder PDF: unverändert behalten"],
 "Photo, image ou PDF: lire le texte":["Photo, image or PDF: read the text","Foto, imagen o PDF: leer el texto","Foto, imagem ou PDF: ler o texto","Foto, Bild oder PDF: Text lesen"],
 "Ajouter une feuille (photo, image ou PDF)":["Add a sheet (photo, image or PDF)","Añadir una hoja (foto, imagen o PDF)","Adicionar uma folha (foto, imagem ou PDF)","Ein Blatt hinzufügen (Foto, Bild oder PDF)"],
@@ -1647,7 +1650,7 @@ function renderSongList(){
 }
 function renderSong(){
   var s=cur;$("sList").hidden=!!s;$("sPage").hidden=!s;if(!s)return;
-  $("sTitle").textContent=s.t;$("sTitle").classList.toggle("ren",s.mine!=null);$("sMeta").textContent=s.n;$("sDel").hidden=s.mine==null;$("sDel").textContent=T("Supprimer");$("sDel")._c=0;$("sEdit").hidden=s.mine==null;$("sShare").hidden=s.mine==null||embedded;$("sNote").hidden=true;
+  $("sTitle").textContent=s.t;$("sTitle").classList.toggle("ren",s.mine!=null);$("sMeta").textContent=s.n;$("sDel").hidden=s.mine==null;$("sDel").textContent=T("Supprimer");$("sDel")._c=0;$("sEdit").hidden=s.mine==null;$("sCopy").hidden=!!s.tab||!!s.img;$("sShare").hidden=s.mine==null||embedded;$("sNote").hidden=true;
   $("tKey").textContent=(s.k?trChord(s.k,strans):"")+(strans?" ("+(strans>0?"+":"−")+Math.abs(strans)+")":(s.k?"":T("origine")));
   var cr=$("sCatRow");cr.hidden=s.mine==null;if(s.mine!=null){var sel=$("sCat");sel.innerHTML="";[["",T("Aucune")]].concat(userCats().map(function(n){return[n,n];})).concat([["__new",T("＋ Nouvelle catégorie…")]]).forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});
     sel.value=s.g||"";$("sCatNew").hidden=true;$("sCatOk").hidden=true;$("sCatNew").value="";$("sCatNew").placeholder=T("Nom de la catégorie");}
@@ -2396,6 +2399,10 @@ function initSongs(){
   SONGS=parseSongs($("songData").textContent);loadMine();renderCats();renderSongList();renderSong();
   $("sSearch").oninput=renderSongList;
   $("sBack").onclick=function(){pStop();cur=null;renderSong();renderSongList();};initPlayer();initHear();initMelody();initTp();
+  $("sCopy").onclick=function(){if(!cur||cur.tab||cur.img)return;pStop();var base=cur.t+" ("+T("copie")+")",t=base,k=2;while(MINE.some(function(m){return m.t===t;}))t=base.replace(/\)$/," "+(k++)+")");
+    var rec={t:t,x:cur.x.join("\n"),capo:cur.capo|0,bpm:P.bpm|0};if(cur.mine!=null&&MINE[cur.mine]){var o=MINE[cur.mine];["timed","free","g","tps","tpv"].forEach(function(f){if(o[f])rec[f]=o[f];});}
+    MINE.push(cleanSong(rec));saveMine();renderCats();renderSongList();openMine(MINE.length-1);$("sEdit").click();
+    $("nMsg").textContent=T("Voici ta copie: change le texte comme tu veux (par exemple, colle-le une deuxième fois à la suite), puis enregistre. L'originale reste intacte.");};
   $("sTitle").onclick=function(){var el=this;if(!cur||cur.mine==null||!MINE[cur.mine]||el.querySelector("input"))return;
     var inp=document.createElement("input");inp.type="text";inp.maxLength=120;inp.value=cur.t;el.classList.remove("ren");el.textContent="";el.appendChild(inp);inp.focus();try{inp.select();}catch(e){}
     var done=false;function fin(ok){if(done)return;done=true;var n=inp.value.trim();if(ok&&n&&n!==cur.t){MINE[cur.mine].t=n.slice(0,120);cur.t=MINE[cur.mine].t;saveMine();renderSongList();}el.textContent=cur.t;el.classList.add("ren");}
@@ -2502,7 +2509,7 @@ function applyLang(){
   s.onchange=function(){LANG=this.value;state.lang=LANG;save();applyLang();};applyLang();})();
 try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
 /* Mise à jour: l'application compare sa version à celle du site et propose un bouton quand une plus récente existe. */
-var APPV="accordeur-v35";
+var APPV="accordeur-v36";
 (function(){var el=$("appVer");if(el)el.textContent=APPV.replace(/^\D+/,"");if(embedded)return;var last=0,off=false;
   function check(){if(off||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
     fetch("sw.js?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/VERSION="([^"]+)"/.exec(t);if(m&&m[1]!==APPV&&!$("tp").hidden===false)$("upd").hidden=false;else if(m&&m[1]!==APPV)$("upd").hidden=false;}).catch(function(){});}
