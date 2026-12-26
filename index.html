@@ -377,6 +377,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 </style>
 <section class="songView" id="songView" aria-label="Registre de tounes">
   <div class="sgrp" id="sList">
+    <button class="sbtn" type="button" id="phJump" style="align-self:flex-start">📷 <span data-t>Ajouter une feuille en photo</span></button>
     <button class="sbtn" type="button" id="mlJump" style="align-self:flex-start">🎼 <span data-t>Noter une mélodie sur une partition</span></button>
     <div class="hcap" id="sIn" hidden><div class="hline" id="sInTitle"></div><div class="hrow"><button class="micBtn" type="button" id="sInAdd" data-t>Ajouter à mes tounes</button><button class="sbtn" type="button" id="sInNo" data-t>Ignorer</button></div></div>
     <input class="sfield" type="search" id="sSearch" placeholder="Chercher une toune" data-tp aria-label="Chercher une toune">
@@ -430,7 +431,9 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
       <div class="hrow"><button class="sbtn" type="button" id="xExp" data-t>Exporter mes tounes</button><button class="sbtn" type="button" id="xImpBtn" data-t>Importer des tounes</button><input type="file" id="xImp" accept=".json,application/json" hidden></div>
       <div class="hrow"><button class="micBtn" type="button" id="wImpBtn" style="flex:1;background:#1b3a55;color:var(--text);border:1px solid var(--accent)">📄 <span data-t>Importer des fichiers Word ou texte</span></button><input type="file" id="wImp" accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" multiple hidden></div>
       <p class="hint" data-t>Tu peux choisir plusieurs fichiers à la fois. Les accords entre parenthèses, comme (G), ou écrits au-dessus des paroles sont reconnus. Tes fichiers restent sur ton appareil.</p>
-      <div class="hrow" id="phRow"><button class="micBtn" type="button" id="phBtn" style="flex:1;background:#1b3a55;color:var(--text);border:1px solid var(--accent)">📷 <span data-t>Photographier une feuille</span></button><input type="file" id="phIn" accept="image/*" multiple hidden></div>
+      <div class="hrow" id="phRow"><button class="micBtn" type="button" id="pkBtn" style="flex:1">🖼 <span data-t>Garder la photo telle quelle</span></button><input type="file" id="pkIn" accept="image/*" multiple hidden></div>
+      <p class="hint" id="pkHint" data-t>La photo de ta feuille devient une toune: elle défile dans le téléprompteur à la vitesse et à la grosseur que tu choisis. Parfait pour les partitions avec des notes ou l'écriture à la main. Rien n'est lu ni cherché sur internet.</p>
+      <div class="hrow" id="phRow2"><button class="micBtn" type="button" id="phBtn" style="flex:1;background:#1b3a55;color:var(--text);border:1px solid var(--accent)">📷 <span data-t>Lire le texte de la photo</span></button><input type="file" id="phIn" accept="image/*" multiple hidden></div>
       <p class="hint" id="phHint" data-t>Prends en photo une feuille imprimée de paroles et d'accords, ou choisis-en plusieurs pour une toune sur plusieurs pages. Les notes sur une portée et l'écriture à la main ne sont pas lues. Tes photos restent sur ton appareil.</p>
       <p class="msg" id="phMsg" hidden></p>
     </div>
@@ -722,7 +725,7 @@ function chordShow(ch){return ch[0].replace("barré",T("barré"));}
 function $(id){return document.getElementById(id);}
 
 var state={inst:"g6",tuning:0,a4:440,tone:true,view:"home",chord:0,guided:true,pview:false,lang:"",cinst:"g",sheet:true};
-try{var s=JSON.parse(localStorage.getItem("accordeur.v1")||"null");if(s){["inst","tuning","a4","tone","view","chord","guided","pview","lang","cinst","mbpm","msig","msub","sheet","tpSize","tpGap","tpSpd","tpMir","tpClk","tpFree","ucats"].forEach(function(k){if(k in s)state[k]=s[k];});}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem("accordeur.v1")||"null");if(s){["inst","tuning","a4","tone","view","chord","guided","pview","lang","cinst","mbpm","msig","msub","sheet","tpSize","tpGap","tpSpd","tpMir","tpClk","tpFree","ucats","tpZoom"].forEach(function(k){if(k in s)state[k]=s[k];});}}catch(e){}
 var LANG=(function(){var ok={fr:1,en:1,es:1,pt:1,de:1},l=state.lang||String(navigator.language||"fr").slice(0,2).toLowerCase();return ok[l]?l:"fr";})();
 /* ---- Langues: la clé est le texte français; valeurs dans l'ordre [en, es, pt, de]. ---- */
 var LANGS=[["fr","Français"],["en","English"],["es","Español"],["pt","Português"],["de","Deutsch"]],LIDX={en:0,es:1,pt:2,de:3};
@@ -880,6 +883,16 @@ var TR={
 "Tape la pulsation":["Tap the beat","Marca el pulso","Marque a pulsação","Tippe den Puls"],
 "Tape la pulsation de la chanson pendant l'écoute: c'est ce qui donne les vraies durées de notes et les mesures.":["Tap the beat of the song while listening: that is what gives true note lengths and bars.","Marca el pulso de la canción mientras escuchas: eso da las duraciones reales y los compases.","Marque a pulsação da música enquanto ouve: é isso que dá as durações reais e os compassos.","Tippe beim Zuhören den Puls des Songs: Das ergibt die echten Notenwerte und Takte."],
 "Levée":["Pickup","Anacrusa","Anacruse","Auftakt"],
+"Garder la photo telle quelle":["Keep the photo as it is","Conservar la foto tal cual","Manter a foto como está","Foto unverändert behalten"],
+"La photo de ta feuille devient une toune: elle défile dans le téléprompteur à la vitesse et à la grosseur que tu choisis. Parfait pour les partitions avec des notes ou l'écriture à la main. Rien n'est lu ni cherché sur internet.":["The photo of your sheet becomes a song: it scrolls in the teleprompter at the speed and size you choose. Perfect for sheet music with notes or handwriting. Nothing is read or searched online.","La foto de tu hoja se convierte en una canción: se desplaza en el teleprompter a la velocidad y el tamaño que elijas. Ideal para partituras con notas o escritura a mano. No se lee ni se busca nada en internet.","A foto da sua folha vira uma música: ela rola no teleprompter na velocidade e no tamanho que você escolher. Perfeito para partituras com notas ou escrita à mão. Nada é lido nem buscado na internet.","Das Foto deines Blatts wird ein Song: Es läuft im Teleprompter in der Geschwindigkeit und Größe, die du wählst. Ideal für Noten oder Handschrift. Nichts wird gelesen oder im Internet gesucht."],
+"Lire le texte de la photo":["Read the text in the photo","Leer el texto de la foto","Ler o texto da foto","Text im Foto lesen"],
+"Ajouter une feuille en photo":["Add a sheet from a photo","Añadir una hoja con foto","Adicionar uma folha por foto","Ein Blatt per Foto hinzufügen"],
+"photo":["photo","foto","foto","Foto"],
+"Feuille du {0}":["Sheet of {0}","Hoja del {0}","Folha de {0}","Blatt vom {0}"],
+"Impossible de garder cette photo sur cet appareil.":["This photo could not be kept on this device.","No se pudo guardar esta foto en este dispositivo.","Não foi possível guardar esta foto neste aparelho.","Dieses Foto konnte auf diesem Gerät nicht gespeichert werden."],
+"Modifie le titre de la feuille, puis enregistre.":["Edit the sheet's title, then save.","Edita el título de la hoja y guarda.","Edite o título da folha e salve.","Bearbeite den Titel des Blatts und speichere."],
+"Les feuilles en photo restent sur cet appareil: elles ne sont pas dans l'export ni dans le partage.":["Photo sheets stay on this device: they are not included in export or sharing.","Las hojas en foto se quedan en este dispositivo: no se incluyen al exportar ni al compartir.","As folhas em foto ficam neste aparelho: não entram na exportação nem no compartilhamento.","Foto-Blätter bleiben auf diesem Gerät: Sie sind nicht in Export oder Teilen enthalten."],
+"Zoom":["Zoom","Zoom","Zoom","Zoom"],
 "Photographier une feuille":["Photograph a sheet","Fotografiar una hoja","Fotografar uma folha","Ein Blatt fotografieren"],
 "Prends en photo une feuille imprimée de paroles et d'accords, ou choisis-en plusieurs pour une toune sur plusieurs pages. Les notes sur une portée et l'écriture à la main ne sont pas lues. Tes photos restent sur ton appareil.":["Take a photo of a printed sheet of lyrics and chords, or pick several for a song over several pages. Notes on a staff and handwriting are not read. Your photos stay on your device.","Toma una foto de una hoja impresa con letra y acordes, o elige varias para una canción de varias páginas. No se leen las notas en pentagrama ni la escritura a mano. Tus fotos se quedan en tu dispositivo.","Tire uma foto de uma folha impressa com letra e acordes, ou escolha várias para uma música de várias páginas. Notas na pauta e escrita à mão não são lidas. Suas fotos ficam no seu aparelho.","Fotografiere ein gedrucktes Blatt mit Text und Akkorden oder wähle mehrere für einen mehrseitigen Song. Noten im System und Handschrift werden nicht gelesen. Deine Fotos bleiben auf deinem Gerät."],
 "Préparation de la lecture (premier usage: environ 5 Mo à télécharger)…":["Preparing the reader (first use: about 5 MB to download)…","Preparando la lectura (primer uso: unos 5 MB por descargar)…","Preparando a leitura (primeiro uso: cerca de 5 MB para baixar)…","Lesen wird vorbereitet (erste Nutzung: etwa 5 MB Download)…"],
@@ -1584,7 +1597,7 @@ function parseSongs(txt){var out=[],c=null;txt.split(/\r?\n/).forEach(function(l
 function trChord(c,n){var m=/^([A-G])([#b♭]?)(.*)$/.exec(c);if(!m)return c;var i=SEMI[m[1]]+(m[2]==="#"?1:m[2]?-1:0);return NOTE[((i+n)%12+12)%12]+m[3];}
 function songChords(s,n){var seen=[];s.x.forEach(function(l){l.replace(/\[([^\]]+)\]/g,function(_,c){c=trChord(c.split(":")[0].trim(),n);if(seen.indexOf(c)<0)seen.push(c);return"";});});return seen;}
 function chIndex(name){var L=CL();for(var i=0;i<L.length;i++)if(L[i][0]===name)return i;return -1;}
-function allSongs(){return SONGS.concat(MINE.map(function(m,i){return{t:m.t,c:"mine",k:"",n:T("Ajoutée par toi"),x:String(m.x).split(/\r?\n/),mine:i,capo:m.capo|0,bpm:m.bpm|0,timed:!!m.timed,tab:!!m.tab,notes:m.notes||[],lyr:m.lyr||"",g:m.g||"",tps:m.tps|0,tpv:m.tpv|0,free:!!m.free,off:+m.off||0,sig:m.sig===3?3:4,pick:m.pick|0};}));}
+function allSongs(){return SONGS.concat(MINE.map(function(m,i){return{t:m.t,c:"mine",k:"",n:T("Ajoutée par toi"),x:String(m.x).split(/\r?\n/),mine:i,capo:m.capo|0,bpm:m.bpm|0,timed:!!m.timed,tab:!!m.tab,notes:m.notes||[],lyr:m.lyr||"",img:!!m.img,pid:m.pid||[],g:m.g||"",tps:m.tps|0,tpv:m.tpv|0,free:!!m.free,off:+m.off||0,sig:m.sig===3?3:4,pick:m.pick|0};}));}
 /* Catégories personnelles: une par toune de « Mes tounes ». */
 var catNew=false,catPick=false;
 function userCats(){var o=[];(Array.isArray(state.ucats)?state.ucats:[]).concat(MINE.map(function(m){return m.g||"";})).forEach(function(n){n=String(n||"").trim();if(n&&o.indexOf(n)<0)o.push(n);});return o.sort(function(a,b){return a.localeCompare(b,"fr");});}
@@ -1621,7 +1634,7 @@ function renderSongList(){
   if(!list.length){var p=document.createElement("p");p.className="hint";p.textContent=T(isU&&!q?"Cette catégorie est vide. Touche « Choisir les tounes » pour en ajouter.":scat==="mine"&&!q?"Tu n'as pas encore ajouté de toune. Le formulaire est juste en dessous.":"Aucune toune ne correspond.");box.appendChild(p);return;}
   list.sort(function(a,b){return a.t.localeCompare(b.t,"fr");}).forEach(function(s){
     var b=document.createElement("button");b.type="button";b.className="sitem";
-    var t=document.createElement("b");t.textContent=s.t;var m=document.createElement("small");m.textContent=s.tab?T("tablature"):songChords(s,-(s.capo|0)).join(" ")+(s.capo?" · capo "+s.capo:"");
+    var t=document.createElement("b");t.textContent=s.t;var m=document.createElement("small");m.textContent=s.img?"📷 "+T("photo"):s.tab?T("tablature"):songChords(s,-(s.capo|0)).join(" ")+(s.capo?" · capo "+s.capo:"");
     b.appendChild(t);b.appendChild(m);b.onclick=function(){cur=s;strans=0;pInit(s);renderSong();window.scrollTo(0,0);};box.appendChild(b);});
 }
 function renderSong(){
@@ -1630,6 +1643,9 @@ function renderSong(){
   $("tKey").textContent=(s.k?trChord(s.k,strans):"")+(strans?" ("+(strans>0?"+":"−")+Math.abs(strans)+")":(s.k?"":T("origine")));
   var cr=$("sCatRow");cr.hidden=s.mine==null;if(s.mine!=null){var sel=$("sCat");sel.innerHTML="";[["",T("Aucune")]].concat(userCats().map(function(n){return[n,n];})).concat([["__new",T("＋ Nouvelle catégorie…")]]).forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});
     sel.value=s.g||"";$("sCatNew").hidden=true;$("sCatOk").hidden=true;$("sCatNew").value="";$("sCatNew").placeholder=T("Nom de la catégorie");}
+  if(s.img){["player","sHint","sBoxes","tabBar","tabMode","shCtl"].forEach(function(k){$(k).hidden=true;});$("tpOpen").hidden=false;$("sShare").hidden=true;P.steps=[];
+    var lb=$("sLyr");lb.innerHTML="";s.pid.forEach(function(id){var im=document.createElement("img");im.alt=s.t;im.style.cssText="display:block;width:100%;border-radius:8px;margin-bottom:8px;background:#fff";lb.appendChild(im);imgUrl(id).then(function(u){if(u)im.src=u;});});
+    $("sNote").textContent=T("Les feuilles en photo restent sur cet appareil: elles ne sont pas dans l'export ni dans le partage.");$("sNote").hidden=false;return;}
   var isTab=!!s.tab;$("tpOpen").hidden=isTab;if(!isTab)$("shCtl").hidden=true;$("player").hidden=isTab;$("sHint").hidden=isTab;$("sBoxes").hidden=isTab;$("tabBar").hidden=!isTab;$("tabMode").hidden=!isTab;
   if(isTab){P.steps=[];$("tabPlay").textContent="▶ "+T("Jouer la mélodie");$("tabPlay").disabled=false;$("mPrint").hidden=embedded;
     $("mSheet").setAttribute("aria-pressed",!!state.sheet);$("mTab").setAttribute("aria-pressed",!state.sheet);
@@ -1822,7 +1838,7 @@ function initHear(){
 }
 var editIdx=null,pendingIn=null;
 function cleanSong(s){var r={t:String(s.t).slice(0,120),x:String(s.x).slice(0,20000),capo:Math.max(0,Math.min(9,s.capo|0))};
-  if(s.tab&&Array.isArray(s.notes)){r.tab=1;if(s.bpm)r.bpm=Math.max(40,Math.min(220,Math.round(+s.bpm)))||0;if(isFinite(+s.off))r.off=+(+s.off).toFixed(3);r.sig=s.sig===3?3:4;r.pick=Math.max(0,Math.min(3,s.pick|0));r.lyr=String(s.lyr||"").slice(0,6000);r.notes=s.notes.slice(0,1500).filter(function(n){return Array.isArray(n)&&n.length>=3&&isFinite(n[0])&&isFinite(n[1])&&isFinite(n[2]);}).map(function(n){return[Math.round(n[0]),+(+n[1]).toFixed(3),+(+n[2]).toFixed(3)];});}if(s.g&&String(s.g).trim())r.g=String(s.g).trim().slice(0,40);if(s.tps)r.tps=Math.max(40,Math.min(240,s.tps|0));if(s.tpv)r.tpv=Math.max(1,Math.min(40,s.tpv|0));if(s.free)r.free=1;if(s.timed){r.timed=1;r.bpm=Math.max(40,Math.min(220,s.bpm|0))||120;}return r;}
+  if(s.tab&&Array.isArray(s.notes)){r.tab=1;if(s.bpm)r.bpm=Math.max(40,Math.min(220,Math.round(+s.bpm)))||0;if(isFinite(+s.off))r.off=+(+s.off).toFixed(3);r.sig=s.sig===3?3:4;r.pick=Math.max(0,Math.min(3,s.pick|0));r.lyr=String(s.lyr||"").slice(0,6000);r.notes=s.notes.slice(0,1500).filter(function(n){return Array.isArray(n)&&n.length>=3&&isFinite(n[0])&&isFinite(n[1])&&isFinite(n[2]);}).map(function(n){return[Math.round(n[0]),+(+n[1]).toFixed(3),+(+n[2]).toFixed(3)];});}if(s.img&&Array.isArray(s.pid)){r.img=1;r.pid=s.pid.slice(0,12).map(String);}if(s.g&&String(s.g).trim())r.g=String(s.g).trim().slice(0,40);if(s.tps)r.tps=Math.max(40,Math.min(240,s.tps|0));if(s.tpv)r.tpv=Math.max(1,Math.min(40,s.tpv|0));if(s.free)r.free=1;if(s.timed){r.timed=1;r.bpm=Math.max(40,Math.min(220,s.bpm|0))||120;}return r;}
 function shareLink(rec){var b=btoa(unescape(encodeURIComponent(JSON.stringify(cleanSong(rec))))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return location.origin+location.pathname+"#t="+b;}
 function readShared(){try{var m=/^#t=([A-Za-z0-9_-]+)$/.exec(location.hash||"");if(!m)return null;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
     var s=JSON.parse(decodeURIComponent(escape(atob(b))));return s&&typeof s.t==="string"&&typeof s.x==="string"?cleanSong(s):null;}catch(e){return null;}}
@@ -1869,6 +1885,18 @@ function sheetToSong(lines,fname,opt){opt=opt||{};var FAC=opt.mono?1:0.58;if(opt
   var rec={t:title.slice(0,120),x:x,capo:0,free:1};if(tm)rec.tps=+tm[1];if(vm&&+vm[1]>0)rec.tpv=+vm[1];rec.nch=n;return rec;
 }
 /*DOCX-END*/
+/* Photos gardées telles quelles: rangées dans la base locale du navigateur (IndexedDB). */
+var IDB=null,IMGU={};
+function idb(){if(IDB)return IDB;IDB=new Promise(function(ok,ko){var r=indexedDB.open("justcents",1);r.onupgradeneeded=function(){r.result.createObjectStore("img");};r.onsuccess=function(){ok(r.result);};r.onerror=function(){IDB=null;ko(r.error);};});return IDB;}
+function imgTx(mode,fn){return idb().then(function(db){return new Promise(function(ok,ko){var tx=db.transaction("img",mode),rq=fn(tx.objectStore("img"));tx.oncomplete=function(){ok(rq&&rq.result);};tx.onerror=tx.onabort=function(){ko(tx.error);};});});}
+function imgPut(id,blob){return imgTx("readwrite",function(s){return s.put(blob,id);});}
+function imgDel(id){if(IMGU[id]){try{URL.revokeObjectURL(IMGU[id]);}catch(e){}delete IMGU[id];}return imgTx("readwrite",function(s){return s.delete(id);}).catch(function(){});}
+function imgUrl(id){if(IMGU[id])return Promise.resolve(IMGU[id]);return imgTx("readonly",function(s){return s.get(id);}).then(function(b){if(!b)return"";IMGU[id]=URL.createObjectURL(b);return IMGU[id];});}
+function photoBlob(file){
+  var pr=window.createImageBitmap?createImageBitmap(file,{imageOrientation:"from-image"}).catch(function(){return createImageBitmap(file);}):new Promise(function(ok,ko){var im=new Image();im.onload=function(){ok(im);};im.onerror=ko;im.src=URL.createObjectURL(file);});
+  return pr.then(function(im){var k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    return new Promise(function(ok,ko){c.toBlob(function(b){b?ok(b):ko(new Error("blob"));},"image/jpeg",0.82);});});
+}
 /* Lecture d'une photo de feuille d'accords, sur l'appareil (Tesseract). Rend des lignes en colonnes fixes. */
 var OCR={w:null,lang:"",ready:null};
 function ocrLoad(){if(window.Tesseract)return Promise.resolve();return new Promise(function(ok,ko){var s=document.createElement("script");s.src="ocr/tesseract.min.js";s.onload=function(){ok();};s.onerror=function(){ko(new Error("script"));};document.head.appendChild(s);});}
@@ -1941,7 +1969,11 @@ var TP={on:false,t:0,last:0,raf:0,lines:[],bpm:92,bar:4,total:0,nb:0,wl:null,has
 function tpNum(k,d,lo,hi){var r=state[k],v=(r===undefined||r===null||r===""||!isFinite(+r))?d:+r;if(k!=="tpGap"&&!v)v=d;return Math.round(Math.max(lo,Math.min(hi,v)));}
 function tpFree(){return !TP.hasCh||!!state.tpFree;}
 function tpBuild(){
-  var box=$("tpText"),lines=[];box.innerHTML="";TP.bar=Math.max(2,Math.round((P.pat||"").length/2))||4;TP.hasCh=false;
+  var box=$("tpText"),lines=[];box.innerHTML="";TP.img=!!cur.img;
+  if(TP.img){TP.hasCh=false;TP.bar=4;cur.pid.forEach(function(id){var d=document.createElement("div");d.className="tl";var im=document.createElement("img");im.alt="";im.draggable=false;im.style.cssText="display:block;width:100%;background:#fff";
+      im.onload=function(){var fr=TP.endY?tpY(Math.max(0,TP.t))/TP.endY:0;tpLayout();if(TP.t>0)TP.t=tpTimeAt(fr*TP.endY);tpDraw();};d.appendChild(im);box.appendChild(d);lines.push({el:d,beats:0,sec:false});imgUrl(id).then(function(u){if(u)im.src=u;});});
+    TP.lines=lines;return;}
+  TP.bar=Math.max(2,Math.round((P.pat||"").length/2))||4;TP.hasCh=false;
   cur.x.forEach(function(l){
     if(!l.trim())return;
     var d=document.createElement("div"),re=/\[([^\]]+)\]/g,m,last=0,chd=null,beats=0,n=0;d.className="tl";
@@ -1956,6 +1988,10 @@ function tpBuild(){
 }
 function tpLayout(){
   var sz=tpNum("tpSize",100,40,240),gap=tpNum("tpGap",6,0,20),box=$("tpText"),beat=60/TP.bpm,t=0;
+  if(TP.img){var z=tpNum("tpZoom",100,50,300),vh=$("tpView").clientHeight;box.style.fontSize="0";box.style.padding="0";box.style.right="auto";box.style.width=z+"%";TP.lh=40;
+    TP.lines.forEach(function(L){L.el.style.marginBottom="0";L.y=L.el.offsetTop;L.bot=L.el.offsetTop+L.el.offsetHeight;L.t=0;});TP.total=0;TP.pxs=tpNum("tpSpd",13,1,40)*0.45*z/100;
+    var lastL=TP.lines[TP.lines.length-1];TP.endY=lastL?Math.max(1,lastL.bot-vh*0.55):1;return;}
+  box.style.padding="";box.style.right="";box.style.width="";
   box.style.fontSize=(0.30*sz)+"px";TP.lh=0.30*sz*1.15;
   TP.lines.forEach(function(L){L.el.style.marginBottom=(gap*0.03*sz*0.30)+"px";});
   TP.lines.forEach(function(L){var fpx=0.30*sz;L.y=L.el.offsetTop+(L.sec?Math.min(L.el.offsetHeight/2,fpx*0.4):Math.min(L.el.offsetHeight-fpx*0.5,fpx*1.42));L.bot=L.el.offsetTop+L.el.offsetHeight;L.t=t;t+=L.beats*beat;});TP.total=t;
@@ -1971,7 +2007,7 @@ function tpTimeAt(y){var L=TP.lines,n=L.length,i;if(!n)return 0;if(y<=L[0].y)ret
   return L[n-1].t;}
 function tpEnd(){return tpFree()?(TP.endY-(TP.lines[0]?TP.lines[0].y:0))/TP.pxs:TP.total;}
 function tpDraw(){
-  var v=$("tpView"),y=tpY(TP.t),read=v.clientHeight*0.38,mir=state.tpMir?" scaleX(-1)":"";
+  var v=$("tpView"),y=tpY(TP.t),read=TP.img?0:v.clientHeight*0.38,mk=v.querySelector(".tpMark");if(mk)mk.hidden=!!TP.img;var mir=state.tpMir?" scaleX(-1)":"";
   $("tpText").style.transform="translateY("+(read-y).toFixed(1)+"px)"+mir;
   var ci=-1,i;for(i=0;i<TP.lines.length;i++)if(TP.lines[i].y<=y+1)ci=i;
   TP.lines.forEach(function(L,k){var on=k===ci;if(L.on!==on){L.on=on;L.el.classList.toggle("cur",on);}});
@@ -1993,7 +2029,7 @@ function tpPlay(){
 }
 function tpPause(){TP.on=false;cancelAnimationFrame(TP.raf);if($("tpPlay"))$("tpPlay").textContent="▶";keepLoud(false);try{if(TP.wl){TP.wl.release();TP.wl=null;}}catch(e){}if(TP.t<0)TP.t=0;tpDraw();}
 function tpSeek(t){TP.t=Math.max(0,Math.min(tpEnd(),t));TP.nb=Math.ceil(TP.t/(60/TP.bpm)-1e-6);tpDraw();}
-function tpStep(dir){var y=tpY(Math.max(0,TP.t)),L=TP.lines,ci=0,i;for(i=0;i<L.length;i++)if(L[i].y<=y+2)ci=i;
+function tpStep(dir){if(TP.img){tpSeek(Math.max(0,TP.t)+dir*($("tpView").clientHeight*0.5)/TP.pxs);return;}var y=tpY(Math.max(0,TP.t)),L=TP.lines,ci=0,i;for(i=0;i<L.length;i++)if(L[i].y<=y+2)ci=i;
   ci=Math.max(0,Math.min(L.length-1,ci+dir));tpSeek(tpTimeAt(L[ci].y+0.01));}
 function tpBar(){
   var b=$("tpBar"),free=tpFree();b.innerHTML="";
@@ -2003,6 +2039,8 @@ function tpBar(){
   function tog(label,on,fn,dis){var t=document.createElement("button");t.type="button";t.className="tog";t.textContent=label;t.setAttribute("aria-pressed",!!on);t.onclick=fn;if(dis)t.disabled=true;b.appendChild(t);}
   function set(k,v){var keepY=tpY(Math.max(0,TP.t)),frac=TP.endY?keepY/TP.endY:0;state[k]=v;save();tpLayout();if(TP.t>0)TP.t=tpTimeAt(frac*TP.endY);TP.nb=Math.ceil(TP.t/(60/TP.bpm)-1e-6);tpBar();tpDraw();}
   var sz=tpNum("tpSize",100,40,240),gap=tpNum("tpGap",6,0,20),spd=tpNum("tpSpd",13,1,40);
+  if(TP.img){var zz=tpNum("tpZoom",100,50,300);ctl(T("Zoom"),zz,function(){set("tpZoom",Math.max(50,zz-10));},function(){set("tpZoom",Math.min(300,zz+10));});
+    ctl(T("Vitesse"),spd,function(){set("tpSpd",Math.max(1,spd-1));},function(){set("tpSpd",Math.min(40,spd+1));});tog(T("Miroir"),state.tpMir,function(){set("tpMir",state.tpMir?0:1);});return;}
   ctl(T("Taille"),sz,function(){set("tpSize",Math.max(40,sz-10));},function(){set("tpSize",Math.min(240,sz+10));});
   if(free)ctl(T("Vitesse"),spd,function(){set("tpSpd",Math.max(1,spd-1));},function(){set("tpSpd",Math.min(40,spd+1));});
   else ctl(T("Tempo"),TP.bpm,function(){TP.bpm=Math.max(40,TP.bpm-2);set("tpSpd",spd);},function(){TP.bpm=Math.min(220,TP.bpm+2);set("tpSpd",spd);});
@@ -2319,9 +2357,9 @@ function initSongs(){
   $("sCatOk").onclick=function(){var n=catAdd($("sCatNew").value);if(n)setCat(n);};$("sCatNew").onkeydown=function(e){if(e.key==="Enter")$("sCatOk").click();};
   $("tDown").onclick=function(){strans=strans<=-6?-6:strans-1;var k=P.step;renderSong();P.step=k;};$("tUp").onclick=function(){strans=strans>=6?6:strans+1;var k=P.step;renderSong();P.step=k;};
   $("sDel").onclick=function(){if(!cur||cur.mine==null)return;if(!this._c){this._c=1;this.textContent=T("Confirmer la suppression");return;}this._c=0;
-    MINE.splice(cur.mine,1);saveMine();cur=null;renderSong();renderSongList();};
+    (MINE[cur.mine].pid||[]).forEach(imgDel);MINE.splice(cur.mine,1);saveMine();cur=null;renderSong();renderSongList();};
   $("nSave").onclick=function(){var t=$("nTitle").value.trim(),x=$("nText").value.replace(/\s+$/,"");
-    if(editIdx!=null&&MINE[editIdx]&&MINE[editIdx].tab){if(!t)return;MINE[editIdx].t=t.slice(0,120);MINE[editIdx].lyr=x.slice(0,6000);var at2=editIdx;editIdx=null;saveMine();$("nTitle").value="";$("nText").value="";renderSongList();openMine(at2);return;}
+    if(editIdx!=null&&MINE[editIdx]&&(MINE[editIdx].tab||MINE[editIdx].img)){if(!t)return;MINE[editIdx].t=t.slice(0,120);if(MINE[editIdx].tab)MINE[editIdx].lyr=x.slice(0,6000);var at2=editIdx;editIdx=null;saveMine();$("nTitle").value="";$("nText").value="";renderSongList();openMine(at2);return;}
     if(!t||!x.trim()){$("nMsg").textContent=T("Il faut un titre et au moins une ligne de paroles.");return;}
     var rec={t:t.slice(0,120),x:x.slice(0,20000),capo:0},at;
     if(editIdx!=null&&editIdx<MINE.length){rec.capo=MINE[editIdx].capo|0;if(MINE[editIdx].timed){rec.bpm=MINE[editIdx].bpm|0;rec.timed=1;}MINE[editIdx]=rec;at=editIdx;}else{MINE.push(rec);at=MINE.length-1;}
@@ -2331,7 +2369,7 @@ function initSongs(){
   function setCapo(v){if(!cur)return;scapo=Math.max(0,Math.min(9,v));cur.capo=scapo;if(cur.mine!=null&&MINE[cur.mine]){MINE[cur.mine].capo=scapo;saveMine();}var k=P.step;renderSong();P.step=k;}
   $("cDown").onclick=function(){setCapo(scapo-1);};$("cUp").onclick=function(){setCapo(scapo+1);};
   $("sEdit").onclick=function(){if(!cur||cur.mine==null)return;pStop();editIdx=cur.mine;$("nTitle").value=MINE[editIdx].t;$("nText").value=MINE[editIdx].tab?(MINE[editIdx].lyr||""):MINE[editIdx].x;
-    if(MINE[editIdx].tab)$("nMsg").textContent=T("Modifie le titre et les paroles de la mélodie, puis enregistre.");cur=null;renderSong();renderSongList();
+    if(MINE[editIdx].tab)$("nMsg").textContent=T("Modifie le titre et les paroles de la mélodie, puis enregistre.");if(MINE[editIdx].img){$("nText").value="";$("nMsg").textContent=T("Modifie le titre de la feuille, puis enregistre.");}cur=null;renderSong();renderSongList();
     try{$("nTitle").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}};
   $("sShare").onclick=function(){if(!cur||cur.mine==null||!MINE[cur.mine])return;var rec=MINE[cur.mine],url=shareLink(rec);
     function copied(){$("sNote").textContent=T("Lien copié. Colle-le dans un message.");$("sNote").hidden=false;}
@@ -2342,11 +2380,18 @@ function initSongs(){
   $("sInAdd").onclick=function(){if(!pendingIn)return;MINE.push(pendingIn);saveMine();pendingIn=null;$("sIn").hidden=true;clearHash();scat="mine";renderCats();renderSongList();openMine(MINE.length-1);};
   $("sInNo").onclick=function(){pendingIn=null;$("sIn").hidden=true;clearHash();};
   if(embedded)$("xExp").hidden=true;
-  $("xExp").onclick=function(){try{var b=new Blob([JSON.stringify({app:"accordeur",v:1,tounes:MINE},null,1)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
+  $("xExp").onclick=function(){try{var b=new Blob([JSON.stringify({app:"accordeur",v:1,tounes:MINE.filter(function(m){return !m.img;})},null,1)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
       a.href=u;a.download="mes-tounes.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}catch(e){}};
   $("xImpBtn").onclick=function(){$("xImp").click();};
   $("wImpBtn").onclick=function(){$("wImp").click();};
-  if(embedded){$("phRow").hidden=true;$("phHint").hidden=true;}
+  if(embedded){$("phRow").hidden=true;$("phHint").hidden=true;$("phRow2").hidden=true;$("pkHint").hidden=true;$("phJump").hidden=true;}
+  $("phJump").onclick=function(){try{$("phRow").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}};
+  $("pkBtn").onclick=function(){$("pkIn").click();};
+  $("pkIn").onchange=function(){var fs=Array.prototype.slice.call(this.files||[]).slice(0,12),inp=this,msg=$("phMsg"),ids=[];if(!fs.length)return;
+    fs.reduce(function(pr,f){return pr.then(function(){return photoBlob(f).then(function(b){var id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);return imgPut(id,b).then(function(){ids.push(id);});});});},Promise.resolve())
+    .then(function(){inp.value="";var d=new Date(),t=$("nTitle").value.trim()||T("Feuille du {0}",d.getDate()+"/"+(d.getMonth()+1)+" "+d.getHours()+"h"+(d.getMinutes()<10?"0":"")+d.getMinutes());
+      MINE.push(cleanSong({t:t,x:"",capo:0,img:1,pid:ids,free:1}));saveMine();$("nTitle").value="";msg.hidden=true;scat="mine";renderCats();renderSongList();openMine(MINE.length-1);window.scrollTo(0,0);},
+    function(){inp.value="";ids.forEach(imgDel);msg.textContent=T("Impossible de garder cette photo sur cet appareil.");msg.classList.add("err");msg.hidden=false;});};
   $("phBtn").onclick=function(){$("phIn").click();};
   $("phIn").onchange=function(){var fs=Array.prototype.slice.call(this.files||[]),inp=this,msg=$("phMsg"),btn=$("phBtn");if(!fs.length)return;
     function say(t,err){msg.textContent=t;msg.hidden=false;msg.classList.toggle("err",!!err);}
@@ -2389,7 +2434,7 @@ function applyLang(){
   s.onchange=function(){LANG=this.value;state.lang=LANG;save();applyLang();};applyLang();})();
 try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
 /* Mise à jour: l'application compare sa version à celle du site et propose un bouton quand une plus récente existe. */
-var APPV="accordeur-v31";
+var APPV="accordeur-v32";
 (function(){var el=$("appVer");if(el)el.textContent=APPV.replace(/^\D+/,"");if(embedded)return;var last=0,off=false;
   function check(){if(off||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
     fetch("sw.js?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/VERSION="([^"]+)"/.exec(t);if(m&&m[1]!==APPV&&!$("tp").hidden===false)$("upd").hidden=false;else if(m&&m[1]!==APPV)$("upd").hidden=false;}).catch(function(){});}
