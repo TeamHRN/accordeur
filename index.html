@@ -377,7 +377,7 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 </style>
 <section class="songView" id="songView" aria-label="Registre de tounes">
   <div class="sgrp" id="sList">
-    <button class="sbtn" type="button" id="phJump" style="align-self:flex-start">📷 <span data-t>Ajouter une feuille en photo</span></button>
+    <button class="sbtn" type="button" id="phJump" style="align-self:flex-start">📷 <span data-t>Ajouter une feuille (photo ou fichier image)</span></button>
     <button class="sbtn" type="button" id="mlJump" style="align-self:flex-start">🎼 <span data-t>Noter une mélodie sur une partition</span></button>
     <div class="hcap" id="sIn" hidden><div class="hline" id="sInTitle"></div><div class="hrow"><button class="micBtn" type="button" id="sInAdd" data-t>Ajouter à mes tounes</button><button class="sbtn" type="button" id="sInNo" data-t>Ignorer</button></div></div>
     <input class="sfield" type="search" id="sSearch" placeholder="Chercher une toune" data-tp aria-label="Chercher une toune">
@@ -431,9 +431,9 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
       <div class="hrow"><button class="sbtn" type="button" id="xExp" data-t>Exporter mes tounes</button><button class="sbtn" type="button" id="xImpBtn" data-t>Importer des tounes</button><input type="file" id="xImp" accept=".json,application/json" hidden></div>
       <div class="hrow"><button class="micBtn" type="button" id="wImpBtn" style="flex:1;background:#1b3a55;color:var(--text);border:1px solid var(--accent)">📄 <span data-t>Importer des fichiers Word ou texte</span></button><input type="file" id="wImp" accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" multiple hidden></div>
       <p class="hint" data-t>Tu peux choisir plusieurs fichiers à la fois. Les accords entre parenthèses, comme (G), ou écrits au-dessus des paroles sont reconnus. Tes fichiers restent sur ton appareil.</p>
-      <div class="hrow" id="phRow"><button class="micBtn" type="button" id="pkBtn" style="flex:1">🖼 <span data-t>Garder la photo telle quelle</span></button><input type="file" id="pkIn" accept="image/*" multiple hidden></div>
-      <p class="hint" id="pkHint" data-t>La photo de ta feuille devient une toune: elle défile dans le téléprompteur à la vitesse et à la grosseur que tu choisis. Parfait pour les partitions avec des notes ou l'écriture à la main. Rien n'est lu ni cherché sur internet.</p>
-      <div class="hrow" id="phRow2"><button class="micBtn" type="button" id="phBtn" style="flex:1;background:#1b3a55;color:var(--text);border:1px solid var(--accent)">📷 <span data-t>Lire le texte de la photo</span></button><input type="file" id="phIn" accept="image/*" multiple hidden></div>
+      <div class="hrow" id="phRow"><button class="micBtn" type="button" id="pkBtn" style="flex:1">🖼 <span data-t>Photo ou fichier image: la garder telle quelle</span></button><input type="file" id="pkIn" accept="image/*" multiple hidden></div>
+      <p class="hint" id="pkHint" data-t>Prends une photo ou choisis des images déjà sur ton appareil (JPG, PNG): la feuille devient une toune qui défile dans le téléprompteur à la vitesse et à la grosseur que tu choisis. Parfait pour les partitions avec des notes ou l'écriture à la main. Rien n'est lu ni cherché sur internet.</p>
+      <div class="hrow" id="phRow2"><button class="micBtn" type="button" id="phBtn" style="flex:1;background:#1b3a55;color:var(--text);border:1px solid var(--accent)">📷 <span data-t>Photo ou fichier image: lire le texte</span></button><input type="file" id="phIn" accept="image/*" multiple hidden></div>
       <p class="hint" id="phHint" data-t>Prends en photo une feuille imprimée de paroles et d'accords, ou choisis-en plusieurs pour une toune sur plusieurs pages. Les notes sur une portée et l'écriture à la main ne sont pas lues. Tes photos restent sur ton appareil.</p>
       <p class="msg" id="phMsg" hidden></p>
     </div>
@@ -883,6 +883,12 @@ var TR={
 "Tape la pulsation":["Tap the beat","Marca el pulso","Marque a pulsação","Tippe den Puls"],
 "Tape la pulsation de la chanson pendant l'écoute: c'est ce qui donne les vraies durées de notes et les mesures.":["Tap the beat of the song while listening: that is what gives true note lengths and bars.","Marca el pulso de la canción mientras escuchas: eso da las duraciones reales y los compases.","Marque a pulsação da música enquanto ouve: é isso que dá as durações reais e os compassos.","Tippe beim Zuhören den Puls des Songs: Das ergibt die echten Notenwerte und Takte."],
 "Levée":["Pickup","Anacrusa","Anacruse","Auftakt"],
+"Photo ou fichier image: la garder telle quelle":["Photo or image file: keep it as it is","Foto o archivo de imagen: conservarla tal cual","Foto ou arquivo de imagem: manter como está","Foto oder Bilddatei: unverändert behalten"],
+"Photo ou fichier image: lire le texte":["Photo or image file: read the text","Foto o archivo de imagen: leer el texto","Foto ou arquivo de imagem: ler o texto","Foto oder Bilddatei: Text lesen"],
+"Ajouter une feuille (photo ou fichier image)":["Add a sheet (photo or image file)","Añadir una hoja (foto o archivo de imagen)","Adicionar uma folha (foto ou arquivo de imagem)","Ein Blatt hinzufügen (Foto oder Bilddatei)"],
+"Prends une photo ou choisis des images déjà sur ton appareil (JPG, PNG): la feuille devient une toune qui défile dans le téléprompteur à la vitesse et à la grosseur que tu choisis. Parfait pour les partitions avec des notes ou l'écriture à la main. Rien n'est lu ni cherché sur internet.":["Take a photo or choose images already on your device (JPG, PNG): the sheet becomes a song that scrolls in the teleprompter at the speed and size you choose. Perfect for sheet music with notes or handwriting. Nothing is read or searched online.","Toma una foto o elige imágenes que ya están en tu dispositivo (JPG, PNG): la hoja se convierte en una canción que se desplaza en el teleprompter a la velocidad y el tamaño que elijas. Ideal para partituras con notas o escritura a mano. No se lee ni se busca nada en internet.","Tire uma foto ou escolha imagens já no seu aparelho (JPG, PNG): a folha vira uma música que rola no teleprompter na velocidade e no tamanho que você escolher. Perfeito para partituras com notas ou escrita à mão. Nada é lido nem buscado na internet.","Mach ein Foto oder wähle Bilder, die schon auf deinem Gerät sind (JPG, PNG): Das Blatt wird ein Song, der im Teleprompter in der gewählten Geschwindigkeit und Größe läuft. Ideal für Noten oder Handschrift. Nichts wird gelesen oder im Internet gesucht."],
+"Cette feuille est comprise dans « Exporter mes tounes », pour la passer d'un appareil à l'autre. Elle ne passe pas par le lien de partage.":["This sheet is included in “Export my songs”, to move it from one device to another. It does not go through the share link.","Esta hoja se incluye en «Exportar mis canciones», para pasarla de un dispositivo a otro. No pasa por el enlace para compartir.","Esta folha está incluída em «Exportar minhas músicas», para passá-la de um aparelho para outro. Ela não passa pelo link de compartilhamento.","Dieses Blatt ist in „Meine Songs exportieren“ enthalten, um es von einem Gerät aufs andere zu bringen. Über den Teilen-Link geht es nicht."],
+"Préparation de l'export…":["Preparing the export…","Preparando la exportación…","Preparando a exportação…","Export wird vorbereitet…"],
 "Garder la photo telle quelle":["Keep the photo as it is","Conservar la foto tal cual","Manter a foto como está","Foto unverändert behalten"],
 "La photo de ta feuille devient une toune: elle défile dans le téléprompteur à la vitesse et à la grosseur que tu choisis. Parfait pour les partitions avec des notes ou l'écriture à la main. Rien n'est lu ni cherché sur internet.":["The photo of your sheet becomes a song: it scrolls in the teleprompter at the speed and size you choose. Perfect for sheet music with notes or handwriting. Nothing is read or searched online.","La foto de tu hoja se convierte en una canción: se desplaza en el teleprompter a la velocidad y el tamaño que elijas. Ideal para partituras con notas o escritura a mano. No se lee ni se busca nada en internet.","A foto da sua folha vira uma música: ela rola no teleprompter na velocidade e no tamanho que você escolher. Perfeito para partituras com notas ou escrita à mão. Nada é lido nem buscado na internet.","Das Foto deines Blatts wird ein Song: Es läuft im Teleprompter in der Geschwindigkeit und Größe, die du wählst. Ideal für Noten oder Handschrift. Nichts wird gelesen oder im Internet gesucht."],
 "Lire le texte de la photo":["Read the text in the photo","Leer el texto de la foto","Ler o texto da foto","Text im Foto lesen"],
@@ -1645,7 +1651,7 @@ function renderSong(){
     sel.value=s.g||"";$("sCatNew").hidden=true;$("sCatOk").hidden=true;$("sCatNew").value="";$("sCatNew").placeholder=T("Nom de la catégorie");}
   if(s.img){["player","sHint","sBoxes","tabBar","tabMode","shCtl"].forEach(function(k){$(k).hidden=true;});$("tpOpen").hidden=false;$("sShare").hidden=true;P.steps=[];
     var lb=$("sLyr");lb.innerHTML="";s.pid.forEach(function(id){var im=document.createElement("img");im.alt=s.t;im.style.cssText="display:block;width:100%;border-radius:8px;margin-bottom:8px;background:#fff";lb.appendChild(im);imgUrl(id).then(function(u){if(u)im.src=u;});});
-    $("sNote").textContent=T("Les feuilles en photo restent sur cet appareil: elles ne sont pas dans l'export ni dans le partage.");$("sNote").hidden=false;return;}
+    $("sNote").textContent=T("Cette feuille est comprise dans « Exporter mes tounes », pour la passer d'un appareil à l'autre. Elle ne passe pas par le lien de partage.");$("sNote").hidden=false;return;}
   var isTab=!!s.tab;$("tpOpen").hidden=isTab;if(!isTab)$("shCtl").hidden=true;$("player").hidden=isTab;$("sHint").hidden=isTab;$("sBoxes").hidden=isTab;$("tabBar").hidden=!isTab;$("tabMode").hidden=!isTab;
   if(isTab){P.steps=[];$("tabPlay").textContent="▶ "+T("Jouer la mélodie");$("tabPlay").disabled=false;$("mPrint").hidden=embedded;
     $("mSheet").setAttribute("aria-pressed",!!state.sheet);$("mTab").setAttribute("aria-pressed",!state.sheet);
@@ -2380,8 +2386,16 @@ function initSongs(){
   $("sInAdd").onclick=function(){if(!pendingIn)return;MINE.push(pendingIn);saveMine();pendingIn=null;$("sIn").hidden=true;clearHash();scat="mine";renderCats();renderSongList();openMine(MINE.length-1);};
   $("sInNo").onclick=function(){pendingIn=null;$("sIn").hidden=true;clearHash();};
   if(embedded)$("xExp").hidden=true;
-  $("xExp").onclick=function(){try{var b=new Blob([JSON.stringify({app:"accordeur",v:1,tounes:MINE.filter(function(m){return !m.img;})},null,1)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
-      a.href=u;a.download="mes-tounes.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}catch(e){}};
+  function blobData(b){return new Promise(function(ok,ko){var r=new FileReader();r.onload=function(){ok(String(r.result));};r.onerror=ko;r.readAsDataURL(b);});}
+  function dataBlob(u){var m=/^data:(image\/[a-z+.-]+);base64,(.+)$/i.exec(String(u||""));if(!m)return null;try{var bin=atob(m[2]),a=new Uint8Array(bin.length),k;for(k=0;k<bin.length;k++)a[k]=bin.charCodeAt(k);return new Blob([a],{type:m[1]});}catch(e){return null;}}
+  $("xExp").onclick=function(){var btn=this,old=$("nMsg").textContent;if(MINE.some(function(m){return m.img;}))$("nMsg").textContent=T("Préparation de l'export…");btn.disabled=true;
+    Promise.all(MINE.map(function(m){if(!m.img)return m;
+      return Promise.all((m.pid||[]).map(function(id){return imgTx("readonly",function(s){return s.get(id);}).then(function(b){return b?blobData(b):"";}).catch(function(){return"";});}))
+        .then(function(px){var c={},k;for(k in m)if(k!=="pid")c[k]=m[k];c.pix=px.filter(Boolean);return c;});}))
+    .then(function(list){list=list.filter(function(m){return !m.img||m.pix.length;});
+      var b=new Blob([JSON.stringify({app:"accordeur",v:1,tounes:list})],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
+      a.href=u;a.download="mes-tounes.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},8000);})
+    .catch(function(){}).then(function(){btn.disabled=false;$("nMsg").textContent=old;});};
   $("xImpBtn").onclick=function(){$("xImp").click();};
   $("wImpBtn").onclick=function(){$("wImp").click();};
   if(embedded){$("phRow").hidden=true;$("phHint").hidden=true;$("phRow2").hidden=true;$("pkHint").hidden=true;$("phJump").hidden=true;}
@@ -2409,8 +2423,14 @@ function initSongs(){
       try{$("sList").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}});};
   $("xImp").onchange=function(){var f=this.files&&this.files[0],inp=this;if(!f)return;var rd=new FileReader();
     rd.onload=function(){var n=0;try{var d=JSON.parse(String(rd.result)),arr=Array.isArray(d)?d:d.tounes;
-        arr.forEach(function(s){if(s&&typeof s.t==="string"&&typeof s.x==="string"&&!MINE.some(function(m){return m.t===s.t&&m.x===s.x;})){MINE.push(cleanSong(s));n++;}});
-        saveMine();scat="mine";renderCats();renderSongList();$("nMsg").textContent=T("Tounes importées: {0}",n);}
+        var jobs=[];
+        arr.forEach(function(s){if(!s||typeof s.t!=="string"||typeof s.x!=="string")return;
+          if(s.img){if(!Array.isArray(s.pix)||!s.pix.length||MINE.some(function(m){return m.img&&m.t===s.t;}))return;
+            var ids=[],bl=s.pix.slice(0,12).map(dataBlob).filter(Boolean);if(!bl.length)return;var rec={t:s.t,x:"",capo:0,img:1,free:1,g:s.g,tpv:s.tpv,tps:s.tps};
+            jobs.push(bl.reduce(function(pr,b){return pr.then(function(){var id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);return imgPut(id,b).then(function(){ids.push(id);});});},Promise.resolve())
+              .then(function(){rec.pid=ids;MINE.push(cleanSong(rec));n++;},function(){ids.forEach(imgDel);}));return;}
+          if(!MINE.some(function(m){return m.t===s.t&&m.x===s.x;})){MINE.push(cleanSong(s));n++;}});
+        Promise.all(jobs).then(function(){saveMine();scat="mine";renderCats();renderSongList();$("nMsg").textContent=T("Tounes importées: {0}",n);});}
       catch(e){$("nMsg").textContent=T("Ce fichier n'est pas une sauvegarde de tounes.");}inp.value="";};
     rd.readAsText(f);};
   $("wq").oninput=function(){var q=this.value.trim(),a=$("wgo");a.setAttribute("aria-disabled",q?"false":"true");a.href="https://www.google.com/search?q="+encodeURIComponent((q?q+" ":"")+T("accords guitare"));};
@@ -2434,7 +2454,7 @@ function applyLang(){
   s.onchange=function(){LANG=this.value;state.lang=LANG;save();applyLang();};applyLang();})();
 try{if(!embedded&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
 /* Mise à jour: l'application compare sa version à celle du site et propose un bouton quand une plus récente existe. */
-var APPV="accordeur-v32";
+var APPV="accordeur-v33";
 (function(){var el=$("appVer");if(el)el.textContent=APPV.replace(/^\D+/,"");if(embedded)return;var last=0,off=false;
   function check(){if(off||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
     fetch("sw.js?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/VERSION="([^"]+)"/.exec(t);if(m&&m[1]!==APPV&&!$("tp").hidden===false)$("upd").hidden=false;else if(m&&m[1]!==APPV)$("upd").hidden=false;}).catch(function(){});}
