@@ -1135,12 +1135,6 @@ She'll be coming 'round the mountain when she [D7]comes,
 She'll be [G]coming 'round the [G7]mountain, she'll be [C]coming 'round the mountain,
 She'll be [G]coming 'round the [D7]mountain when she [G]comes.
 
-# Tom Dooley | folk | G | Trad., américain | D-DU-UDU | 100 | en
-[G]Hang down your head, Tom Dooley,
-Hang down your head and [D7]cry,
-Hang down your head, Tom Dooley,
-Poor boy, you're bound to [G]die.
-
 # Drunken Sailor | folk | Dm | Chant de marins trad. | D-DU-UDU | 112 | en
 [Dm]What shall we do with a drunken sailor,
 [C]What shall we do with a drunken sailor,
@@ -1172,12 +1166,6 @@ Crying [C]"Cockles and [Am]mussels, a[G7]live, alive, [C]oh!"
 By and [C]by, by and [G]by?
 Is a better home awaiting
 In the [Em]sky, [D7]in the [G]sky?
-
-# Kumbaya | folk | C | Spiritual trad. | D-DU-UDU | 84 | en
-[C]Kumbaya, my Lord, [F]kumba[C]ya,
-[C]Kumbaya, my [Em]Lord, [F]kumba[G7]ya,
-[C]Kumbaya, my Lord, [F]kumba[C]ya,
-[F]Oh, [C]Lord, [G7]kumba[C]ya.
 
 # Michael, Row the Boat Ashore | folk | C | Spiritual trad. | D-DU-UDU | 100 | en
 [C]Michael, row the boat ashore, halle[F]lu[C]jah,
@@ -3626,7 +3614,7 @@ function guideClose(){$("helpBox").hidden=true;document.body.style.overflow="";}
 try{document.body.appendChild($("helpBox"));}catch(e){}
 $("goGuide").onclick=guideOpen;$("helpX").onclick=guideClose;
 /* Mise à jour: l'application compare sa version à celle du site et propose un bouton quand une plus récente existe. */
-var APPV="accordeur-v55";try{mailSetup();}catch(e){}try{lvlAskMaybe();}catch(e){}
+var APPV="accordeur-v56";try{mailSetup();}catch(e){}try{lvlAskMaybe();}catch(e){}
 (function(){var el=$("appVer");if(el)el.textContent=APPV.replace(/^\D+/,"");if(embedded)return;var last=0,off=false;
   function check(){if(off||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
     fetch("sw.js?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/VERSION="([^"]+)"/.exec(t);if(m&&m[1]!==APPV&&!$("tp").hidden===false)$("upd").hidden=false;else if(m&&m[1]!==APPV)$("upd").hidden=false;}).catch(function(){});}
