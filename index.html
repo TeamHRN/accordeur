@@ -329,8 +329,9 @@ textarea.sfield{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospa
 .tpTop button.go{background:#55b8ee;color:#06121f;border-color:#55b8ee;min-width:52px}
 .tpView{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:pointer}
 .tpLine{position:absolute;left:0;right:0;top:38%;height:0;border-top:2px solid rgba(85,184,238,.8);box-shadow:0 0 0 1px rgba(0,0,0,.25);z-index:2;pointer-events:none}
+.tpLine.txt{z-index:0;border-top-color:rgba(85,184,238,.6);box-shadow:none}
 .tpMark{position:absolute;left:0;top:38%;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:11px solid #55b8ee;transform:translateY(-50%);z-index:2}
-#tpText{position:absolute;left:0;right:0;top:0;padding:0 18px 0 22px;will-change:transform;font-weight:700;line-height:1.15}
+#tpText{position:absolute;z-index:1;left:0;right:0;top:0;padding:0 18px 0 22px;will-change:transform;font-weight:700;line-height:1.15}
 .tl{display:flex;flex-wrap:wrap;align-items:flex-end}
 .tl.cur{opacity:1}
 .tg{display:inline-flex;flex-direction:column;white-space:pre-wrap}
@@ -3280,8 +3281,8 @@ function tpEnd(){return tpFree()?(TP.endY-(TP.lines[0]?TP.lines[0].y:0))/TP.pxs:
 function tpDraw(){
   var v=$("tpView"),y=tpY(TP.t),read=v.clientHeight*0.38,mk=v.querySelector(".tpMark"),ln=$("tpLine");if(mk)mk.hidden=false;var mir=state.tpMir?" scaleX(-1)":"";
   /* Feuille en photo: elle part du haut de l'écran. Le repère descend d'abord jusqu'à sa place, puis reste fixe pendant que la feuille monte. */
-  if(TP.img){var off=Math.max(0,Math.min(read,y));ln.hidden=false;ln.style.top=off.toFixed(1)+"px";if(mk)mk.style.top=off.toFixed(1)+"px";read=off;}
-  else{ln.hidden=true;if(mk)mk.style.top="";}
+  if(TP.img){var off=Math.max(0,Math.min(read,y));ln.hidden=false;ln.classList.remove("txt");ln.style.top=off.toFixed(1)+"px";if(mk)mk.style.top=off.toFixed(1)+"px";read=off;}
+  else{ln.hidden=false;ln.classList.add("txt");ln.style.top="";if(mk)mk.style.top="";}   /* texte: même repère (flèche et ligne), la ligne passe derrière les paroles */
   $("tpText").style.transform="translateY("+(read-y).toFixed(1)+"px)"+mir;
   var ci=-1,i;for(i=0;i<TP.lines.length;i++)if(TP.lines[i].y<=y+1)ci=i;
   TP.lines.forEach(function(L,k){var on=k===ci;if(L.on!==on){L.on=on;L.el.classList.toggle("cur",on);}});
@@ -4005,7 +4006,7 @@ function guideClose(){$("helpBox").hidden=true;document.body.style.overflow="";}
 try{document.body.appendChild($("helpBox"));}catch(e){}
 $("goGuide").onclick=guideOpen;$("helpX").onclick=guideClose;
 /* Mise à jour: l'application compare sa version à celle du site et propose un bouton quand une plus récente existe. */
-var APPV="accordeur-v60";try{mailSetup();}catch(e){}try{lvlAskMaybe();}catch(e){}
+var APPV="accordeur-v61";try{mailSetup();}catch(e){}try{lvlAskMaybe();}catch(e){}
 (function(){var el=$("appVer");if(el)el.textContent=APPV.replace(/^\D+/,"");if(embedded)return;var last=0,off=false;
   function check(){if(off||Date.now()-last<60000||!navigator.onLine)return;last=Date.now();
     fetch("sw.js?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/VERSION="([^"]+)"/.exec(t);if(m&&m[1]!==APPV&&!$("tp").hidden===false)$("upd").hidden=false;else if(m&&m[1]!==APPV)$("upd").hidden=false;}).catch(function(){});}
